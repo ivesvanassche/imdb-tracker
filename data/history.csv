@@ -32691,3 +32691,503 @@ week,chart,rank,points,id,title,year
 2023-W43,film,98,3,tt8772262,Midsommar,2019
 2023-W43,film,99,2,tt0093437,The Lost Boys,1987
 2023-W43,film,100,1,tt1160419,Dune,2021
+2023-W39,tv,1,100,tt13622776,Ahsoka,2023
+2023-W39,tv,2,99,tt11737520,One Piece,2023
+2023-W39,tv,3,98,tt7767422,Sex Education,2019
+2023-W39,tv,4,97,tt1844624,American Horror Story,2011
+2023-W39,tv,5,96,tt7462410,The Wheel of Time,2021
+2023-W39,tv,6,95,tt11691774,Only Murders in the Building,2021
+2023-W39,tv,7,94,tt15426714,Wilderness,2023
+2023-W39,tv,8,93,tt6486762,The Continental: From the World of John Wick,2023
+2023-W39,tv,9,92,tt1632701,Suits,2011
+2023-W39,tv,10,91,tt1830379,Top Boy,2011
+2023-W39,tv,11,90,tt0388629,One Piece,1999
+2023-W39,tv,12,89,tt20863760,Dear Child,2023
+2023-W39,tv,13,88,tt4236770,Yellowstone,2018
+2023-W39,tv,14,87,tt9077530,Virgin River,2019
+2023-W39,tv,15,86,tt7203552,The Morning Show,2019
+2023-W39,tv,16,85,tt14452776,The Bear,2022
+2023-W39,tv,17,84,tt0944947,Game of Thrones,2011
+2023-W39,tv,18,83,tt0185906,Band of Brothers,2001
+2023-W39,tv,19,82,tt0804484,Foundation,2021
+2023-W39,tv,20,81,tt0903747,Breaking Bad,2008
+2023-W39,tv,21,80,tt13062500,The Walking Dead: Daryl Dixon,2023
+2023-W39,tv,22,79,tt13111078,Special Ops: Lioness,2023
+2023-W39,tv,23,78,tt1520211,The Walking Dead,2010
+2023-W39,tv,24,77,tt10244600,Winning Time: The Rise of the Lakers Dynasty,2022
+2023-W39,tv,25,76,tt0413573,Grey's Anatomy,2005
+2023-W39,tv,26,75,tt1190634,The Boys,2019
+2023-W39,tv,27,74,tt4270492,Billions,2016
+2023-W39,tv,28,73,tt2085059,Black Mirror,2011
+2023-W39,tv,29,72,tt15483276,Harlan Coben's Shelter,2023
+2023-W39,tv,30,71,tt18075020,Who Is Erin Carter?,2023
+2023-W39,tv,31,70,tt0141842,The Sopranos,1999
+2023-W39,tv,32,69,tt7660850,Succession,2018
+2023-W39,tv,33,68,tt2560140,Attack on Titan,2013
+2023-W39,tv,34,67,tt0460681,Supernatural,2005
+2023-W39,tv,35,66,tt4574334,Stranger Things,2016
+2023-W39,tv,36,65,tt10986410,Ted Lasso,2020
+2023-W39,tv,37,64,tt12343534,Jujutsu Kaisen,2020
+2023-W39,tv,38,63,tt2442560,Peaky Blinders,2013
+2023-W39,tv,39,62,tt0472954,It's Always Sunny in Philadelphia,2005
+2023-W39,tv,40,61,tt0386676,The Office,2005
+2023-W39,tv,41,60,tt1586680,Shameless,2011
+2023-W39,tv,42,59,tt3032476,Better Call Saul,2015
+2023-W39,tv,43,58,tt9737326,Invasion,2021
+2023-W39,tv,44,57,tt7587890,The Rookie,2018
+2023-W39,tv,45,56,tt5180504,The Witcher,2019
+2023-W39,tv,46,55,tt6226232,Young Sheldon,2017
+2023-W39,tv,47,54,tt1489428,Justified,2010
+2023-W39,tv,48,53,tt2930604,Star Wars Rebels,2014
+2023-W39,tv,49,52,tt15567174,The Fall of the House of Usher,2023
+2023-W39,tv,50,51,tt0374463,The Pacific,2010
+2023-W39,tv,51,50,tt0436992,Doctor Who,2005
+2023-W39,tv,52,49,tt8111088,The Mandalorian,2019
+2023-W39,tv,53,48,tt0898266,The Big Bang Theory,2007
+2023-W39,tv,54,47,tt0203259,Law & Order: Special Victims Unit,1999
+2023-W39,tv,55,46,tt19868466,Bambai Meri Jaan,2023
+2023-W39,tv,56,45,tt2741602,The Blacklist,2013
+2023-W39,tv,57,44,tt0452046,Criminal Minds,2005
+2023-W39,tv,58,43,tt0149460,Futurama,1999
+2023-W39,tv,59,42,tt8559532,The Changeling,2023
+2023-W39,tv,60,41,tt0108778,Friends,1994
+2023-W39,tv,61,40,tt13925166,Surviving Summer,2022
+2023-W39,tv,62,39,tt3006802,Outlander,2014
+2023-W39,tv,63,38,tt15248880,Adventure Time: Fionna & Cake,2023
+2023-W39,tv,64,37,tt2356777,True Detective,2014
+2023-W39,tv,65,36,tt0364845,NCIS,2003
+2023-W39,tv,66,35,tt7908628,What We Do in the Shadows,2019
+2023-W39,tv,67,34,tt11198330,House of the Dragon,2022
+2023-W39,tv,68,33,tt24640580,Moving,2023
+2023-W39,tv,69,32,tt13159924,Gen V,2023
+2023-W39,tv,70,31,tt12324366,Percy Jackson and the Olympians,2023
+2023-W39,tv,71,30,tt14688458,Silo,2023
+2023-W39,tv,72,29,tt0238784,Gilmore Girls,2000
+2023-W39,tv,73,28,tt0412142,House,2004
+2023-W39,tv,74,27,tt0458290,Star Wars: The Clone Wars,2008
+2023-W39,tv,75,26,tt11816814,Painkiller,2023
+2023-W39,tv,76,25,tt0159206,Sex and the City,1998
+2023-W39,tv,77,24,tt3581920,The Last of Us,2023
+2023-W39,tv,78,23,tt13406094,The White Lotus,2021
+2023-W39,tv,79,22,tt0306414,The Wire,2002
+2023-W39,tv,80,21,tt1442437,Modern Family,2009
+2023-W39,tv,81,20,tt0106179,The X-Files,1993
+2023-W39,tv,82,19,tt13623580,Reservation Dogs,2021
+2023-W39,tv,83,18,tt0460627,Bones,2005
+2023-W39,tv,84,17,tt12327578,Star Trek: Strange New Worlds,2022
+2023-W39,tv,85,16,tt14263564,Justified: City Primeval,2023
+2023-W39,tv,86,15,tt2802850,Fargo,2014
+2023-W39,tv,87,14,tt14586350,Love & Death,2023
+2023-W39,tv,88,13,tt1405406,The Vampire Diaries,2009
+2023-W39,tv,89,12,tt0118401,Midsomer Murders,1997
+2023-W39,tv,90,11,tt0411008,Lost,2004
+2023-W39,tv,91,10,tt21365986,The Other Black Girl,2023
+2023-W39,tv,92,9,tt22073352,Burning Body,2023
+2023-W39,tv,93,8,tt15017118,Dark Winds,2022
+2023-W39,tv,94,7,tt13833978,The Lincoln Lawyer,2022
+2023-W39,tv,95,6,tt2861424,Rick and Morty,2013
+2023-W39,tv,96,5,tt2306299,Vikings,2013
+2023-W39,tv,97,4,tt11280740,Severance,2022
+2023-W39,tv,98,3,tt9174718,The Lost Flowers of Alice Hart,2023
+2023-W39,tv,99,2,tt1869454,Good Omens,2019
+2023-W39,tv,100,1,tt9813792,From,2022
+2023-W40,tv,1,100,tt13622776,Ahsoka,2023
+2023-W40,tv,2,99,tt11737520,One Piece,2023
+2023-W40,tv,3,98,tt7767422,Sex Education,2019
+2023-W40,tv,4,97,tt1844624,American Horror Story,2011
+2023-W40,tv,5,96,tt7462410,The Wheel of Time,2021
+2023-W40,tv,6,95,tt11691774,Only Murders in the Building,2021
+2023-W40,tv,7,94,tt15426714,Wilderness,2023
+2023-W40,tv,8,93,tt6486762,The Continental: From the World of John Wick,2023
+2023-W40,tv,9,92,tt1632701,Suits,2011
+2023-W40,tv,10,91,tt1830379,Top Boy,2011
+2023-W40,tv,11,90,tt0388629,One Piece,1999
+2023-W40,tv,12,89,tt20863760,Dear Child,2023
+2023-W40,tv,13,88,tt4236770,Yellowstone,2018
+2023-W40,tv,14,87,tt9077530,Virgin River,2019
+2023-W40,tv,15,86,tt7203552,The Morning Show,2019
+2023-W40,tv,16,85,tt14452776,The Bear,2022
+2023-W40,tv,17,84,tt0944947,Game of Thrones,2011
+2023-W40,tv,18,83,tt0185906,Band of Brothers,2001
+2023-W40,tv,19,82,tt0804484,Foundation,2021
+2023-W40,tv,20,81,tt0903747,Breaking Bad,2008
+2023-W40,tv,21,80,tt13062500,The Walking Dead: Daryl Dixon,2023
+2023-W40,tv,22,79,tt13111078,Special Ops: Lioness,2023
+2023-W40,tv,23,78,tt1520211,The Walking Dead,2010
+2023-W40,tv,24,77,tt10244600,Winning Time: The Rise of the Lakers Dynasty,2022
+2023-W40,tv,25,76,tt0413573,Grey's Anatomy,2005
+2023-W40,tv,26,75,tt1190634,The Boys,2019
+2023-W40,tv,27,74,tt4270492,Billions,2016
+2023-W40,tv,28,73,tt2085059,Black Mirror,2011
+2023-W40,tv,29,72,tt15483276,Harlan Coben's Shelter,2023
+2023-W40,tv,30,71,tt18075020,Who Is Erin Carter?,2023
+2023-W40,tv,31,70,tt0141842,The Sopranos,1999
+2023-W40,tv,32,69,tt7660850,Succession,2018
+2023-W40,tv,33,68,tt2560140,Attack on Titan,2013
+2023-W40,tv,34,67,tt0460681,Supernatural,2005
+2023-W40,tv,35,66,tt4574334,Stranger Things,2016
+2023-W40,tv,36,65,tt10986410,Ted Lasso,2020
+2023-W40,tv,37,64,tt12343534,Jujutsu Kaisen,2020
+2023-W40,tv,38,63,tt2442560,Peaky Blinders,2013
+2023-W40,tv,39,62,tt0472954,It's Always Sunny in Philadelphia,2005
+2023-W40,tv,40,61,tt0386676,The Office,2005
+2023-W40,tv,41,60,tt1586680,Shameless,2011
+2023-W40,tv,42,59,tt3032476,Better Call Saul,2015
+2023-W40,tv,43,58,tt9737326,Invasion,2021
+2023-W40,tv,44,57,tt7587890,The Rookie,2018
+2023-W40,tv,45,56,tt5180504,The Witcher,2019
+2023-W40,tv,46,55,tt6226232,Young Sheldon,2017
+2023-W40,tv,47,54,tt1489428,Justified,2010
+2023-W40,tv,48,53,tt2930604,Star Wars Rebels,2014
+2023-W40,tv,49,52,tt15567174,The Fall of the House of Usher,2023
+2023-W40,tv,50,51,tt0374463,The Pacific,2010
+2023-W40,tv,51,50,tt0436992,Doctor Who,2005
+2023-W40,tv,52,49,tt8111088,The Mandalorian,2019
+2023-W40,tv,53,48,tt0898266,The Big Bang Theory,2007
+2023-W40,tv,54,47,tt0203259,Law & Order: Special Victims Unit,1999
+2023-W40,tv,55,46,tt19868466,Bambai Meri Jaan,2023
+2023-W40,tv,56,45,tt2741602,The Blacklist,2013
+2023-W40,tv,57,44,tt0452046,Criminal Minds,2005
+2023-W40,tv,58,43,tt0149460,Futurama,1999
+2023-W40,tv,59,42,tt8559532,The Changeling,2023
+2023-W40,tv,60,41,tt0108778,Friends,1994
+2023-W40,tv,61,40,tt13925166,Surviving Summer,2022
+2023-W40,tv,62,39,tt3006802,Outlander,2014
+2023-W40,tv,63,38,tt15248880,Adventure Time: Fionna & Cake,2023
+2023-W40,tv,64,37,tt2356777,True Detective,2014
+2023-W40,tv,65,36,tt0364845,NCIS,2003
+2023-W40,tv,66,35,tt7908628,What We Do in the Shadows,2019
+2023-W40,tv,67,34,tt11198330,House of the Dragon,2022
+2023-W40,tv,68,33,tt24640580,Moving,2023
+2023-W40,tv,69,32,tt13159924,Gen V,2023
+2023-W40,tv,70,31,tt12324366,Percy Jackson and the Olympians,2023
+2023-W40,tv,71,30,tt14688458,Silo,2023
+2023-W40,tv,72,29,tt0238784,Gilmore Girls,2000
+2023-W40,tv,73,28,tt0412142,House,2004
+2023-W40,tv,74,27,tt0458290,Star Wars: The Clone Wars,2008
+2023-W40,tv,75,26,tt11816814,Painkiller,2023
+2023-W40,tv,76,25,tt0159206,Sex and the City,1998
+2023-W40,tv,77,24,tt3581920,The Last of Us,2023
+2023-W40,tv,78,23,tt13406094,The White Lotus,2021
+2023-W40,tv,79,22,tt0306414,The Wire,2002
+2023-W40,tv,80,21,tt1442437,Modern Family,2009
+2023-W40,tv,81,20,tt0106179,The X-Files,1993
+2023-W40,tv,82,19,tt13623580,Reservation Dogs,2021
+2023-W40,tv,83,18,tt0460627,Bones,2005
+2023-W40,tv,84,17,tt12327578,Star Trek: Strange New Worlds,2022
+2023-W40,tv,85,16,tt14263564,Justified: City Primeval,2023
+2023-W40,tv,86,15,tt2802850,Fargo,2014
+2023-W40,tv,87,14,tt14586350,Love & Death,2023
+2023-W40,tv,88,13,tt1405406,The Vampire Diaries,2009
+2023-W40,tv,89,12,tt0118401,Midsomer Murders,1997
+2023-W40,tv,90,11,tt0411008,Lost,2004
+2023-W40,tv,91,10,tt21365986,The Other Black Girl,2023
+2023-W40,tv,92,9,tt22073352,Burning Body,2023
+2023-W40,tv,93,8,tt15017118,Dark Winds,2022
+2023-W40,tv,94,7,tt13833978,The Lincoln Lawyer,2022
+2023-W40,tv,95,6,tt2861424,Rick and Morty,2013
+2023-W40,tv,96,5,tt2306299,Vikings,2013
+2023-W40,tv,97,4,tt11280740,Severance,2022
+2023-W40,tv,98,3,tt9174718,The Lost Flowers of Alice Hart,2023
+2023-W40,tv,99,2,tt1869454,Good Omens,2019
+2023-W40,tv,100,1,tt9813792,From,2022
+2023-W41,tv,1,100,tt7767422,Sex Education,2019
+2023-W41,tv,2,99,tt13622776,Ahsoka,2023
+2023-W41,tv,3,98,tt6486762,The Continental: From the World of John Wick,2023
+2023-W41,tv,4,97,tt13159924,Gen V,2023
+2023-W41,tv,5,96,tt11737520,One Piece,2023
+2023-W41,tv,6,95,tt1844624,American Horror Story,2011
+2023-W41,tv,7,94,tt7462410,The Wheel of Time,2021
+2023-W41,tv,8,93,tt11691774,Only Murders in the Building,2021
+2023-W41,tv,9,92,tt1632701,Suits,2011
+2023-W41,tv,10,91,tt0944947,Game of Thrones,2011
+2023-W41,tv,11,90,tt4236770,Yellowstone,2018
+2023-W41,tv,12,89,tt7203552,The Morning Show,2019
+2023-W41,tv,13,88,tt14452776,The Bear,2022
+2023-W41,tv,14,87,tt15426714,Wilderness,2023
+2023-W41,tv,15,86,tt1830379,Top Boy,2011
+2023-W41,tv,16,85,tt0388629,One Piece,1999
+2023-W41,tv,17,84,tt1190634,The Boys,2019
+2023-W41,tv,18,83,tt0364845,NCIS,2003
+2023-W41,tv,19,82,tt0903747,Breaking Bad,2008
+2023-W41,tv,20,81,tt20863760,Dear Child,2023
+2023-W41,tv,21,80,tt13062500,The Walking Dead: Daryl Dixon,2023
+2023-W41,tv,22,79,tt9077530,Virgin River,2019
+2023-W41,tv,23,78,tt0185906,Band of Brothers,2001
+2023-W41,tv,24,77,tt1520211,The Walking Dead,2010
+2023-W41,tv,25,76,tt0436992,Doctor Who,2005
+2023-W41,tv,26,75,tt0413573,Grey's Anatomy,2005
+2023-W41,tv,27,74,tt4270492,Billions,2016
+2023-W41,tv,28,73,tt2356777,True Detective,2014
+2023-W41,tv,29,72,tt14833612,Castlevania: Nocturne,2023
+2023-W41,tv,30,71,tt2861424,Rick and Morty,2013
+2023-W41,tv,31,70,tt16288838,The Irrational,2023
+2023-W41,tv,32,69,tt12343534,Jujutsu Kaisen,2020
+2023-W41,tv,33,68,tt0804484,Foundation,2021
+2023-W41,tv,34,67,tt2085059,Black Mirror,2011
+2023-W41,tv,35,66,tt0141842,The Sopranos,1999
+2023-W41,tv,36,65,tt7660850,Succession,2018
+2023-W41,tv,37,64,tt13323596,The Long Shadow,2023
+2023-W41,tv,38,63,tt13111078,Special Ops: Lioness,2023
+2023-W41,tv,39,62,tt0460681,Supernatural,2005
+2023-W41,tv,40,61,tt15483276,Harlan Coben's Shelter,2023
+2023-W41,tv,41,60,tt4574334,Stranger Things,2016
+2023-W41,tv,42,59,tt0386676,The Office,2005
+2023-W41,tv,43,58,tt1586680,Shameless,2011
+2023-W41,tv,44,57,tt10986410,Ted Lasso,2020
+2023-W41,tv,45,56,tt0374463,The Pacific,2010
+2023-W41,tv,46,55,tt5969074,Naked Attraction,2016
+2023-W41,tv,47,54,tt2442560,Peaky Blinders,2013
+2023-W41,tv,48,53,tt15248880,Adventure Time: Fionna & Cake,2023
+2023-W41,tv,49,52,tt9737326,Invasion,2021
+2023-W41,tv,50,51,tt3032476,Better Call Saul,2015
+2023-W41,tv,51,50,tt2560140,Attack on Titan,2013
+2023-W41,tv,52,49,tt6226232,Young Sheldon,2017
+2023-W41,tv,53,48,tt0149460,Futurama,1999
+2023-W41,tv,54,47,tt7587890,The Rookie,2018
+2023-W41,tv,55,46,tt0203259,Law & Order: Special Victims Unit,1999
+2023-W41,tv,56,45,tt15567174,The Fall of the House of Usher,2023
+2023-W41,tv,57,44,tt14016574,Krapopolis,2023
+2023-W41,tv,58,43,tt5180504,The Witcher,2019
+2023-W41,tv,59,42,tt0472954,It's Always Sunny in Philadelphia,2005
+2023-W41,tv,60,41,tt13623580,Reservation Dogs,2021
+2023-W41,tv,61,40,tt0452046,Criminal Minds,2005
+2023-W41,tv,62,39,tt8111088,The Mandalorian,2019
+2023-W41,tv,63,38,tt1489428,Justified,2010
+2023-W41,tv,64,37,tt0898266,The Big Bang Theory,2007
+2023-W41,tv,65,36,tt0108778,Friends,1994
+2023-W41,tv,66,35,tt0238784,Gilmore Girls,2000
+2023-W41,tv,67,34,tt18075020,Who Is Erin Carter?,2023
+2023-W41,tv,68,33,tt2930604,Star Wars Rebels,2014
+2023-W41,tv,69,32,tt2802850,Fargo,2014
+2023-W41,tv,70,31,tt3006802,Outlander,2014
+2023-W41,tv,71,30,tt21627436,Song of the Bandits,2023
+2023-W41,tv,72,29,tt14688458,Silo,2023
+2023-W41,tv,73,28,tt3581920,The Last of Us,2023
+2023-W41,tv,74,27,tt11198330,House of the Dragon,2022
+2023-W41,tv,75,26,tt0412142,House,2004
+2023-W41,tv,76,25,tt0106179,The X-Files,1993
+2023-W41,tv,77,24,tt24640580,Moving,2023
+2023-W41,tv,78,23,tt2741602,The Blacklist,2013
+2023-W41,tv,79,22,tt1442437,Modern Family,2009
+2023-W41,tv,80,21,tt7908628,What We Do in the Shadows,2019
+2023-W41,tv,81,20,tt9140554,Loki,2021
+2023-W41,tv,82,19,tt0306414,The Wire,2002
+2023-W41,tv,83,18,tt0460627,Bones,2005
+2023-W41,tv,84,17,tt8559532,The Changeling,2023
+2023-W41,tv,85,16,tt0411008,Lost,2004
+2023-W41,tv,86,15,tt0458290,Star Wars: The Clone Wars,2008
+2023-W41,tv,87,14,tt2306299,Vikings,2013
+2023-W41,tv,88,13,tt0118401,Midsomer Murders,1997
+2023-W41,tv,89,12,tt13406094,The White Lotus,2021
+2023-W41,tv,90,11,tt1405406,The Vampire Diaries,2009
+2023-W41,tv,91,10,tt21822590,The Woman in the Wall,2023
+2023-W41,tv,92,9,tt1305826,Adventure Time,2010
+2023-W41,tv,93,8,tt0098904,Seinfeld,1989
+2023-W41,tv,94,7,tt22375680,C*A*U*G*H*T,2023
+2023-W41,tv,95,6,tt19868466,Bambai Meri Jaan,2023
+2023-W41,tv,96,5,tt9813792,From,2022
+2023-W41,tv,97,4,tt12327578,Star Trek: Strange New Worlds,2022
+2023-W41,tv,98,3,tt10244600,Winning Time: The Rise of the Lakers Dynasty,2022
+2023-W41,tv,99,2,tt11280740,Severance,2022
+2023-W41,tv,100,1,tt9184820,Star Trek: Lower Decks,2020
+2023-W42,tv,1,100,tt13159924,Gen V,2023
+2023-W42,tv,2,99,tt13622776,Ahsoka,2023
+2023-W42,tv,3,98,tt7767422,Sex Education,2019
+2023-W42,tv,4,97,tt9140554,Loki,2021
+2023-W42,tv,5,96,tt6486762,The Continental: From the World of John Wick,2023
+2023-W42,tv,6,95,tt7462410,The Wheel of Time,2021
+2023-W42,tv,7,94,tt11691774,Only Murders in the Building,2021
+2023-W42,tv,8,93,tt11737520,One Piece,2023
+2023-W42,tv,9,92,tt1844624,American Horror Story,2011
+2023-W42,tv,10,91,tt1190634,The Boys,2019
+2023-W42,tv,11,90,tt1632701,Suits,2011
+2023-W42,tv,12,89,tt9071808,Found,2023
+2023-W42,tv,13,88,tt7203552,The Morning Show,2019
+2023-W42,tv,14,87,tt0944947,Game of Thrones,2011
+2023-W42,tv,15,86,tt13323596,The Long Shadow,2023
+2023-W42,tv,16,85,tt4236770,Yellowstone,2018
+2023-W42,tv,17,84,tt14833612,Castlevania: Nocturne,2023
+2023-W42,tv,18,83,tt11000902,Our Flag Means Death,2022
+2023-W42,tv,19,82,tt14452776,The Bear,2022
+2023-W42,tv,20,81,tt0903747,Breaking Bad,2008
+2023-W42,tv,21,80,tt1520211,The Walking Dead,2010
+2023-W42,tv,22,79,tt2531336,Lupin,2021
+2023-W42,tv,23,78,tt4270492,Billions,2016
+2023-W42,tv,24,77,tt0413573,Grey's Anatomy,2005
+2023-W42,tv,25,76,tt0388629,One Piece,1999
+2023-W42,tv,26,75,tt2356777,True Detective,2014
+2023-W42,tv,27,74,tt13062500,The Walking Dead: Daryl Dixon,2023
+2023-W42,tv,28,73,tt1586680,Shameless,2011
+2023-W42,tv,29,72,tt0185906,Band of Brothers,2001
+2023-W42,tv,30,71,tt0141842,The Sopranos,1999
+2023-W42,tv,31,70,tt1830379,Top Boy,2011
+2023-W42,tv,32,69,tt0460681,Supernatural,2005
+2023-W42,tv,33,68,tt2085059,Black Mirror,2011
+2023-W42,tv,34,67,tt4574334,Stranger Things,2016
+2023-W42,tv,35,66,tt9077530,Virgin River,2019
+2023-W42,tv,36,65,tt12343534,Jujutsu Kaisen,2020
+2023-W42,tv,37,64,tt0436992,Doctor Who,2005
+2023-W42,tv,38,63,tt16288838,The Irrational,2023
+2023-W42,tv,39,62,tt7660850,Succession,2018
+2023-W42,tv,40,61,tt15426714,Wilderness,2023
+2023-W42,tv,41,60,tt0386676,The Office,2005
+2023-W42,tv,42,59,tt20863760,Dear Child,2023
+2023-W42,tv,43,58,tt6226232,Young Sheldon,2017
+2023-W42,tv,44,57,tt0259153,Rose Red,2002
+2023-W42,tv,45,56,tt10986410,Ted Lasso,2020
+2023-W42,tv,46,55,tt2442560,Peaky Blinders,2013
+2023-W42,tv,47,54,tt0364845,NCIS,2003
+2023-W42,tv,48,53,tt0203259,Law & Order: Special Victims Unit,1999
+2023-W42,tv,49,52,tt0804484,Foundation,2021
+2023-W42,tv,50,51,tt7587890,The Rookie,2018
+2023-W42,tv,51,50,tt22889176,Boiling Point,2023
+2023-W42,tv,52,49,tt5969074,Naked Attraction,2016
+2023-W42,tv,53,48,tt3032476,Better Call Saul,2015
+2023-W42,tv,54,47,tt9737326,Invasion,2021
+2023-W42,tv,55,46,tt8111088,The Mandalorian,2019
+2023-W42,tv,56,45,tt0452046,Criminal Minds,2005
+2023-W42,tv,57,44,tt2560140,Attack on Titan,2013
+2023-W42,tv,58,43,tt0238784,Gilmore Girls,2000
+2023-W42,tv,59,42,tt2861424,Rick and Morty,2013
+2023-W42,tv,60,41,tt0898266,The Big Bang Theory,2007
+2023-W42,tv,61,40,tt15567174,The Fall of the House of Usher,2023
+2023-W42,tv,62,39,tt13111078,Special Ops: Lioness,2023
+2023-W42,tv,63,38,tt0108778,Friends,1994
+2023-W42,tv,64,37,tt5180504,The Witcher,2019
+2023-W42,tv,65,36,tt14986406,Bleach: Thousand-Year Blood War,2022
+2023-W42,tv,66,35,tt0472954,It's Always Sunny in Philadelphia,2005
+2023-W42,tv,67,34,tt0374463,The Pacific,2010
+2023-W42,tv,68,33,tt8388390,Chucky,2021
+2023-W42,tv,69,32,tt2802850,Fargo,2014
+2023-W42,tv,70,31,tt9174582,Brassic,2019
+2023-W42,tv,71,30,tt1489428,Justified,2010
+2023-W42,tv,72,29,tt3006802,Outlander,2014
+2023-W42,tv,73,28,tt1442437,Modern Family,2009
+2023-W42,tv,74,27,tt6517102,Castlevania,2017
+2023-W42,tv,75,26,tt14524712,Beckham,2023
+2023-W42,tv,76,25,tt0844441,True Blood,2008
+2023-W42,tv,77,24,tt3581920,The Last of Us,2023
+2023-W42,tv,78,23,tt11198330,House of the Dragon,2022
+2023-W42,tv,79,22,tt7908628,What We Do in the Shadows,2019
+2023-W42,tv,80,21,tt14688458,Silo,2023
+2023-W42,tv,81,20,tt0106179,The X-Files,1993
+2023-W42,tv,82,19,tt0412142,House,2004
+2023-W42,tv,83,18,tt0460627,Bones,2005
+2023-W42,tv,84,17,tt2930604,Star Wars Rebels,2014
+2023-W42,tv,85,16,tt0096697,The Simpsons,1989
+2023-W42,tv,86,15,tt17043230,Quantum Leap,2022
+2023-W42,tv,87,14,tt2741602,The Blacklist,2013
+2023-W42,tv,88,13,tt0306414,The Wire,2002
+2023-W42,tv,89,12,tt0118401,Midsomer Murders,1997
+2023-W42,tv,90,11,tt0458290,Star Wars: The Clone Wars,2008
+2023-W42,tv,91,10,tt1405406,The Vampire Diaries,2009
+2023-W42,tv,92,9,tt7942796,Magnum P.I.,2018
+2023-W42,tv,93,8,tt13443470,Wednesday,2022
+2023-W42,tv,94,7,tt2306299,Vikings,2013
+2023-W42,tv,95,6,tt15248880,Adventure Time: Fionna & Cake,2023
+2023-W42,tv,96,5,tt0149460,Futurama,1999
+2023-W42,tv,97,4,tt15483276,Harlan Coben's Shelter,2023
+2023-W42,tv,98,3,tt0411008,Lost,2004
+2023-W42,tv,99,2,tt2640044,Masters of the Air,2024
+2023-W42,tv,100,1,tt8559532,The Changeling,2023
+2023-W43,tv,1,100,tt15567174,The Fall of the House of Usher,2023
+2023-W43,tv,2,99,tt13159924,Gen V,2023
+2023-W43,tv,3,98,tt17720272,Goosebumps,2023
+2023-W43,tv,4,97,tt9140554,Loki,2021
+2023-W43,tv,5,96,tt18347622,Bodies,2023
+2023-W43,tv,6,95,tt2861424,Rick and Morty,2013
+2023-W43,tv,7,94,tt13911628,Lessons in Chemistry,2023
+2023-W43,tv,8,93,tt7767422,Sex Education,2019
+2023-W43,tv,9,92,tt1844624,American Horror Story,2011
+2023-W43,tv,10,91,tt13622776,Ahsoka,2023
+2023-W43,tv,11,90,tt1632701,Suits,2011
+2023-W43,tv,12,89,tt1190634,The Boys,2019
+2023-W43,tv,13,88,tt7203552,The Morning Show,2019
+2023-W43,tv,14,87,tt0944947,Game of Thrones,2011
+2023-W43,tv,15,86,tt2531336,Lupin,2021
+2023-W43,tv,16,85,tt6486762,The Continental: From the World of John Wick,2023
+2023-W43,tv,17,84,tt14124236,Frasier,2023
+2023-W43,tv,18,83,tt13062500,The Walking Dead: Daryl Dixon,2023
+2023-W43,tv,19,82,tt7462410,The Wheel of Time,2021
+2023-W43,tv,20,81,tt4236770,Yellowstone,2018
+2023-W43,tv,21,80,tt11000902,Our Flag Means Death,2022
+2023-W43,tv,22,79,tt6763664,The Haunting of Hill House,2018
+2023-W43,tv,23,78,tt1520211,The Walking Dead,2010
+2023-W43,tv,24,77,tt4270492,Billions,2016
+2023-W43,tv,25,76,tt11737520,One Piece,2023
+2023-W43,tv,26,75,tt11691774,Only Murders in the Building,2021
+2023-W43,tv,27,74,tt0413573,Grey's Anatomy,2005
+2023-W43,tv,28,73,tt0903747,Breaking Bad,2008
+2023-W43,tv,29,72,tt13323596,The Long Shadow,2023
+2023-W43,tv,30,71,tt13355234,The Reckoning,2023
+2023-W43,tv,31,70,tt0075596,Three's Company,1976
+2023-W43,tv,32,69,tt10574558,Midnight Mass,2021
+2023-W43,tv,33,68,tt6741278,Invincible,2021
+2023-W43,tv,34,67,tt14452776,The Bear,2022
+2023-W43,tv,35,66,tt12343534,Jujutsu Kaisen,2020
+2023-W43,tv,36,65,tt1586680,Shameless,2011
+2023-W43,tv,37,64,tt14168162,Bosch: Legacy,2022
+2023-W43,tv,38,63,tt17220216,Monarch: Legacy of Monsters,2023
+2023-W43,tv,39,62,tt0106004,Frasier,1993
+2023-W43,tv,40,61,tt0460681,Supernatural,2005
+2023-W43,tv,41,60,tt0436992,Doctor Who,2005
+2023-W43,tv,42,59,tt4574334,Stranger Things,2016
+2023-W43,tv,43,58,tt19072562,Kaala Paani,2023
+2023-W43,tv,44,57,tt0141842,The Sopranos,1999
+2023-W43,tv,45,56,tt0388629,One Piece,1999
+2023-W43,tv,46,55,tt2085059,Black Mirror,2011
+2023-W43,tv,47,54,tt6226232,Young Sheldon,2017
+2023-W43,tv,48,53,tt7660850,Succession,2018
+2023-W43,tv,49,52,tt2356777,True Detective,2014
+2023-W43,tv,50,51,tt0386676,The Office,2005
+2023-W43,tv,51,50,tt10986410,Ted Lasso,2020
+2023-W43,tv,52,49,tt14524712,Beckham,2023
+2023-W43,tv,53,48,tt7826376,Upload,2020
+2023-W43,tv,54,47,tt2442560,Peaky Blinders,2013
+2023-W43,tv,55,46,tt14586544,Billy the Kid,2022
+2023-W43,tv,56,45,tt0452046,Criminal Minds,2005
+2023-W43,tv,57,44,tt9737326,Invasion,2021
+2023-W43,tv,58,43,tt0898266,The Big Bang Theory,2007
+2023-W43,tv,59,42,tt0203259,Law & Order: Special Victims Unit,1999
+2023-W43,tv,60,41,tt0238784,Gilmore Girls,2000
+2023-W43,tv,61,40,tt13444912,The Midnight Club,2022
+2023-W43,tv,62,39,tt0364845,NCIS,2003
+2023-W43,tv,63,38,tt0108778,Friends,1994
+2023-W43,tv,64,37,tt9071808,Found,2023
+2023-W43,tv,65,36,tt7587890,The Rookie,2018
+2023-W43,tv,66,35,tt3032476,Better Call Saul,2015
+2023-W43,tv,67,34,tt14921986,Interview with the Vampire,2022
+2023-W43,tv,68,33,tt0185906,Band of Brothers,2001
+2023-W43,tv,69,32,tt2560140,Attack on Titan,2013
+2023-W43,tv,70,31,tt13443470,Wednesday,2022
+2023-W43,tv,71,30,tt10970552,The Haunting of Bly Manor,2020
+2023-W43,tv,72,29,tt5969074,Naked Attraction,2016
+2023-W43,tv,73,28,tt0101205,Step by Step,1991
+2023-W43,tv,74,27,tt21955290,Payback,2023
+2023-W43,tv,75,26,tt0096697,The Simpsons,1989
+2023-W43,tv,76,25,tt4786824,The Crown,2016
+2023-W43,tv,77,24,tt2802850,Fargo,2014
+2023-W43,tv,78,23,tt8388390,Chucky,2021
+2023-W43,tv,79,22,tt0472954,It's Always Sunny in Philadelphia,2005
+2023-W43,tv,80,21,tt1442437,Modern Family,2009
+2023-W43,tv,81,20,tt5180504,The Witcher,2019
+2023-W43,tv,82,19,tt9077530,Virgin River,2019
+2023-W43,tv,83,18,tt1830379,Top Boy,2011
+2023-W43,tv,84,17,tt0804484,Foundation,2021
+2023-W43,tv,85,16,tt8762206,Creepshow,2019
+2023-W43,tv,86,15,tt7908628,What We Do in the Shadows,2019
+2023-W43,tv,87,14,tt0460627,Bones,2005
+2023-W43,tv,88,13,tt0106179,The X-Files,1993
+2023-W43,tv,89,12,tt3581920,The Last of Us,2023
+2023-W43,tv,90,11,tt17043230,Quantum Leap,2022
+2023-W43,tv,91,10,tt0098904,Seinfeld,1989
+2023-W43,tv,92,9,tt0412142,House,2004
+2023-W43,tv,93,8,tt8111088,The Mandalorian,2019
+2023-W43,tv,94,7,tt1405406,The Vampire Diaries,2009
+2023-W43,tv,95,6,tt3006802,Outlander,2014
+2023-W43,tv,96,5,tt11198330,House of the Dragon,2022
+2023-W43,tv,97,4,tt0118401,Midsomer Murders,1997
+2023-W43,tv,98,3,tt0306414,The Wire,2002
+2023-W43,tv,99,2,tt2741602,The Blacklist,2013
+2023-W43,tv,100,1,tt14688458,Silo,2023
