@@ -6,8 +6,9 @@ Nodig: een gratis TMDB-sleutel in de omgevingsvariabele TMDB_TOKEN
 (de "API Read Access Token" of de kortere "API Key", beide werken).
 
 - Titels die nog niet in titles.json staan, worden opgezocht.
-- Voor titels in de lijsten van de laatste week wordt de streaminginfo
-  wekelijks vernieuwd, omdat het aanbod verandert.
+- Het streamingaanbod verandert, dus het wordt regelmatig opnieuw gecontroleerd:
+  titels in de lijsten van de laatste week elke week, alle andere titels
+  elke 4 weken (de oudste eerst, maximaal MAX_OUD_PER_RUN per run).
 """
 import csv
 import datetime
@@ -24,7 +25,9 @@ TITLES = DATA / "titles.json"
 API = "https://api.themoviedb.org/3"
 LAND = "BE"
 TAAL = "nl-BE"
-VERNIEUW_NA_DAGEN = 6
+VERNIEUW_HUIDIG_DAGEN = 6    # titels in de huidige lijsten
+VERNIEUW_OUD_DAGEN = 28      # alle andere titels
+MAX_OUD_PER_RUN = 500        # zodat een run niet te lang duurt
 
 
 def maak_sessie(token: str) -> requests.Session:
@@ -120,14 +123,24 @@ def main() -> int:
     db = json.loads(TITLES.read_text(encoding="utf-8")) if TITLES.exists() else {}
     vandaag = datetime.date.today()
 
-    def verouderd(e):
+    def leeftijd(e):
         try:
-            return (vandaag - datetime.date.fromisoformat(e.get("updated", ""))).days >= VERNIEUW_NA_DAGEN
+            return (vandaag - datetime.date.fromisoformat(e.get("updated", ""))).days
         except ValueError:
-            return True
+            return 10_000
 
-    todo = [i for i in chart_van if i not in db or (i in huidig and verouderd(db[i]))]
-    print(f"{len(chart_van)} titels in de data, {len(todo)} op te zoeken of te vernieuwen")
+    nieuw = [i for i in chart_van if i not in db]
+    huidig_oud = [i for i in chart_van if i in db and i in huidig
+                  and leeftijd(db[i]) >= VERNIEUW_HUIDIG_DAGEN]
+    overig_oud = sorted(
+        (i for i in chart_van if i in db and i not in huidig
+         and leeftijd(db[i]) >= VERNIEUW_OUD_DAGEN),
+        key=lambda i: -leeftijd(db[i]),
+    )
+    todo = nieuw + huidig_oud + overig_oud[:MAX_OUD_PER_RUN]
+    print(f"{len(chart_van)} titels in de data: {len(nieuw)} nieuw, "
+          f"{len(huidig_oud)} uit de huidige lijsten te vernieuwen, "
+          f"{min(len(overig_oud), MAX_OUD_PER_RUN)} van {len(overig_oud)} oudere titels te vernieuwen")
 
     s = maak_sessie(token)
     niet_gevonden = 0

@@ -355,6 +355,10 @@ function totalsFor(chart, py) {
 }
 
 const genresOf = id => meta[id]?.genres || [];
+const checked = id => {
+  const u = meta[id]?.updated;
+  return u ? ` (gecontroleerd op ${new Date(u).toLocaleDateString("nl-BE", { day: "numeric", month: "long", year: "numeric" })})` : "";
+};
 const meta_link = id => meta[id]?.link || `https://www.justwatch.com/be/zoeken?q=${encodeURIComponent(id)}`;
 const provsOf = id => meta[id]?.providers || [];
 
@@ -448,7 +452,7 @@ function render() {
     if (g.length) meta += `<span class="genres">${esc(g.join(", "))}</span>`;
     const pv = provsOf(r.id);
     const provHtml = pv.length
-      ? `<a class="provs" href="${esc(meta_link(r.id))}" target="_blank" rel="noopener" title="Te zien op ${esc(pv.map(p => p.name).join(", "))}">` +
+      ? `<a class="provs" href="${esc(meta_link(r.id))}" target="_blank" rel="noopener" title="Te zien op ${esc(pv.map(p => p.name).join(", "))}${checked(r.id)}">` +
         pv.map(p => p.logo
           ? `<img src="https://image.tmdb.org/t/p/w92${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" width="22" height="22">`
           : "").join("") + `</a>`
