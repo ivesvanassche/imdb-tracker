@@ -124,7 +124,39 @@ def parse_pagina(page: str) -> list[dict]:
             "title": html.unescape(re.sub(r"<[^>]+>", "", a.group(2))).strip(),
             "year": jaar.group(1) if jaar else "",
         })
-    return rows[:100]
+    if len(rows) >= 50:
+        return rows[:100]
+
+    # Onbekende (oudere) opmaak: alle titellinks in volgorde van de pagina
+    return parse_generiek(page)
+
+
+def parse_generiek(page: str) -> list[dict]:
+    """Noodoplossing voor opmaak die we niet kennen: neem de titellinks
+    met tekst in de volgorde waarin ze op de pagina staan. Alleen
+    aanvaard als dat ongeveer 100 unieke titels oplevert."""
+    # Navigatie en zijbalken zoveel mogelijk wegknippen
+    for begin in ('id="main"', "id='main'", 'class="chart', 'id="pagecontent"'):
+        i = page.find(begin)
+        if i != -1:
+            page = page[i:]
+            break
+    rows, seen = [], set()
+    patroon = re.compile(
+        r'<a\b[^>]*href="(?:https?://(?:www\.)?imdb\.com)?/title/(tt\d+)/?[^"]*"[^>]*>(.*?)</a>',
+        re.S | re.I,
+    )
+    for m in patroon.finditer(page):
+        tekst = html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
+        if not tekst or m.group(1) in seen:
+            continue  # posterlinks zonder tekst, of dubbels
+        seen.add(m.group(1))
+        na = re.match(r"\s*(?:<[^>]+>\s*)*\(?(\d{4})", page[m.end():m.end() + 120])
+        rows.append({
+            "rank": len(rows) + 1, "id": m.group(1), "title": tekst,
+            "year": na.group(1) if na else "",
+        })
+    return rows[:100] if 80 <= len(rows) <= 140 else []
 
 
 def bewaar(nieuwe_rijen: list[dict]) -> None:
@@ -177,7 +209,8 @@ def main() -> int:
             op_rij = 0
             rows = parse_pagina(r.text)
             if len(rows) < 50:
-                print(f"  {week}: overgeslagen ({len(rows)} titels herkend)")
+                print(f"  {week}: overgeslagen ({len(rows)} titels herkend)"
+                      f" -> https://web.archive.org/web/{ts}/{original}")
                 mislukt.append(week)
                 continue
             print(f"  {week}: {len(rows)} titels")
