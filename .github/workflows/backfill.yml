@@ -4,16 +4,18 @@ on:
   workflow_dispatch:
     inputs:
       van:
-        description: "Beginjaar"
-        default: "2025"
+        description: "Begin: jaar (2025) of jaar-maand (2025-03)"
+        default: "2026-01"
         required: true
       tot:
-        description: "Eindjaar"
-        default: "2026"
+        description: "Einde, inclusief: jaar (2026) of jaar-maand (2026-03)"
+        default: "2026-03"
         required: true
 
 permissions:
   contents: write
+
+concurrency: imdb-data
 
 jobs:
   backfill:
@@ -25,7 +27,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python backfill.py --van ${{ inputs.van }} --tot ${{ inputs.tot }}
+      - run: python -u backfill.py --van "${{ inputs.van }}" --tot "${{ inputs.tot }}"
+      - name: Genres en streamingdiensten (TMDB)
+        run: python -u enrich.py
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
       - name: Commit resultaten
         if: always()
         run: |
@@ -33,6 +39,6 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add data/
           git diff --cached --quiet && exit 0
-          git commit -m "Historische IMDb-data ${{ inputs.van }}-${{ inputs.tot }}"
+          git commit -m "Historische IMDb-data ${{ inputs.van }} tot ${{ inputs.tot }}"
           git pull --rebase
           git push
