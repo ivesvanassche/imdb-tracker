@@ -6,6 +6,9 @@ Score per week: plaats 1 = 100 punten ... plaats 100 = 1 punt.
 Resultaat:
   data/history.csv  -> elke week, elke notering
   data/totals.csv   -> totaalscore per titel (per lijst)
+
+Ophalen gebeurt eerst via IMDb's eigen data-API (GraphQL);
+lukt dat niet, dan via de gewone chartpagina.
 """
 import csv
 import datetime
@@ -18,9 +21,10 @@ from pathlib import Path
 import requests
 
 CHARTS = {
-    "film": "https://www.imdb.com/chart/moviemeter/",
-    "tv": "https://www.imdb.com/chart/tvmeter/",
+    "film": ("MOST_POPULAR_MOVIES", "https://www.imdb.com/chart/moviemeter/"),
+    "tv": ("MOST_POPULAR_TV_SHOWS", "https://www.imdb.com/chart/tvmeter/"),
 }
+GRAPHQL_URL = "https://caching.graphql.imdb.com/"
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -38,8 +42,51 @@ def points(rank: int) -> int:
     return max(0, 101 - rank)
 
 
+# ---------- Methode 1: IMDb GraphQL API ----------
+
+def fetch_graphql(chart_type: str) -> list[dict]:
+    query = (
+        "query { chartTitles(first: 100, chart: {chartType: %s}) {"
+        " edges { currentRank node { id titleText { text } releaseYear { year } } } } }"
+        % chart_type
+    )
+    r = requests.post(
+        GRAPHQL_URL,
+        json={"query": query},
+        headers={
+            **HEADERS,
+            "Content-Type": "application/json",
+            "Origin": "https://www.imdb.com",
+            "Referer": "https://www.imdb.com/",
+            "x-imdb-client-name": "imdb-web-next-localized",
+        },
+        timeout=30,
+    )
+    print(f"  GraphQL status: {r.status_code}")
+    r.raise_for_status()
+    data = r.json()
+    if data.get("errors"):
+        raise RuntimeError(f"GraphQL-fout: {data['errors'][0].get('message')}")
+
+    rows = []
+    for e in data["data"]["chartTitles"]["edges"]:
+        n = e.get("node") or {}
+        if not e.get("currentRank") or not n.get("id"):
+            continue
+        rows.append(
+            {
+                "rank": int(e["currentRank"]),
+                "id": n["id"],
+                "title": (n.get("titleText") or {}).get("text", ""),
+                "year": (n.get("releaseYear") or {}).get("year") or "",
+            }
+        )
+    return rows
+
+
+# ---------- Methode 2: chartpagina (HTML) ----------
+
 def _find_titles(obj, found):
-    """Zoekt recursief alle titel-objecten met een meterRanking in de pagina-JSON."""
     if isinstance(obj, dict):
         if obj.get("id") and "meterRanking" in obj and "titleText" in obj:
             found.append(obj)
@@ -50,8 +97,9 @@ def _find_titles(obj, found):
             _find_titles(v, found)
 
 
-def fetch_chart(url: str) -> list[dict]:
+def fetch_html(url: str) -> list[dict]:
     r = requests.get(url, headers=HEADERS, timeout=30)
+    print(f"  HTML status: {r.status_code}, {len(r.text)} tekens")
     r.raise_for_status()
     m = re.search(
         r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',
@@ -59,17 +107,15 @@ def fetch_chart(url: str) -> list[dict]:
         re.S,
     )
     if not m:
-        raise RuntimeError(f"Geen pagina-data gevonden op {url} (geblokkeerd?)")
+        raise RuntimeError("Geen pagina-data gevonden (waarschijnlijk geblokkeerd)")
 
     nodes: list[dict] = []
     _find_titles(json.loads(m.group(1)), nodes)
-
-    rows, seen = [], set()
+    rows = []
     for n in nodes:
         rank = (n.get("meterRanking") or {}).get("currentRank")
-        if not rank or n["id"] in seen:
+        if not rank:
             continue
-        seen.add(n["id"])
         rows.append(
             {
                 "rank": int(rank),
@@ -78,11 +124,33 @@ def fetch_chart(url: str) -> list[dict]:
                 "year": (n.get("releaseYear") or {}).get("year") or "",
             }
         )
-    rows.sort(key=lambda x: x["rank"])
-    if len(rows) < 50:
-        raise RuntimeError(f"Slechts {len(rows)} titels gevonden op {url}")
-    return rows[:100]
+    return rows
 
+
+def fetch_chart(chart: str) -> list[dict]:
+    chart_type, url = CHARTS[chart]
+    errors = []
+    for name, fn, arg in (("GraphQL", fetch_graphql, chart_type),
+                          ("HTML", fetch_html, url)):
+        try:
+            rows = fn(arg)
+            # dubbels eruit, sorteren, top 100
+            seen, clean = set(), []
+            for r in sorted(rows, key=lambda x: x["rank"]):
+                if r["id"] not in seen:
+                    seen.add(r["id"])
+                    clean.append(r)
+            if len(clean) < 50:
+                raise RuntimeError(f"slechts {len(clean)} titels gevonden")
+            print(f"  {chart}: {len(clean[:100])} titels via {name}")
+            return clean[:100]
+        except Exception as e:
+            print(f"  {name} mislukt: {e}")
+            errors.append(f"{name}: {e}")
+    raise RuntimeError(f"Ophalen van '{chart}' mislukt -> " + " | ".join(errors))
+
+
+# ---------- Opslaan en totalen ----------
 
 def load_history() -> list[dict]:
     if not HISTORY.exists():
@@ -96,17 +164,14 @@ def write_totals(history: list[dict]) -> None:
         lambda: {"points": 0, "weeks": 0, "best": 999, "last_rank": "", "last_week": ""}
     )
     for h in sorted(history, key=lambda x: x["week"]):
-        key = (h["chart"], h["id"])
-        a = agg[key]
+        a = agg[(h["chart"], h["id"])]
         a["title"], a["year"] = h["title"], h["year"]
         a["points"] += int(h["points"])
         a["weeks"] += 1
         a["best"] = min(a["best"], int(h["rank"]))
         a["last_rank"], a["last_week"] = h["rank"], h["week"]
 
-    rows = [
-        {"chart": c, "id": i, **a} for (c, i), a in agg.items()
-    ]
+    rows = [{"chart": c, "id": i, **a} for (c, i), a in agg.items()]
     rows.sort(key=lambda x: (x["chart"], -x["points"]))
     fields = ["chart", "points", "title", "year", "weeks", "best",
               "last_rank", "last_week", "id"]
@@ -125,14 +190,14 @@ def main() -> int:
     done = {(h["week"], h["chart"]) for h in history}
 
     new_rows = []
-    for chart, url in CHARTS.items():
+    for chart in CHARTS:
         if (week, chart) in done:
             print(f"{chart}: week {week} staat er al in, overgeslagen")
             continue
-        for t in fetch_chart(url):
+        print(f"{chart}: ophalen voor {week} ...")
+        for t in fetch_chart(chart):
             new_rows.append({"week": week, "chart": chart,
                              "points": points(t["rank"]), **t})
-        print(f"{chart}: {week} opgehaald")
 
     if new_rows:
         is_new = not HISTORY.exists()
