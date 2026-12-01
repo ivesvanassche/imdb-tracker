@@ -1,7 +1,7 @@
 chart,points,title,year,weeks,best,last_rank,last_week,id
 film,9376,The Shawshank Redemption,1994,227,21,64,2026-W49,tt0111161
 film,8264,Oppenheimer,2023,151,1,90,2026-W43,tt15398776
-film,7718,Interstellar,2014,216,15,94,2026-W49,tt0816692
+film,7897,Interstellar,2014,220,15,94,2026-W49,tt0816692
 film,7270,X,2022,123,8,93,2026-W45,tt13560574
 film,6718,The Godfather,1972,214,17,90,2026-W42,tt0068646
 film,5811,Sinners,2025,88,1,89,2026-W47,tt31193180
@@ -55,10 +55,10 @@ film,2755,Don't Worry Darling,2022,48,1,91,2024-W11,tt10731256
 film,2734,The Hunger Games: The Ballad of Songbirds & Snakes,2023,55,2,19,2026-W49,tt10545296
 film,2726,Indiana Jones and the Dial of Destiny,2023,45,1,90,2024-W07,tt1462764
 film,2724,Heretic,2024,54,5,121,2025-W46,tt28015403
+film,2722,The Dark Knight,2008,128,23,74,2026-W46,tt0468569
 film,2722,Frankenstein,2025,42,1,77,2026-W45,tt1312221
-film,2716,The Dark Knight,2008,127,23,74,2026-W46,tt0468569
 film,2709,The Ministry of Ungentlemanly Warfare,2024,50,3,76,2026-W42,tt5177120
-film,2679,Harry Potter and the Sorcerer's Stone,2001,124,32,100,2026-W49,tt0241527
+film,2698,Harry Potter and the Sorcerer's Stone,2001,125,32,100,2026-W49,tt0241527
 film,2673,Avengers: Doomsday,2026,57,4,6,2026-W49,tt21357150
 film,2669,Nope,2022,47,1,141,2024-W27,tt10954984
 film,2668,Conclave,2024,35,3,67,2025-W26,tt20215234
@@ -135,6 +135,7 @@ film,1968,Godzilla Minus One,2023,35,3,37,2026-W47,tt23289160
 film,1967,Gladiator,2000,51,4,90,2026-W32,tt0172495
 film,1965,A Minecraft Movie,2025,29,1,90,2025-W36,tt3566834
 film,1961,Avatar,2009,38,3,65,2026-W27,tt0499549
+film,1958,Hocus Pocus,1993,29,3,5,2026-W45,tt0107120
 film,1927,Scream VI,2023,39,1,44,2026-W11,tt17663992
 film,1927,Horizon: An American Saga - Chapter 1,2024,29,6,96,2025-W07,tt17505010
 film,1925,Napoleon,2023,29,1,96,2024-W16,tt13287846
@@ -159,8 +160,8 @@ film,1812,Abigail,2024,32,4,60,2026-W11,tt27489557
 film,1808,The Lord of the Rings: The Fellowship of the Ring,2001,79,16,74,2026-W49,tt0120737
 film,1804,The Covenant,2023,29,4,88,2023-W45,tt4873118
 film,1802,Pearl,2022,47,9,74,2024-W46,tt18925334
+film,1800,Mad Max: Fury Road,2015,33,5,122,2024-W38,tt1392190
 film,1795,The Northman,2022,38,19,96,2025-W04,tt11138512
-film,1790,Hocus Pocus,1993,27,3,5,2026-W45,tt0107120
 film,1789,Argylle,2024,26,1,71,2024-W25,tt15009428
 film,1781,Final Destination: Bloodlines,2025,26,1,115,2025-W38,tt9619824
 film,1774,Blink Twice,2024,31,4,78,2025-W13,tt14858658
@@ -199,7 +200,6 @@ film,1577,Aquaman and the Lost Kingdom,2023,23,5,97,2024-W16,tt9663764
 film,1568,In the Grey,2026,29,12,94,2026-W48,tt27681354
 film,1567,M3GAN,2022,31,4,47,2025-W27,tt8760708
 film,1563,Crime 101,2026,27,3,98,2026-W33,tt32430579
-film,1562,Mad Max: Fury Road,2015,29,5,122,2024-W38,tt1392190
 film,1538,Black Bag,2025,33,4,87,2026-W02,tt30988739
 film,1536,The Accountant 2,2025,26,5,88,2025-W36,tt7068946
 film,1536,Toy Story 5,2026,26,3,76,2026-W43,tt29355505
@@ -227,10 +227,12 @@ film,1413,Mean Girls,2024,23,3,84,2024-W25,tt11762114
 film,1405,Kinds of Kindness,2024,23,10,74,2024-W43,tt22408160
 film,1402,Blonde,2022,21,1,92,2023-W12,tt1655389
 film,1402,Leave the World Behind,2023,26,1,76,2026-W47,tt12747748
+film,1400,The Hunger Games,2012,34,12,13,2026-W49,tt1392170
 film,1394,Winnie-the-Pooh: Blood and Honey,2023,28,8,84,2024-W15,tt19623240
 film,1393,Renfield,2023,23,7,98,2023-W45,tt11358390
 film,1385,Megalopolis,2024,26,4,88,2024-W51,tt10128846
 film,1375,Bad Boys: Ride or Die,2024,22,2,48,2024-W43,tt4919268
+film,1368,Inside Out,2015,26,8,89,2024-W41,tt2096673
 film,1363,A Quiet Place: Day One,2024,21,3,82,2025-W03,tt13433802
 film,1351,Shelter,2026,29,6,85,2026-W36,tt32357218
 film,1347,Maestro,2023,24,6,30,2024-W13,tt5535276
@@ -247,7 +249,6 @@ film,1315,Late Night with the Devil,2023,25,8,40,2024-W46,tt14966898
 film,1310,Hokum,2026,24,8,83,2026-W46,tt35672862
 film,1308,Violent Night,2022,23,4,67,2026-W49,tt12003946
 film,1308,Wish,2023,26,7,84,2024-W21,tt11304740
-film,1292,The Hunger Games,2012,32,12,13,2026-W49,tt1392170
 film,1288,Together,2025,29,8,97,2026-W06,tt31184028
 film,1287,The Bride!,2026,20,7,82,2026-W26,tt30851137
 film,1283,The Phoenician Scheme,2025,20,11,69,2026-W02,tt30840798
@@ -262,6 +263,7 @@ film,1247,Teenage Mutant Ninja Turtles: Mutant Mayhem,2023,19,4,82,2023-W45,tt85
 film,1243,All of Us Strangers,2023,25,14,93,2024-W21,tt21192142
 film,1241,The Conjuring: Last Rites,2025,19,1,100,2025-W51,tt22898462
 film,1233,Now You See Me: Now You Don't,2025,28,6,65,2026-W42,tt4712810
+film,1226,Deadpool,2016,25,4,147,2024-W38,tt1431045
 film,1224,Anaconda,2025,20,7,75,2026-W19,tt33244668
 film,1222,Primetime,2026,16,5,39,2026-W49,tt34206385
 film,1219,Animal,2023,18,2,81,2024-W15,tt13751694
@@ -269,6 +271,7 @@ film,1217,The Apprentice,2024,21,8,46,2025-W13,tt8368368
 film,1213,Dhurandhar: The Revenge,2026,18,5,71,2026-W29,tt39139925
 film,1209,The Woman King,2022,24,5,89,2023-W12,tt8093700
 film,1204,Gran Turismo,2023,25,10,115,2024-W10,tt4495098
+film,1191,Star Wars: Episode VII - The Force Awakens,2015,12,1,3,2016-W04,tt2488496
 film,1185,Heart of the Beast,2026,15,3,22,2026-W49,tt7526136
 film,1184,Death of a Unicorn,2025,22,13,51,2025-W36,tt28443655
 film,1181,The Killer,2023,21,1,100,2024-W37,tt1136617
@@ -286,15 +289,16 @@ film,1145,Creed III,2023,19,2,86,2023-W28,tt11145118
 film,1145,Meg 2: The Trench,2023,18,4,78,2023-W45,tt9224104
 film,1145,The Crow,2024,22,5,37,2024-W41,tt1340094
 film,1144,A Christmas Story,1983,19,7,50,2026-W01,tt0085334
+film,1140,Creed,2015,16,3,83,2023-W14,tt3076658
 film,1140,Karate Kid: Legends,2025,23,8,46,2025-W41,tt1674782
 film,1139,Apex,2026,20,2,91,2026-W35,tt16431404
 film,1135,The Gray Man,2022,20,1,100,2023-W19,tt1649418
 film,1134,Hope,2026,18,10,98,2026-W49,tt27369017
-film,1133,Deadpool,2016,21,4,147,2024-W38,tt1431045
 film,1130,The Gorge,2025,22,1,86,2025-W32,tt13654226
 film,1124,The Watchers,2024,23,6,96,2024-W41,tt26736843
 film,1121,The Expendables 4,2023,23,4,88,2024-W19,tt3291150
 film,1121,The Death of Robin Hood,2026,21,12,85,2026-W47,tt32273171
+film,1112,The Martian,2015,17,3,90,2026-W17,tt3659388
 film,1107,Juror #2,2024,20,8,65,2025-W30,tt27403986
 film,1103,Priscilla,2023,27,11,98,2024-W13,tt22041854
 film,1099,Scream,1996,28,23,23,2026-W45,tt0117571
@@ -319,12 +323,15 @@ film,1061,Kung Fu Panda 4,2024,21,8,135,2024-W29,tt21692408
 film,1047,Midsommar,2019,49,43,100,2026-W26,tt8772262
 film,1041,Haunted Mansion,2023,17,9,174,2023-W47,tt1695843
 film,1035,A House of Dynamite,2025,19,1,87,2026-W04,tt32376165
+film,1031,Spectre,2015,12,1,20,2016-W04,tt2379713
 film,1031,Ticket to Paradise,2022,24,15,98,2023-W21,tt14109724
 film,1029,Happy Gilmore 2,2025,17,1,92,2025-W40,tt31868189
-film,1019,Inside Out,2015,22,10,89,2024-W41,tt2096673
+film,1023,Star Wars: Episode IV - A New Hope,1977,21,5,99,2025-W23,tt0076759
+film,1019,The Hunger Games: Mockingjay - Part 2,2015,17,1,68,2026-W49,tt1951266
 film,1017,The Smashing Machine,2025,19,5,77,2026-W08,tt11214558
 film,1009,Practical Magic,1998,20,5,53,2026-W45,tt0120791
 film,1005,No Other Choice,2025,26,20,93,2026-W17,tt1527793
+film,1004,Halloween,1978,19,8,8,2026-W45,tt0077651
 film,1002,Pulp Fiction,1994,75,32,99,2026-W23,tt0110912
 film,1000,The Roses,2025,19,15,93,2026-W02,tt31973693
 film,998,Song Sung Blue,2025,21,20,93,2026-W33,tt30343021
@@ -339,11 +346,14 @@ film,974,Despicable Me 4,2024,17,7,88,2025-W12,tt7510222
 film,971,The Wolf of Wall Street,2013,51,38,94,2025-W17,tt0993846
 film,968,Tuner,2025,24,19,99,2026-W46,tt33296751
 film,967,Aftersun,2022,21,21,96,2023-W16,tt19770238
+film,966,Love,2015,45,10,94,2025-W18,tt3774694
 film,965,Beverly Hills Cop: Axel F,2024,14,1,62,2024-W34,tt3083016
 film,965,Verity,2026,14,4,53,2026-W49,tt32261958
 film,962,Transformers One,2024,17,9,103,2024-W51,tt8864596
+film,961,The Hateful Eight,2015,12,2,4,2016-W04,tt3460252
 film,961,Flow,2024,15,11,65,2025-W17,tt4772188
 film,961,War Machine,2026,19,1,95,2026-W31,tt15940132
+film,960,Batman v Superman: Dawn of Justice,2016,12,2,9,2016-W04,tt2975590
 film,958,The Grinch,2018,23,36,82,2026-W49,tt2709692
 film,958,Demon Slayer: Kimetsu no Yaiba- The Movie - Infinity Castle,2025,18,4,94,2025-W48,tt32820897
 film,957,Novocaine,2025,19,10,91,2025-W40,tt29603959
@@ -358,16 +368,19 @@ film,937,Smile 2,2024,21,7,99,2025-W17,tt29268110
 film,927,It,2017,27,11,70,2026-W45,tt1396484
 film,926,How to Make a Killing,2026,20,16,76,2026-W30,tt4357198
 film,926,Evil Dead Burn,2026,19,5,80,2026-W45,tt31170389
+film,925,The Man from U.N.C.L.E.,2015,13,6,57,2024-W33,tt1638355
+film,920,X-Men: Apocalypse,2016,12,2,27,2016-W04,tt3385516
 film,920,Moana,2026,18,6,94,2026-W46,tt27419466
 film,918,RRR,2022,23,37,79,2023-W15,tt8178634
 film,917,The Exorcist: Believer,2023,15,5,98,2023-W47,tt12921446
 film,915,Clayface,2026,12,2,29,2026-W49,tt34890576
 film,914,Bones and All,2022,18,9,98,2023-W06,tt10168670
+film,907,Ant-Man,2015,14,9,83,2023-W11,tt0478970
 film,905,Scream,2022,27,25,57,2026-W11,tt11245972
 film,903,It's a Wonderful Life,1946,16,16,30,2026-W01,tt0038650
-film,897,Halloween,1978,17,8,8,2026-W45,tt0077651
-film,896,Creed,2015,12,3,83,2023-W14,tt3076658
+film,900,The Revenant,2015,12,2,2,2016-W04,tt1663202
 film,894,Guillermo del Toro's Pinocchio,2022,19,10,76,2023-W14,tt1488589
+film,892,Bridge of Spies,2015,12,11,21,2016-W04,tt3682448
 film,892,Dream Scenario,2023,21,21,66,2024-W16,tt21942866
 film,891,Practical Magic 2,2026,13,2,50,2026-W45,tt32588798
 film,887,Sing 2,2021,13,7,67,2022-W38,tt6467266
@@ -376,7 +389,6 @@ film,886,Remarkably Bright Creatures,2026,16,3,84,2026-W41,tt33100314
 film,885,John Wick,2014,25,6,78,2025-W26,tt2911666
 film,884,Reptile,2023,12,1,63,2023-W50,tt13274016
 film,882,Bodies Bodies Bodies,2022,17,23,91,2022-W46,tt8110652
-film,880,Love,2015,44,10,94,2025-W18,tt3774694
 film,878,Digger,2026,16,2,90,2026-W49,tt31450459
 film,877,Greenland 2: Migration,2026,16,12,66,2026-W23,tt14850054
 film,877,Teenage Sex and Death at Camp Miasma,2026,15,12,83,2026-W45,tt35298123
@@ -387,11 +399,13 @@ film,863,The Whisper Man,2026,13,1,84,2026-W46,tt11561116
 film,862,DC League of Super-Pets,2022,14,12,53,2022-W43,tt8912936
 film,861,Buddy,2026,15,9,85,2026-W49,tt37281055
 film,860,Freakier Friday,2025,16,7,55,2025-W50,tt31956415
+film,858,Suicide Squad,2016,12,1,1,2016-W04,tt1386697
 film,855,Jurassic Park,1993,20,24,42,2026-W30,tt0107290
 film,852,Drop,2025,22,10,98,2025-W48,tt32149847
 film,850,Trolls Band Together,2023,22,12,93,2024-W33,tt14362112
 film,848,The Lost City,2022,17,35,82,2022-W47,tt13320622
 film,848,Land of Bad,2024,22,8,137,2024-W38,tt19864802
+film,847,Jurassic World,2015,17,10,88,2025-W30,tt0369610
 film,843,Women Talking,2022,14,15,64,2023-W14,tt13669038
 film,841,See How They Run,2022,16,13,99,2023-W04,tt13640696
 film,837,The Boogeyman,2023,18,10,67,2023-W45,tt3427252
@@ -399,9 +413,9 @@ film,834,Miller's Girl,2024,22,7,234,2024-W28,tt8310486
 film,832,Flight Risk,2025,13,14,59,2025-W50,tt10078772
 film,831,I'm Still Here,2024,12,9,94,2025-W16,tt14961016
 film,829,Uncharted,2022,22,9,91,2023-W50,tt1464335
+film,821,The Nightmare Before Christmas,1993,20,16,16,2026-W45,tt0107688
 film,821,I Know What You Did Last Summer,2025,16,2,146,2025-W46,tt4045450
 film,820,The Polar Express,2004,20,37,76,2026-W01,tt0338348
-film,819,Star Wars: Episode IV - A New Hope,1977,17,5,99,2025-W23,tt0076759
 film,819,The Nun II,2023,13,7,79,2023-W47,tt10160976
 film,816,Eternity,2025,15,21,79,2026-W12,tt24950660
 film,815,The Boy and the Heron,2023,19,9,97,2024-W43,tt6587046
@@ -410,7 +424,9 @@ film,813,Home Alone 2: Lost in New York,1992,17,28,44,2026-W01,tt0104431
 film,812,Plane,2023,18,6,100,2025-W27,tt5884796
 film,805,Rental Family,2025,16,12,94,2026-W14,tt14142060
 film,802,The Order,2024,18,19,100,2025-W20,tt26625693
-film,796,Star Wars: Episode VII - The Force Awakens,2015,8,1,3,2016-W04,tt2488496
+film,797,Mission: Impossible - Rogue Nation,2015,19,28,56,2025-W24,tt2381249
+film,795,Captain America: Civil War,2016,12,2,28,2016-W04,tt3498820
+film,793,The Big Short,2015,11,4,72,2023-W38,tt1596363
 film,793,Society of the Snow,2023,12,3,95,2024-W14,tt16277242
 film,790,Terrifier 3,2024,12,1,74,2024-W52,tt27911000
 film,787,Ready or Not,2019,16,15,64,2026-W29,tt7798634
@@ -421,12 +437,11 @@ film,776,Terrifier,2016,12,8,95,2024-W48,tt4281724
 film,776,The Prestige,2006,27,23,94,2026-W47,tt0482571
 film,776,Coyote vs. Acme,2026,13,5,79,2026-W46,tt1756855
 film,774,Immaculate,2024,14,7,52,2024-W35,tt23137390
-film,773,The Big Short,2015,10,4,72,2023-W38,tt1596363
+film,772,Star Wars: Episode I - The Phantom Menace,1999,16,8,31,2024-W21,tt0120915
 film,770,The Holiday,2006,17,33,57,2026-W01,tt0457939
 film,770,If I Had Legs I'd Kick You,2025,17,26,99,2026-W14,tt18382850
 film,766,The Santa Clause,1994,21,38,86,2026-W01,tt0111070
 film,766,Wicker,2026,10,6,20,2026-W49,tt29611136
-film,763,The Nightmare Before Christmas,1993,18,16,16,2026-W45,tt0107688
 film,762,The First Omen,2024,17,9,149,2024-W32,tt5672290
 film,762,The Electric State,2025,13,2,84,2025-W20,tt7766378
 film,759,365 Days,2020,13,14,52,2022-W41,tt10886166
@@ -439,23 +454,24 @@ film,746,Nefarious,2023,16,14,96,2023-W32,tt14537248
 film,744,White Christmas,1954,16,27,61,2026-W01,tt0047673
 film,744,Extraction II,2023,12,2,84,2023-W34,tt12263384
 film,744,Runner,2026,15,6,57,2026-W49,tt31349844
-film,739,The Revenant,2015,8,2,2,2016-W04,tt1663202
+film,740,Krampus,2015,13,2,82,2025-W01,tt3850590
 film,739,Queer,2024,15,16,62,2025-W15,tt24176060
 film,735,The Accountant,2016,15,16,84,2025-W29,tt2140479
-film,733,The Martian,2015,13,9,90,2026-W17,tt3659388
 film,731,Kandahar,2023,16,23,64,2025-W36,tt5761544
 film,730,Dumb Money,2023,13,20,81,2024-W08,tt13957560
 film,730,Boy Kills World,2023,13,22,113,2024-W27,tt13923084
+film,727,Spotlight,2015,11,18,18,2016-W04,tt1895587
+film,726,Sicario,2015,15,6,81,2025-W13,tt3397884
 film,725,Nobody,2021,17,15,71,2026-W13,tt7888964
 film,725,Black Phone 2,2025,15,7,70,2026-W06,tt29644189
 film,724,White Noise,2022,14,4,64,2023-W11,tt6160448
 film,720,Other Mommy,2026,11,3,66,2026-W49,tt36586020
 film,718,Saiyaara,2025,10,5,52,2025-W41,tt28037987
-film,713,The Hateful Eight,2015,8,2,4,2016-W04,tt3460252
 film,713,Mayday,2026,10,1,63,2026-W44,tt28014327
 film,711,Missing,2023,14,21,90,2023-W24,tt10855768
 film,709,Bottoms,2023,14,16,97,2024-W12,tt17527468
 film,709,One Night Only,2026,13,8,72,2026-W42,tt37853455
+film,708,Legend,2015,12,16,16,2016-W04,tt3569230
 film,706,The Woman in Cabin 10,2025,11,1,71,2026-W02,tt7130300
 film,705,Orphan: First Kill,2022,13,5,97,2022-W42,tt11851548
 film,702,Death on the Nile,2022,21,41,41,2026-W30,tt7657566
@@ -478,26 +494,25 @@ film,674,Nonnas,2025,12,2,87,2025-W32,tt28309594
 film,670,Highest 2 Lowest,2025,9,3,60,2025-W41,tt31194612
 film,668,Pinocchio,2022,11,4,86,2023-W01,tt4593060
 film,667,Insidious: Out of the Further,2026,14,5,89,2026-W49,tt32393988
-film,666,Star Wars: Episode I - The Phantom Menace,1999,12,8,31,2024-W21,tt0120915
 film,665,Strange World,2022,9,13,40,2023-W04,tt10298840
 film,665,Fountain of Youth,2025,12,4,67,2025-W29,tt27075958
 film,664,Spider-Man: Into the Spider-Verse,2018,14,5,96,2026-W35,tt4633694
-film,663,The Hunger Games: Mockingjay - Part 2,2015,13,1,68,2026-W49,tt1951266
-film,662,Batman v Superman: Dawn of Justice,2016,8,2,9,2016-W04,tt2975590
-film,662,X-Men: Apocalypse,2016,8,2,27,2016-W04,tt3385516
 film,659,The Family Plan,2023,14,10,52,2025-W50,tt16431870
 film,659,Atlas,2024,10,2,134,2024-W28,tt14856980
 film,658,Hellraiser,2022,9,3,79,2022-W47,tt0887261
 film,658,Tony,2026,16,17,47,2026-W49,tt33095251
 film,656,Carry-On,2024,10,1,78,2025-W08,tt21382296
+film,655,In the Heart of the Sea,2015,10,7,90,2016-W04,tt1390411
 film,655,The Garfield Movie,2024,12,11,53,2024-W41,tt5779228
-film,652,Ant-Man,2015,11,18,83,2023-W11,tt0478970
 film,651,Jay Kelly,2025,13,1,57,2026-W06,tt30446847
+film,650,Trainwreck,2015,12,19,71,2016-W04,tt3152624
 film,650,Jaws,1975,19,32,86,2026-W30,tt0073195
 film,647,Wolf Man,2025,10,7,78,2025-W18,tt4216984
 film,647,Better Man,2024,13,14,76,2025-W13,tt14260836
+film,645,The Danish Girl,2015,9,7,22,2016-W04,tt0810819
 film,645,Ghosted,2023,13,2,100,2023-W28,tt15326988
 film,644,Back to Black,2024,12,29,63,2024-W25,tt21261712
+film,642,Joy,2015,10,4,24,2016-W04,tt2446980
 film,642,The Devil Wears Prada,2006,11,5,83,2026-W33,tt0458352
 film,640,Avatar Aang: The Last Airbender,2026,13,7,83,2026-W36,tt18259538
 film,639,I Want Your Sex,2026,11,15,37,2026-W39,tt32332915
@@ -507,36 +522,35 @@ film,635,Springsteen: Deliver Me from Nowhere,2025,12,8,70,2026-W08,tt31923069
 film,633,No Time to Die,2021,18,28,95,2026-W48,tt2382320
 film,633,"Red, White & Royal Blue",2023,11,6,71,2024-W21,tt10172266
 film,633,Normal,2025,14,19,78,2026-W39,tt31195136
-film,631,Spectre,2015,8,5,20,2016-W04,tt2379713
+film,631,The Addams Family,1991,21,12,95,2026-W45,tt0101272
 film,630,Insidious: The Red Door,2023,12,11,276,2023-W47,tt13405778
 film,629,Back in Action,2025,9,2,71,2025-W10,tt21191806
-film,628,The Danish Girl,2015,8,7,22,2016-W04,tt0810819
+film,626,Maze Runner: The Scorch Trials,2015,12,22,69,2016-W04,tt4046784
 film,624,Halloween Ends,2022,10,2,58,2022-W47,tt10665342
 film,623,Heads of State,2025,10,4,62,2025-W36,tt13357520
 film,622,Road House,1989,12,6,68,2024-W19,tt0098206
+film,620,Bone Tomahawk,2015,15,24,78,2024-W34,tt2494362
 film,620,12th Fail,2023,12,5,79,2024-W13,tt23849204
 film,617,Zootopia,2016,14,15,68,2026-W13,tt2948356
 film,616,Peter Pan & Wendy,2023,10,2,60,2023-W23,tt5635026
 film,616,Unfrosted,2024,9,3,85,2024-W26,tt14914430
 film,615,Migration,2023,19,37,93,2024-W37,tt6495056
 film,615,Wolfs,2024,13,5,94,2024-W50,tt14257582
-film,614,Joy,2015,8,4,24,2016-W04,tt2446980
 film,614,The Last House,2026,11,3,93,2026-W43,tt32268156
 film,611,Wildwood,2026,8,3,37,2026-W49,tt2056785
 film,610,Iron Lung,2026,13,3,90,2026-W26,tt27564844
 film,610,Troy,2004,12,7,87,2026-W39,tt0332452
+film,607,Brooklyn,2015,12,31,31,2016-W04,tt2381111
 film,607,Cobweb,2023,15,33,49,2023-W45,tt9100018
 film,607,No One Will Save You,2023,11,2,149,2023-W47,tt14509110
 film,603,Undertone,2025,15,23,55,2026-W30,tt35892608
 film,602,La bola negra,2026,13,36,84,2026-W49,tt35511966
-film,601,Captain America: Civil War,2016,8,2,28,2016-W04,tt3498820
 film,601,Vengeance,2022,12,33,80,2023-W08,tt11976532
 film,601,I Play Rocky,2026,10,6,11,2026-W49,tt11995650
 film,599,You Are So Not Invited to My Bat Mitzvah,2023,8,3,54,2023-W41,tt21276878
 film,599,Stree 2: Sarkate Ka Aatank,2024,11,11,97,2024-W47,tt27510174
 film,599,Woman of the Hour,2023,10,5,56,2025-W03,tt7737800
 film,599,Colony,2026,17,41,86,2026-W44,tt34385135
-film,598,Mission: Impossible - Rogue Nation,2015,15,28,56,2025-W24,tt2381249
 film,597,Honey Don't!,2025,12,16,73,2026-W08,tt30645201
 film,596,Pain Hustlers,2023,10,6,80,2023-W50,tt15257160
 film,595,Hustle,2022,9,9,85,2022-W34,tt8009428
@@ -548,6 +562,7 @@ film,588,Ne Zha II,2025,12,12,56,2025-W36,tt34956443
 film,588,Minions & Monsters,2026,11,14,92,2026-W36,tt32890033
 film,586,Samaritan,2022,9,2,100,2022-W41,tt5500218
 film,586,The Furious,2025,13,16,99,2026-W34,tt33311069
+film,584,Star Wars: Episode III - Revenge of the Sith,2005,14,15,74,2025-W20,tt0121766
 film,583,Tetris,2023,9,7,79,2023-W21,tt12758060
 film,582,Freaky Tales,2024,10,15,46,2025-W36,tt21942598
 film,580,Heart of Stone,2023,9,5,91,2023-W40,tt13603966
@@ -555,28 +570,22 @@ film,580,Leo,2023,8,23,29,2023-W50,tt15654328
 film,578,Animals,2026,9,1,95,2026-W49,tt31049299
 film,577,The Machine,2023,9,18,25,2023-W41,tt11040844
 film,577,The Last Showgirl,2024,12,21,77,2025-W12,tt31193791
-film,576,Star Wars: Episode III - Revenge of the Sith,2005,12,15,74,2025-W20,tt0121766
 film,576,The Wrecking Crew,2026,10,5,93,2026-W14,tt33046197
 film,575,The Exorcist,1973,12,21,96,2026-W45,tt0070047
 film,574,The Man from Toronto,2022,8,6,62,2022-W33,tt11671006
-film,573,In the Heart of the Sea,2015,8,7,90,2016-W04,tt1390411
+film,573,The Ridiculous 6,2015,8,3,83,2016-W04,tt2479478
 film,573,Den of Thieves: Pantera,2025,13,18,121,2025-W20,tt8008948
 film,570,Another Simple Favor,2025,9,4,67,2025-W24,tt20214908
 film,568,Mission: Impossible,1996,13,20,82,2025-W26,tt0117060
 film,568,The Strangers: Chapter 1,2024,10,13,122,2024-W28,tt22050754
 film,568,The Ugly Stepsister,2025,13,13,83,2025-W41,tt29344903
-film,567,Spotlight,2015,8,18,18,2016-W04,tt1895587
-film,567,Suicide Squad,2016,8,1,1,2016-W04,tt1386697
 film,567,Good Boy,2025,11,16,129,2025-W47,tt35521922
-film,565,Krampus,2015,10,2,82,2025-W01,tt3850590
+film,565,Guardians of the Galaxy,2014,21,15,61,2023-W34,tt2015381
 film,564,Passenger,2026,12,13,68,2026-W36,tt33763941
 film,564,Unabomber,2026,10,2,100,2026-W48,tt6933238
 film,562,Tenet,2020,15,22,85,2026-W48,tt6723592
 film,562,After the Hunt,2025,10,7,86,2025-W52,tt32159989
-film,557,Bridge of Spies,2015,8,16,21,2016-W04,tt3682448
 film,553,Kantara,2022,12,11,98,2025-W43,tt15327088
-film,553,The Addams Family,1991,19,12,95,2026-W45,tt0101272
-film,548,The Man from U.N.C.L.E.,2015,9,15,57,2024-W33,tt1638355
 film,547,Spiderhead,2022,8,1,84,2022-W33,tt9783600
 film,547,The Passion of the Christ,2004,9,19,78,2026-W17,tt0335345
 film,546,Bros,2022,11,11,78,2022-W46,tt9731598
@@ -584,7 +593,6 @@ film,545,Tarot,2024,10,17,33,2024-W34,tt14088510
 film,544,Three Thousand Years of Longing,2022,8,14,75,2022-W42,tt9198364
 film,544,Mutiny,2026,11,4,97,2026-W47,tt32338669
 film,542,Fantastic Beasts: The Secrets of Dumbledore,2022,13,25,77,2023-W03,tt4123432
-film,540,Jurassic World,2015,13,27,88,2025-W30,tt0369610
 film,540,Old Dads,2023,8,3,94,2023-W50,tt18394190
 film,540,Nyad,2023,11,7,55,2024-W13,tt5302918
 film,539,Thirteen Lives,2022,9,3,99,2022-W40,tt12262116
@@ -594,14 +602,17 @@ film,532,Drive-Away Dolls,2024,10,20,53,2024-W14,tt19356262
 film,532,Happy Gilmore,1996,9,4,43,2025-W36,tt0116483
 film,532,The Lost Bus,2025,8,2,88,2025-W47,tt21103218
 film,532,Kantara: A Legend - Chapter 1,2025,7,8,62,2025-W47,tt26439764
+film,531,Point Break,2015,9,12,74,2016-W04,tt2058673
 film,530,House of Gucci,2021,12,27,89,2022-W37,tt11214590
 film,528,Heat,1995,22,23,70,2026-W28,tt0113277
 film,528,Over Your Dead Body,2026,11,13,94,2026-W33,tt34685692
 film,526,Weird: The Al Yankovic Story,2022,8,3,95,2023-W03,tt17076046
 film,526,Luckiest Girl Alive,2022,7,1,56,2022-W47,tt4595186
+film,522,Black Mass,2015,10,28,32,2016-W04,tt1355683
 film,520,Scrooged,1988,12,36,75,2026-W01,tt0096061
 film,520,Joy Ride,2023,14,16,92,2023-W36,tt15268244
 film,519,Bridget Jones: Mad About the Boy,2025,8,4,45,2025-W13,tt32063050
+film,516,Carol,2015,9,29,29,2016-W04,tt2402927
 film,516,The Bad Guys,2022,12,14,91,2022-W49,tt8115900
 film,514,Roald Dahl's Matilda the Musical,2022,13,8,85,2023-W28,tt3447590
 film,513,Here,2024,12,21,45,2025-W08,tt18272208
@@ -609,26 +620,26 @@ film,512,Independence Day,1996,9,6,90,2026-W29,tt0116629
 film,512,Dune: Part Three,2026,11,18,45,2026-W49,tt31378509
 film,512,Primate,2025,12,8,91,2026-W15,tt33028778
 film,511,Watcher,2022,13,17,90,2025-W11,tt12004038
-film,510,Point Break,2015,8,12,74,2016-W04,tt2058673
+film,509,Avengers: Age of Ultron,2015,12,36,65,2016-W04,tt2395427
 film,509,Elio,2025,11,21,99,2025-W41,tt4900148
 film,508,In a Violent Nature,2024,9,19,80,2024-W30,tt30321146
-film,507,Bone Tomahawk,2015,12,30,78,2024-W34,tt2494362
 film,506,Disenchanted,2022,7,4,49,2022-W51,tt1596342
 film,505,Ramayana,2026,7,3,24,2026-W49,tt27988879
 film,504,People We Meet on Vacation,2026,9,1,100,2026-W11,tt22740896
 film,502,Whitney Houston: I Wanna Dance with Somebody,2022,10,28,73,2023-W20,tt12193804
+film,501,The Good Dinosaur,2015,9,6,72,2016-W02,tt1979388
 film,501,Beast,2022,9,13,85,2022-W43,tt13223398
-film,500,Sicario,2015,11,6,81,2025-W13,tt3397884
-film,499,Legend,2015,8,16,16,2016-W04,tt3569230
 film,498,Good Fortune,2025,8,10,65,2025-W50,tt27543578
 film,497,Ebenezer,2026,7,2,12,2026-W49,tt38773219
 film,496,The Out-Laws,2023,7,5,71,2023-W34,tt11274492
+film,495,Kingsman: The Secret Service,2014,12,12,61,2024-W35,tt2802144
 film,494,The Munsters,2022,9,8,91,2022-W45,tt14813212
 film,493,Mission: Impossible - Fallout,2018,9,17,38,2025-W24,tt4912910
 film,493,Alien,1979,15,13,70,2025-W36,tt0078748
 film,492,Purple Hearts,2022,8,4,67,2024-W21,tt4614584
 film,492,Lisa Frankenstein,2024,9,21,110,2024-W17,tt21188080
 film,492,Leviticus,2026,11,15,96,2026-W37,tt39143902
+film,490,Room,2015,12,8,8,2016-W04,tt3170832
 film,487,Lou,2022,7,4,29,2022-W43,tt5315210
 film,487,Lift,2024,6,4,45,2024-W08,tt14371878
 film,487,Reminders of Him,2026,11,13,72,2026-W47,tt33714084
@@ -637,18 +648,20 @@ film,485,Presence,2024,10,18,96,2025-W26,tt28249919
 film,483,Enola Holmes 2,2022,7,2,61,2026-W28,tt14641788
 film,482,Strays,2023,9,14,77,2023-W43,tt15153532
 film,482,Leo,2023,7,4,80,2024-W02,tt5755238
+film,481,Ex Machina,2015,12,37,37,2016-W04,tt0470752
 film,481,Devotion,2022,10,20,84,2023-W08,tt7693316
 film,481,Ricky Stanicky,2024,9,7,182,2024-W20,tt1660648
-film,479,Guardians of the Galaxy,2014,17,15,61,2023-W34,tt2015381
 film,479,Jesus Revolution,2023,10,13,83,2023-W34,tt10098448
 film,478,A Simple Favor,2018,10,13,85,2025-W23,tt7040874
 film,478,Mortal Kombat,2021,11,15,93,2026-W32,tt0293429
 film,476,One Day,2011,8,15,64,2024-W16,tt1563738
 film,475,Nightbitch,2024,11,15,73,2025-W08,tt12810074
 film,475,Deep Cover,2025,10,3,98,2025-W32,tt31121295
+film,472,Youth,2015,11,19,77,2016-W04,tt3312830
 film,468,Boston Strangler,2023,8,6,62,2023-W17,tt2560078
 film,467,Morbius,2022,12,34,73,2022-W47,tt5108870
 film,466,Crimes of the Future,2022,12,13,89,2022-W47,tt14549466
+film,465,Everest,2015,11,18,48,2016-W04,tt2719848
 film,465,Casper,1995,14,41,41,2026-W45,tt0112642
 film,464,I Saw the TV Glow,2024,12,33,46,2024-W41,tt15574270
 film,464,28 Weeks Later,2007,9,6,72,2026-W04,tt0463854
@@ -657,28 +670,30 @@ film,462,Day Shift,2022,6,6,43,2022-W38,tt13314558
 film,462,The Good Nurse,2022,7,5,93,2022-W50,tt4273800
 film,461,Raiders of the Lost Ark,1981,7,16,37,2023-W30,tt0082971
 film,459,Murder Mystery 2,2023,7,5,99,2023-W20,tt15255288
+film,458,The Hunger Games: Catching Fire,2013,9,23,32,2026-W49,tt1951264
 film,457,Sisters,2015,7,20,42,2016-W04,tt1850457
 film,457,Swapped,2026,7,10,92,2026-W25,tt29552248
+film,456,Burnt,2015,7,10,61,2016-W04,tt2503944
 film,456,Hot Frosty,2024,7,8,66,2025-W01,tt32359447
-film,455,Kingsman: The Secret Service,2014,9,12,61,2024-W35,tt2802144
-film,454,Carol,2015,8,29,29,2016-W04,tt2402927
+film,454,Daddy's Home,2015,8,8,34,2016-W04,tt1528854
 film,453,Luther: The Fallen Sun,2023,7,9,72,2023-W17,tt3155298
 film,453,Mahavatar Narsimha,2024,8,20,70,2025-W40,tt34365591
-film,452,The Ridiculous 6,2015,6,3,83,2016-W04,tt2479478
 film,452,Kill,2023,8,27,58,2024-W39,tt28259207
 film,452,My Old Ass,2024,9,9,94,2025-W04,tt18559464
 film,451,Dear Santa,2024,8,6,94,2025-W03,tt2396431
 film,449,Lee,2023,11,27,90,2024-W48,tt5112584
 film,448,Tom Clancy's Jack Ryan: Ghost War,2026,9,4,88,2026-W27,tt34378301
 film,447,Return to Silent Hill,2026,8,11,50,2026-W11,tt22868010
+film,446,Crimson Peak,2015,8,4,96,2016-W01,tt2554274
+film,446,Star Wars: Episode VI - Return of the Jedi,1983,9,10,66,2023-W20,tt0086190
 film,446,Deadpool 2,2018,7,8,79,2024-W37,tt5463162
 film,446,The Old Guard 2,2025,7,5,45,2025-W32,tt14961624
+film,445,Goosebumps,2015,8,12,49,2016-W04,tt1051904
 film,444,Extraction,2020,6,8,65,2023-W30,tt8936646
 film,444,The Woman in the Yard,2025,8,18,51,2025-W27,tt31314296
 film,444,72 Hours,2026,6,4,60,2026-W36,tt36304003
 film,443,Last Breath,2025,9,19,109,2025-W20,tt14403504
 film,443,Mother Mary,2026,10,23,88,2026-W36,tt27200708
-film,442,Star Wars: Episode VI - Return of the Jedi,1983,8,10,66,2023-W20,tt0086190
 film,442,Magic Mike's Last Dance,2023,9,15,87,2023-W24,tt16280138
 film,441,To Catch a Killer,2023,11,26,38,2025-W11,tt10275534
 film,440,The Sea Beast,2022,6,4,62,2022-W34,tt9288046
@@ -691,11 +706,10 @@ film,436,The Six Triple Eight,2024,9,11,96,2025-W08,tt24458622
 film,436,The Life List,2025,7,3,112,2025-W20,tt2172954
 film,435,Hypnotic,2023,10,25,44,2023-W38,tt8080204
 film,435,Perfect Days,2023,16,42,89,2024-W21,tt27503384
-film,434,The Good Dinosaur,2015,7,6,72,2016-W02,tt1979388
-film,434,Brooklyn,2015,8,31,31,2016-W04,tt2381111
 film,434,Champions,2023,10,25,70,2023-W38,tt15339570
 film,431,Heart Eyes,2025,7,25,68,2025-W21,tt32558992
 film,431,Play Dirty,2025,7,3,107,2025-W47,tt18392014
+film,427,The Rocky Horror Picture Show,1975,13,28,69,2026-W45,tt0073629
 film,425,Mike & Nick & Nick & Alice,2026,8,3,92,2026-W20,tt27552099
 film,424,Falling for Christmas,2022,8,19,88,2023-W02,tt14715170
 film,423,Night Swim,2024,8,24,181,2024-W17,tt9682428
@@ -703,6 +717,8 @@ film,422,G20,2025,7,6,129,2025-W20,tt23476986
 film,419,Parasite,2019,22,29,92,2026-W06,tt6751668
 film,419,The Social Reckoning,2026,8,10,31,2026-W49,tt37510326
 film,416,The Further Mis-Adventures of Cliff Booth,2026,6,8,8,2026-W49,tt36408401
+film,415,The Gift,2015,8,7,99,2016-W01,tt4178092
+film,415,By the Sea,2015,7,14,71,2015-W51,tt3707106
 film,415,Blue Moon,2025,14,37,96,2026-W13,tt32536315
 film,414,80 for Brady,2023,11,21,100,2023-W18,tt18079362
 film,414,Tiger 3,2023,6,4,63,2024-W03,tt18411490
@@ -726,15 +742,14 @@ film,403,The Bad Guys 2,2025,9,31,75,2025-W39,tt30017619
 film,403,Outcome,2026,7,6,96,2026-W21,tt23724682
 film,402,Ladies First,2026,6,5,95,2026-W27,tt34611082
 film,402,Godzilla Minus Zero,2026,10,2,50,2026-W49,tt34384661
+film,401,The Hunger Games: Mockingjay - Part 1,2014,10,24,52,2026-W49,tt1951265
 film,401,We Have a Ghost,2023,7,2,74,2023-W14,tt7798604
 film,401,Fighter,2024,5,9,32,2024-W15,tt13818368
 film,401,A Different Man,2024,14,24,100,2025-W10,tt21097228
-film,400,The Hunger Games: Catching Fire,2013,8,23,32,2026-W49,tt1951264
 film,400,Persuasion,2022,7,5,66,2022-W34,tt13456318
 film,399,John Wick: Chapter 3 - Parabellum,2019,7,12,96,2023-W19,tt6146586
 film,397,A Good Person,2023,8,28,56,2023-W20,tt14153080
 film,397,Candy Cane Lane,2023,5,14,37,2024-W02,tt21328106
-film,396,Daddy's Home,2015,7,8,34,2016-W04,tt1528854
 film,396,The Wonderful Story of Henry Sugar,2023,8,8,84,2024-W13,tt16968450
 film,395,The Wonder,2022,7,7,78,2023-W04,tt9288822
 film,394,Love Again,2023,6,33,33,2023-W38,tt10276482
@@ -744,8 +759,10 @@ film,392,Rebel Moon - Part Two: The Scargiver,2024,6,3,54,2024-W34,tt23137904
 film,391,They Cloned Tyrone,2023,6,5,81,2023-W36,tt9873892
 film,391,One of Them Days,2025,9,26,55,2025-W16,tt32221196
 film,391,Chhaava,2025,9,26,46,2025-W17,tt27922706
+film,389,Inglourious Basterds,2009,23,62,100,2026-W09,tt0361748
 film,389,Motor City,2025,8,14,64,2026-W48,tt2012616
-film,388,Trainwreck,2015,8,38,71,2016-W04,tt3152624
+film,388,No Escape,2015,6,5,80,2015-W51,tt1781922
+film,388,The Peanuts Movie,2015,8,5,79,2015-W53,tt2452042
 film,388,Rebel Ridge,2024,5,2,85,2024-W43,tt11301886
 film,387,The Burial,2023,5,3,56,2023-W47,tt5648882
 film,386,War of the Worlds,2025,5,4,76,2026-W12,tt13186306
@@ -756,35 +773,40 @@ film,383,Love of Your Life,2026,7,5,60,2026-W47,tt34384900
 film,382,Emily the Criminal,2022,11,41,57,2023-W03,tt15255876
 film,382,Dog Man,2025,7,20,87,2025-W13,tt10954718
 film,382,Final Destination,2000,6,16,70,2025-W26,tt0195714
+film,381,The Intern,2015,9,40,78,2025-W27,tt2361509
 film,381,The Ten Commandments,1956,5,10,10,2026-W15,tt0049833
 film,381,Forgotten Island,2026,7,16,67,2026-W46,tt36583977
+film,379,Scouts Guide to the Zombie Apocalypse,2015,8,9,99,2016-W02,tt1727776
+film,379,Vacation,2015,10,42,77,2016-W01,tt1524930
 film,379,Straw,2025,5,2,49,2025-W29,tt32550101
+film,378,The Last Witch Hunter,2015,5,5,30,2016-W04,tt1618442
 film,378,Mean Girls,2004,11,26,98,2024-W12,tt0377092
 film,378,Oddity,2024,10,21,90,2024-W46,tt26470109
 film,377,Pathaan,2023,9,7,98,2023-W15,tt12844910
 film,376,Young Washington,2026,7,11,74,2026-W35,tt32104007
 film,375,The Beanie Bubble,2023,7,29,69,2023-W34,tt17007120
 film,374,Licorice Pizza,2021,9,29,52,2025-W40,tt11271038
+film,372,The Night Before,2015,7,8,72,2015-W52,tt3530002
 film,372,Citizen Vigilante,2026,5,5,63,2026-W30,tt35309713
-film,371,Maze Runner: The Scorch Trials,2015,8,25,69,2016-W04,tt4046784
-film,370,Inglourious Basterds,2009,21,62,100,2026-W09,tt0361748
+film,371,Southpaw,2015,10,32,88,2016-W02,tt1798684
 film,368,The School for Good and Evil,2022,6,4,95,2022-W49,tt2935622
+film,367,Pan,2015,7,23,54,2016-W02,tt3332064
 film,367,Christy,2025,7,7,47,2026-W17,tt32323252
 film,366,September 5,2024,10,35,74,2025-W13,tt28082769
 film,365,The Last Kingdom: Seven Kings Must Die,2023,5,3,76,2023-W21,tt15767808
 film,365,Dead of Winter,2025,7,22,39,2026-W11,tt7574556
 film,364,Elevation,2024,9,24,86,2025-W13,tt23558280
 film,362,Echo Valley,2025,5,6,51,2025-W29,tt27052633
-film,361,Ex Machina,2015,8,37,37,2016-W04,tt0470752
 film,359,Star Wars: Episode VIII,2017,5,9,76,2016-W04,tt2527336
 film,359,The Mother,2023,6,9,83,2023-W25,tt6968614
+film,358,Back to the Future,1985,12,15,72,2026-W14,tt0088763
 film,358,Not Okay,2022,6,10,38,2022-W34,tt14814040
 film,358,Imaginary,2024,7,28,55,2024-W16,tt26658104
+film,356,Terminator Genisys,2015,8,20,95,2016-W01,tt1340138
 film,355,Nosferatu: A Symphony of Horror,1922,8,26,64,2025-W07,tt0013442
 film,354,The Noel Diary,2022,6,11,70,2023-W01,tt13007592
 film,354,Chainsaw Man - The Movie: Reze Arc,2025,6,14,67,2025-W52,tt30472557
 film,353,Nowhere,2023,5,4,44,2023-W45,tt15789472
-film,352,Room,2015,8,8,8,2016-W04,tt3170832
 film,352,Flamin' Hot,2023,6,11,81,2023-W28,tt8105234
 film,351,The Crow,1994,8,25,84,2024-W39,tt0109506
 film,351,Arthur the King,2024,8,25,69,2024-W21,tt10720352
@@ -792,6 +814,7 @@ film,350,Holland,2025,5,6,59,2025-W17,tt3045628
 film,350,Champagne Problems,2025,5,13,70,2025-W52,tt33053440
 film,350,Jingle Bell Heist,2025,5,7,79,2026-W01,tt24852126
 film,350,Thrash,2026,5,2,94,2026-W20,tt32362890
+film,349,Ghostbusters,2016,8,31,97,2024-W15,tt1289401
 film,348,Me Time,2022,4,4,18,2022-W38,tt14309446
 film,348,Predator: Killer of Killers,2025,9,12,66,2025-W47,tt36463894
 film,347,Black Panther,2018,7,26,51,2023-W08,tt1825683
@@ -812,6 +835,7 @@ film,344,Friday the 13th,1980,8,26,26,2026-W45,tt0080761
 film,343,Trick 'r Treat,2007,10,31,31,2026-W45,tt0862856
 film,343,The Pickup,2025,5,10,18,2025-W36,tt30445556
 film,343,The Runner,2026,6,5,85,2026-W41,tt34564059
+film,341,Steve Jobs,2015,8,16,63,2016-W04,tt2080374
 film,340,Your Place or Mine,2023,6,14,100,2023-W12,tt12823454
 film,340,Upgraded,2024,5,22,52,2024-W12,tt21830902
 film,340,Mother of the Bride,2024,5,17,56,2024-W25,tt26926267
@@ -820,8 +844,8 @@ film,339,The Goat Life,2024,8,15,125,2024-W38,tt5525650
 film,339,Office Romance,2026,5,5,83,2026-W28,tt33397980
 film,338,Enola Holmes,2020,7,10,56,2026-W29,tt7846844
 film,338,Empire of Light,2022,10,32,69,2023-W12,tt14402146
-film,337,Ghostbusters,2016,7,31,97,2024-W15,tt1289401
 film,337,Heel,2025,6,25,93,2026-W15,tt34381258
+film,336,Concussion,2015,6,21,52,2016-W04,tt3322364
 film,336,Retribution,2023,6,16,64,2023-W41,tt6906292
 film,335,One Life,2023,12,40,87,2024-W16,tt13097932
 film,335,Paper Tiger,2026,7,35,35,2026-W49,tt34385689
@@ -830,11 +854,11 @@ film,334,Ice Road: Vengeance,2025,6,28,84,2025-W40,tt27621210
 film,333,War 2,2025,5,22,53,2025-W43,tt27425164
 film,332,Teen Wolf: The Movie,2023,4,9,42,2023-W08,tt15486810
 film,332,Happiness for Beginners,2023,6,11,75,2023-W36,tt15509244
-film,331,The Rocky Horror Picture Show,1975,11,28,69,2026-W45,tt0073629
 film,329,Fjord,2026,5,12,59,2026-W49,tt35410859
 film,329,Fall 2: Deadpoint,2026,5,20,66,2026-W43,tt31192372
 film,328,Fifty Shades of Grey,2015,11,27,108,2024-W28,tt2322441
 film,328,Miracle on 34th Street,1994,11,52,61,2026-W49,tt0110527
+film,327,Zoolander 2,2016,5,8,53,2016-W04,tt1608290
 film,327,John Wick: Chapter 2,2017,6,18,90,2023-W18,tt4425200
 film,327,The Nun,2018,8,31,97,2023-W45,tt5814060
 film,327,How to Train Your Dragon,2010,7,19,77,2025-W30,tt0892769
@@ -852,6 +876,7 @@ film,322,Hellraiser,1987,6,19,57,2022-W45,tt0093177
 film,322,Solo Mio,2026,7,23,74,2026-W13,tt32306991
 film,321,Salem's Lot,2024,6,15,51,2024-W46,tt10245072
 film,321,The Bluff,2026,4,2,48,2026-W13,tt14181714
+film,320,San Andreas,2015,7,32,94,2016-W01,tt2126355
 film,320,Jeepers Creepers: Reborn,2022,7,23,96,2022-W45,tt14121726
 film,320,Jailer,2023,7,43,76,2023-W40,tt11663228
 film,320,The Toxic Avenger,2023,11,31,31,2025-W41,tt1633359
@@ -872,13 +897,11 @@ film,313,Mr. Harrigan's Phone,2022,6,7,48,2022-W45,tt12908110
 film,313,Fantastic Four,2005,6,19,93,2025-W33,tt0120667
 film,313,Small Things Like These,2024,10,33,58,2025-W03,tt27196021
 film,313,Deep Water,2026,9,27,89,2026-W29,tt29516222
-film,312,The Hunger Games: Mockingjay - Part 1,2014,8,24,52,2026-W49,tt1951265
 film,312,The Stranger,2022,4,7,45,2022-W47,tt11897478
 film,312,Logan,2017,5,21,80,2024-W35,tt3315342
 film,312,Is This Thing On?,2025,12,28,65,2026-W14,tt28083456
 film,311,"Good Luck to You, Leo Grande",2022,6,15,99,2022-W31,tt13352968
 film,311,Knights of the Zodiac,2023,7,37,93,2023-W30,tt6528290
-film,310,Avengers: Age of Ultron,2015,8,36,65,2016-W04,tt2395427
 film,310,A Merry Little Ex-Mas,2025,5,26,56,2025-W52,tt34992378
 film,308,Slumberland,2022,4,6,55,2022-W51,tt13320662
 film,308,Irish Wish,2024,6,12,74,2024-W16,tt21957774
@@ -887,6 +910,8 @@ film,307,The Instigators,2024,6,12,94,2024-W39,tt24169886
 film,307,The Secret Woman,2026,4,12,36,2026-W39,tt37275992
 film,306,Lady Chatterley's Lover,2022,6,3,79,2023-W03,tt14369780
 film,306,The Blackening,2022,6,35,44,2023-W30,tt11703244
+film,305,Warcraft,2016,6,3,290,2024-W30,tt0803096
+film,305,The 33,2015,5,6,58,2015-W50,tt2006295
 film,305,Look Both Ways,2022,4,8,64,2022-W38,tt14298328
 film,305,Your Mother Your Mother Your Mother,2026,10,31,91,2026-W48,tt35856037
 film,304,My Policeman,2022,9,12,73,2022-W49,tt13139228
@@ -919,7 +944,6 @@ film,294,The Killer,2024,5,18,67,2024-W39,tt1121948
 film,294,Mulholland Drive,2001,6,22,94,2025-W27,tt0166924
 film,294,Night Always Comes,2025,3,3,3,2025-W36,tt31567422
 film,294,The Family Plan 2,2025,4,11,59,2025-W51,tt34276058
-film,293,Pan,2015,5,23,54,2016-W02,tt3332064
 film,293,Luck,2022,5,12,76,2022-W37,tt7214954
 film,293,X-Men,2000,6,40,49,2026-W35,tt0120903
 film,292,Jackpot!,2024,5,9,76,2024-W39,tt26940324
@@ -929,6 +953,7 @@ film,290,Am I Racist?,2024,5,23,61,2024-W46,tt33034103
 film,290,The Count of Monte-Cristo,2024,11,49,74,2025-W08,tt26446278
 film,289,Ghostbusters,1984,10,27,43,2026-W45,tt0087332
 film,289,The Kitchen,2023,4,15,47,2024-W07,tt4460800
+film,288,Gods of Egypt,2016,6,4,93,2015-W52,tt2404233
 film,288,The Conjuring,2013,9,17,67,2026-W45,tt1457767
 film,288,A Dog's Perfect Christmas,2026,4,13,43,2026-W49,tt38515310
 film,287,The Sound of Music,1965,6,38,55,2024-W52,tt0059742
@@ -940,6 +965,7 @@ film,286,Psycho,1960,4,10,72,2025-W44,tt0054215
 film,286,Dhamaal 4,2026,6,21,81,2026-W39,tt27548557
 film,285,Mad Max,1979,5,20,89,2024-W26,tt0079501
 film,284,Vesper,2022,5,21,53,2023-W06,tt20225374
+film,283,Victor Frankenstein,2015,5,14,62,2015-W51,tt1976009
 film,283,Father of the Bride,2022,4,14,57,2022-W29,tt13249596
 film,283,Self Reliance,2023,5,12,77,2024-W07,tt26084002
 film,283,Find Me Falling,2024,4,7,56,2024-W34,tt19862722
@@ -949,6 +975,8 @@ film,280,Melania,2026,6,2,61,2026-W12,tt35291758
 film,279,The King of Kings,2025,6,13,77,2025-W24,tt7967302
 film,278,To Leslie,2022,5,36,38,2023-W24,tt8129806
 film,278,Parthenope,2024,8,50,90,2025-W26,tt23853982
+film,277,Skyfall,2012,5,15,78,2015-W49,tt1074638
+film,277,A Very Murray Christmas,2015,5,10,42,2015-W53,tt4537842
 film,277,Rocky Aur Rani Kii Prem Kahaani,2023,5,19,93,2023-W41,tt14993250
 film,277,Fear Street: Prom Queen,2025,3,6,14,2025-W24,tt31433402
 film,276,Pizza Movie,2026,3,5,11,2026-W17,tt37209937
@@ -962,27 +990,25 @@ film,272,X-Men Origins: Wolverine,2009,5,24,89,2024-W35,tt0458525
 film,272,Ghost Soldier,2026,5,26,62,2026-W49,tt38686316
 film,271,The Room Next Door,2024,7,40,59,2025-W06,tt29439114
 film,271,Clown in a Cornfield,2025,6,32,32,2025-W26,tt23060698
-film,270,Concussion,2015,5,21,52,2016-W04,tt3322364
 film,270,Pride & Prejudice,2005,11,30,81,2025-W20,tt0414387
 film,270,Prometheus,2012,7,20,54,2026-W09,tt1446714
 film,269,Lokah Chapter One: Chandra,2025,6,29,195,2025-W47,tt33372494
-film,268,The Intern,2015,6,40,78,2025-W27,tt2361509
 film,268,Murder Mystery,2019,5,9,93,2023-W18,tt1618434
 film,268,Apartment 7A,2024,5,34,34,2024-W41,tt14371860
 film,268,How to Rob a Bank,2026,5,11,83,2026-W49,tt35866986
-film,267,A Very Murray Christmas,2015,4,10,42,2015-W53,tt4537842
 film,267,Saw,2004,5,33,46,2023-W45,tt0387564
 film,267,Brick,2025,4,8,79,2025-W33,tt31806049
 film,266,The Little Things,2021,10,36,48,2026-W39,tt10016180
 film,266,Super Mario Bros.,1993,6,21,73,2023-W19,tt0108255
 film,266,Caddo Lake,2024,4,9,69,2024-W47,tt15552142
-film,265,The Night Before,2015,4,8,72,2015-W52,tt3530002
 film,265,The Marsh King's Daughter,2023,5,25,57,2023-W50,tt8002382
 film,265,Beverly Hills Cop,1984,5,13,151,2024-W32,tt0086960
 film,265,Maria,2024,12,37,94,2025-W07,tt22893404
 film,264,Apocalypse Z: The Beginning of the End,2024,4,23,39,2024-W48,tt27599851
 film,264,Homestead,2024,5,40,50,2025-W08,tt29137778
+film,263,Anomalisa,2015,6,29,64,2016-W04,tt2401878
 film,263,The Weight,2026,6,28,28,2026-W44,tt10794054
+film,262,The Walk,2015,7,47,98,2016-W04,tt3488710
 film,262,The Old Guard,2020,4,10,52,2025-W30,tt7556122
 film,262,Enola Holmes 3,2026,4,9,80,2026-W31,tt32278481
 film,261,Seven,1995,18,68,100,2026-W39,tt0114369
@@ -991,7 +1017,6 @@ film,261,Take Care of Maya,2023,4,26,53,2023-W29,tt27542448
 film,261,Pretty Lethal,2026,4,12,49,2026-W17,tt26678938
 film,261,Hanuman Ansh,2026,6,33,79,2026-W41,tt39390582
 film,260,The Strangers: Chapter 3,2026,4,18,54,2026-W08,tt28682323
-film,259,Black Mass,2015,6,31,32,2016-W04,tt1355683
 film,259,Taylor Swift: The Eras Tour,2023,5,9,146,2023-W47,tt28814949
 film,259,Hillbilly Elegy,2020,5,10,93,2025-W07,tt6772802
 film,259,Lilo & Stitch,2002,5,18,136,2025-W26,tt0275847
@@ -1011,6 +1036,7 @@ film,255,Love Hurts,2025,6,30,77,2025-W21,tt30788842
 film,255,Tere Ishk Mein,2025,6,20,94,2026-W06,tt28142095
 film,255,Balls Up,2026,4,8,73,2026-W21,tt26735622
 film,254,Hurry Up Tomorrow,2025,4,8,30,2025-W23,tt26927452
+film,253,Independence Day: Resurgence,2016,8,4,56,2026-W28,tt1628841
 film,253,Unknown Number: The High School Catfish,2025,3,6,22,2025-W39,tt37674426
 film,252,Inside,2023,6,20,47,2023-W17,tt14781036
 film,252,The Naked Gun: From the Files of Police Squad!,1988,6,32,52,2025-W36,tt0095705
@@ -1024,6 +1050,7 @@ film,248,Girl in the Picture,2022,4,12,75,2022-W32,tt21059520
 film,248,This Is Me... Now,2024,6,25,89,2024-W12,tt30215084
 film,247,Jurassic World: Fallen Kingdom,2018,5,40,40,2025-W29,tt4881806
 film,247,Halloween,2018,9,46,46,2026-W45,tt1502407
+film,245,Casino Royale,2006,6,22,61,2026-W48,tt0381061
 film,245,Prey for the Devil,2022,4,32,61,2022-W47,tt9271672
 film,245,Planet of the Apes,2001,5,35,71,2024-W24,tt0133152
 film,245,Hellboy: The Crooked Man,2024,5,11,46,2024-W43,tt26757462
@@ -1036,6 +1063,7 @@ film,243,The Equalizer,2014,6,26,86,2024-W03,tt0455944
 film,243,Glass,2019,5,34,205,2024-W20,tt6823368
 film,242,Never Let Go,2024,6,28,51,2024-W43,tt14415204
 film,242,Little Brother,2026,4,8,92,2026-W30,tt34888871
+film,241,Secret in Their Eyes,2015,5,13,91,2015-W51,tt1741273
 film,241,Mission: Impossible III,2006,6,40,52,2025-W24,tt0317919
 film,241,We Bury the Dead,2024,5,29,29,2026-W08,tt29713093
 film,241,Soulm8te,2026,4,20,58,2026-W42,tt32654916
@@ -1043,6 +1071,7 @@ film,241,The Cycle,2026,4,12,88,2026-W47,tt32358390
 film,240,Living,2022,8,35,81,2023-W25,tt9051908
 film,240,Freelance,2023,7,28,85,2025-W33,tt15744298
 film,240,Fuze,2025,6,39,58,2026-W39,tt31189814
+film,239,Fantastic Four,2015,6,33,34,2025-W32,tt1502712
 film,239,Downton Abbey: A New Era,2022,6,39,97,2025-W39,tt11703710
 film,239,The Shift,2023,6,39,90,2024-W08,tt19406606
 film,239,In Your Dreams,2025,5,20,95,2025-W50,tt27604215
@@ -1053,14 +1082,13 @@ film,237,After Everything,2023,6,28,98,2024-W04,tt15334488
 film,237,Rise of the Planet of the Apes,2011,5,33,76,2024-W24,tt1318514
 film,237,Time Cut,2024,3,15,36,2024-W47,tt14857528
 film,236,Mission: Impossible - Ghost Protocol,2011,7,39,54,2025-W24,tt1229238
-film,236,Back to the Future,1985,10,44,72,2026-W14,tt0088763
 film,236,Oh. What. Fun.,2025,4,5,49,2026-W01,tt31998881
 film,236,Spider-Man,2002,4,32,59,2026-W35,tt0145487
 film,236,Irumudi,2026,6,44,64,2026-W41,tt39108319
+film,235,Spy,2015,8,54,92,2016-W02,tt3079380
 film,235,Father Stu,2022,6,31,96,2022-W42,tt14439896
 film,235,Adipurush,2023,3,20,20,2023-W27,tt12915716
 film,235,Mea Culpa,2024,4,10,57,2024-W12,tt26861992
-film,234,Zoolander 2,2016,4,24,53,2016-W04,tt1608290
 film,234,Narvik: Hitler's First Defeat,2022,4,24,89,2023-W08,tt9737876
 film,234,Role Play,2023,4,25,65,2024-W07,tt12964320
 film,234,The Four Seasons,1981,5,14,95,2025-W23,tt0082405
@@ -1078,7 +1106,7 @@ film,231,Now You See Me,2013,8,34,75,2025-W50,tt1670345
 film,231,Ice Cream Man,2026,4,18,57,2026-W41,tt36893729
 film,230,Ella McCay,2025,5,31,42,2026-W08,tt30096221
 film,230,The Magic Faraway Tree,2026,8,28,99,2026-W35,tt7734244
-film,229,Independence Day: Resurgence,2016,6,4,56,2026-W28,tt1628841
+film,229,Fantastic Beasts and Where to Find Them,2016,4,7,74,2016-W01,tt3183660
 film,229,Shaitaan,2024,4,25,25,2024-W21,tt27744786
 film,229,Ballad of a Small Player,2025,3,5,54,2025-W47,tt32063098
 film,229,Trap House,2025,5,40,82,2026-W12,tt10799690
@@ -1094,6 +1122,7 @@ film,227,I.S.S.,2023,4,27,34,2024-W08,tt13655120
 film,227,Faces of Death,2026,5,30,91,2026-W23,tt14619456
 film,227,Alpha,2026,4,26,72,2026-W37,tt28363783
 film,226,Jerry and Marge Go Large,2022,4,21,86,2022-W29,tt8323668
+film,225,13 Hours: The Secret Soldiers of Benghazi,2016,4,10,10,2016-W04,tt4172430
 film,225,Enchanted,2007,4,15,97,2022-W51,tt0461770
 film,225,Indiana Jones and the Temple of Doom,1984,7,35,67,2023-W30,tt0087469
 film,224,Thor: Ragnarok,2017,5,24,92,2022-W32,tt3501632
@@ -1103,13 +1132,13 @@ film,224,Wall to Wall,2025,3,13,33,2025-W32,tt32237537
 film,224,Firebreak,2026,3,24,24,2026-W11,tt33474179
 film,224,Sacrifice,2025,4,16,34,2026-W44,tt32268992
 film,223,Mad Max 2: The Road Warrior,1981,4,33,57,2024-W25,tt0082694
+film,222,Love the Coopers,2015,5,20,96,2015-W51,tt2279339
 film,222,The Greatest Beer Run Ever,2022,5,14,39,2022-W43,tt10268488
 film,222,The Age of Disclosure,2025,5,14,39,2025-W50,tt35520315
 film,222,Is God Is,2026,4,39,49,2026-W24,tt34379307
+film,221,The Huntsman Winter's War,2016,3,5,64,2015-W50,tt2381991
 film,221,Nutcrackers,2024,5,38,84,2025-W01,tt30144381
 film,221,Facing El Chapo,2026,3,10,53,2026-W37,tt39390497
-film,220,Youth,2015,7,35,77,2016-W04,tt3312830
-film,220,Everest,2015,7,48,48,2016-W04,tt2719848
 film,220,The Talented Mr. Ripley,1999,8,37,111,2024-W20,tt0134119
 film,220,That Christmas,2024,3,16,35,2025-W01,tt14855468
 film,220,Anniversary,2025,7,40,64,2026-W08,tt12583926
@@ -1126,6 +1155,7 @@ film,217,The Legend of Ochi,2025,6,33,33,2025-W23,tt8866456
 film,217,Relay,2024,5,29,74,2026-W03,tt11539996
 film,217,Kartavya,2026,3,14,36,2026-W23,tt39664733
 film,217,Onslaught,2026,4,24,27,2026-W42,tt32268691
+film,216,Knock Knock,2015,6,26,88,2015-W52,tt3605418
 film,216,Thor,2011,5,42,49,2023-W23,tt0800369
 film,216,Winnie-the-Pooh: Blood and Honey 2,2024,6,15,185,2024-W27,tt23330554
 film,216,The Wrong Paris,2025,3,6,61,2025-W41,tt33039440
@@ -1135,16 +1165,16 @@ film,215,Final Destination 2,2003,4,37,66,2025-W24,tt0309593
 film,214,Alien: Covenant,2017,4,17,114,2024-W38,tt2316204
 film,213,Pretty Baby,1978,5,26,46,2023-W17,tt0078111
 film,213,La Dolce Villa,2025,3,16,58,2025-W11,tt31519456
-film,212,Victor Frankenstein,2015,3,14,62,2015-W51,tt1976009
+film,212,Tomorrowland,2015,6,35,98,2015-W50,tt1964418
 film,212,The People We Hate at the Wedding,2022,3,21,49,2022-W50,tt9071456
 film,212,Finestkind,2023,5,32,52,2024-W08,tt7991508
 film,212,Americana,2023,4,40,40,2025-W36,tt17676734
+film,211,Chi-Raq,2015,3,13,51,2015-W51,tt4594834
 film,211,Romeo and Juliet,1968,4,16,54,2025-W03,tt0063518
 film,211,Jaane Jaan,2023,4,26,97,2023-W42,tt15748830
 film,211,One Mile,2026,3,20,36,2026-W11,tt24326458
 film,211,Welcome to the Jungle,2026,4,10,63,2026-W28,tt28540171
 film,211,Remain,2027,3,30,32,2026-W48,tt35621542
-film,210,The Walk,2015,6,47,98,2016-W04,tt3488710
 film,210,Skinamarink,2022,5,48,48,2023-W08,tt21307994
 film,210,How to Have Sex,2023,9,46,101,2024-W10,tt22890246
 film,209,Scott Pilgrim vs. the World,2010,4,24,58,2023-W50,tt0446029
@@ -1172,7 +1202,6 @@ film,203,I Used to Be Famous,2022,3,25,50,2022-W41,tt15807910
 film,203,Shrek 5,2027,3,16,61,2026-W26,tt6113186
 film,203,The Departed,2006,11,62,91,2026-W43,tt0407887
 film,203,Toy Story 4,2019,4,18,72,2026-W28,tt1979376
-film,202,Vacation,2015,6,42,77,2016-W01,tt1524930
 film,202,Liger,2022,3,33,35,2022-W37,tt4435072
 film,202,Last Christmas,2019,10,64,89,2026-W01,tt8623904
 film,201,Hereditary,2018,12,52,52,2026-W45,tt7784604
@@ -1207,10 +1236,12 @@ film,195,Spellbound,2024,4,22,234,2024-W51,tt7215232
 film,195,The Last Rodeo,2025,4,47,56,2025-W27,tt30908405
 film,195,Fixed,2025,3,36,36,2025-W36,tt8785038
 film,195,Guarding Stars,2026,2,2,5,2026-W49,tt6611324
+film,194,The Lobster,2015,5,32,62,2016-W02,tt3464902
 film,194,The 5th Wave,2016,3,7,7,2016-W04,tt2304933
 film,194,Lucky Baskhar,2024,5,22,86,2025-W03,tt27540542
 film,194,Whistle,2025,4,41,70,2026-W13,tt29550683
 film,194,Toy Story,1995,5,26,95,2026-W29,tt0114709
+film,193,Hitman: Agent 47,2015,6,23,87,2015-W50,tt2679042
 film,193,Genie,2023,5,36,99,2023-W52,tt24429218
 film,193,It's What's Inside,2024,4,18,99,2024-W47,tt14577874
 film,193,The Piano Lesson,2024,3,35,35,2024-W50,tt15507512
@@ -1225,14 +1256,13 @@ film,191,She Rides Shotgun,2025,3,25,62,2025-W51,tt27986457
 film,190,"Miraculous: Ladybug & Cat Noir, the Movie",2023,4,31,77,2023-W34,tt10364034
 film,190,Cabrini,2024,5,29,169,2024-W20,tt14351082
 film,190,Riff Raff,2024,4,47,47,2025-W29,tt27775403
+film,189,Pixels,2015,5,39,92,2015-W49,tt2120120
 film,188,My Secret Santa,2025,3,9,88,2026-W01,tt35219851
 film,188,Sirat,2025,9,50,83,2026-W13,tt32298285
 film,188,The Man with the Bag,2026,3,28,28,2026-W49,tt16995302
-film,187,Goosebumps,2015,4,18,49,2016-W04,tt1051904
 film,187,Lust Stories 2,2023,3,17,46,2023-W30,tt27989067
 film,187,Young Woman and the Sea,2024,4,26,81,2024-W34,tt5177114
 film,187,The Breadwinner,2026,5,53,73,2026-W42,tt34459219
-film,186,Burnt,2015,3,18,61,2016-W04,tt2503944
 film,186,Brahmastra Part One: Shiva,2022,4,13,39,2022-W47,tt6277462
 film,185,Mad God,2021,3,27,64,2022-W28,tt15090124
 film,185,Bhooth Bangla,2026,4,20,58,2026-W26,tt29540862
@@ -1243,7 +1273,6 @@ film,185,Steps,2026,2,7,10,2026-W49,tt14413964
 film,184,Causeway,2022,4,22,76,2023-W06,tt10192406
 film,184,Indiana Jones and the Kingdom of the Crystal Skull,2008,3,27,58,2023-W30,tt0367882
 film,184,Why Did I Get Married Again?,2026,2,9,9,2026-W39,tt38061210
-film,183,The Lobster,2015,4,32,62,2016-W02,tt3464902
 film,183,They/Them,2022,5,18,97,2022-W36,tt14502344
 film,183,Goodfellas,1990,6,39,84,2023-W14,tt0099685
 film,183,Blade Runner 2049,2017,8,54,54,2026-W49,tt1856101
@@ -1263,6 +1292,7 @@ film,180,Keeper,2025,3,16,64,2025-W52,tt32332404
 film,180,I Love Boosters,2026,4,30,63,2026-W27,tt30827810
 film,180,Super Troopers 3,2026,5,39,64,2026-W46,tt8820258
 film,179,Chupa,2023,3,19,64,2023-W18,tt14923260
+film,178,My Big Fat Greek Wedding 2,2016,4,17,84,2023-W40,tt3760922
 film,178,Interceptor,2022,3,30,65,2022-W28,tt14174940
 film,178,Beavis and Butt-Head Do the Universe,2022,4,33,95,2022-W29,tt14145426
 film,178,The Fix,2026,5,56,79,2026-W43,tt9601292
@@ -1274,8 +1304,6 @@ film,176,Please Don't Destroy: The Treasure of Foggy Mountain,2023,3,22,83,2023-
 film,176,Space Cadet,2024,4,23,60,2024-W30,tt21469794
 film,176,Trial by Fire,2018,3,39,49,2025-W11,tt3263946
 film,176,Final Destination 5,2011,4,45,75,2025-W24,tt1622979
-film,175,Fantastic Beasts and Where to Find Them,2016,3,7,74,2016-W01,tt3183660
-film,175,Anomalisa,2015,4,29,64,2016-W04,tt2401878
 film,175,Goodnight Mommy,2022,3,29,70,2022-W41,tt9000184
 film,175,Dazed and Confused,1993,5,27,77,2025-W18,tt0106677
 film,174,Love & Gelato,2022,4,29,87,2022-W29,tt15521050
@@ -1288,6 +1316,7 @@ film,172,Pet Sematary: Bloodlines,2023,4,43,69,2023-W45,tt14145436
 film,172,The Favourite,2018,5,53,69,2024-W13,tt5083738
 film,172,Final Destination 3,2006,4,48,74,2025-W24,tt0414982
 film,172,Goodbye June,2025,3,15,84,2026-W03,tt35766629
+film,171,Alice Through the Looking Glass,2016,2,12,12,2015-W47,tt2567026
 film,171,A Quiet Place,2018,6,27,92,2024-W33,tt6644200
 film,171,Unstoppable,2024,3,42,42,2025-W06,tt3864060
 film,171,Beast,2026,4,30,67,2026-W21,tt7708226
@@ -1296,7 +1325,8 @@ film,170,Locked In,2023,4,9,99,2023-W49,tt24870072
 film,170,Alive,1993,4,28,83,2024-W06,tt0106246
 film,170,Do Patti,2024,3,22,89,2024-W47,tt28075881
 film,170,Idiots,2026,4,41,41,2026-W41,tt6628920
-film,169,Gods of Egypt,2016,4,10,93,2015-W52,tt2404233
+film,169,Hotel Transylvania 2,2015,5,41,82,2016-W04,tt2510894
+film,169,Macbeth,2015,8,41,86,2016-W04,tt2884018
 film,169,Hexed,2026,4,15,15,2026-W49,tt38077943
 film,169,Klara and the Sun,2026,4,43,68,2026-W46,tt14371256
 film,168,Eternals,2021,8,69,91,2022-W33,tt9032400
@@ -1337,6 +1367,7 @@ film,159,After Death,2023,4,37,184,2023-W47,tt21191906
 film,159,Marco,2024,4,41,72,2025-W07,tt29383379
 film,159,Rust,2024,4,31,50,2025-W20,tt11001074
 film,159,Holiday Touchdown: A Bills Love Story,2025,3,22,61,2025-W50,tt36604797
+film,158,London Has Fallen,2016,3,27,41,2016-W04,tt3300542
 film,158,Honor Society,2022,3,20,60,2022-W34,tt16491324
 film,158,Bank of Dave,2023,3,40,65,2023-W07,tt14308636
 film,158,F9: The Fast Saga,2021,4,30,95,2023-W25,tt5433138
@@ -1347,7 +1378,6 @@ film,158,The Exorcist: Martyrs,2027,2,5,39,2026-W43,tt32492552
 film,157,Shamshera,2022,5,10,93,2022-W36,tt8426926
 film,157,Primitive War,2025,4,14,99,2025-W43,tt18312380
 film,157,Haq,2025,3,27,73,2026-W04,tt36642456
-film,156,Macbeth,2015,5,41,86,2016-W04,tt2884018
 film,156,V/H/S/Halloween,2025,3,21,63,2025-W43,tt37676033
 film,156,Awarapan 2,2026,3,34,70,2026-W36,tt36300841
 film,155,Her Private Hell,2026,3,42,42,2026-W31,tt36629665
@@ -1369,16 +1399,19 @@ film,153,Crew,2024,4,20,99,2024-W25,tt21383812
 film,152,Canary Black,2024,2,25,25,2024-W46,tt20048582
 film,152,Anemone,2025,7,26,134,2025-W46,tt33549447
 film,152,Annie Hall,1977,2,25,25,2025-W43,tt0075686
+film,151,Pride and Prejudice and Zombies,2016,3,17,46,2016-W04,tt1374989
 film,151,Batgirl,,2,6,45,2022-W34,tt6718412
 film,151,Mission Majnu,2023,3,29,94,2023-W07,tt13131232
 film,151,Mr. Monk's Last Case: A Monk Movie,2023,3,30,92,2024-W01,tt27145269
+film,150,Dope,2015,6,45,93,2015-W50,tt3850214
 film,150,Girl in the Basement,2021,4,30,78,2023-W23,tt13269536
 film,150,Fool's Paradise,2023,2,24,24,2023-W24,tt9013340
 film,150,Code 8: Part II,2024,2,24,28,2024-W12,tt14764464
 film,150,Amar Singh Chamkila,2024,3,23,65,2024-W19,tt26658272
 film,150,Lost Highway,1997,4,57,78,2026-W29,tt0116922
 film,150,Main Vaapas Aaunga,2026,3,36,48,2026-W34,tt37333137
-film,149,13 Hours: The Secret Soldiers of Benghazi,2016,2,10,10,2016-W04,tt4172430
+film,149,Our Brand Is Crisis,2015,3,42,59,2016-W04,tt1018765
+film,149,Triple 9,2016,3,19,60,2016-W04,tt1712261
 film,149,Spin Me Round,2022,3,43,68,2023-W11,tt14596320
 film,149,Love in the Villa,2022,2,19,19,2022-W38,tt15463032
 film,149,R.I.P.D. 2: Rise of the Damned,2022,3,48,53,2022-W49,tt21094994
@@ -1392,6 +1425,7 @@ film,147,Badland Hunters,2024,2,20,35,2024-W08,tt29722855
 film,147,Sleeping Dogs,2024,4,36,140,2024-W20,tt8542964
 film,147,Diablo,2025,2,26,29,2025-W26,tt27757546
 film,147,Avengers: Infinity War,2018,5,47,94,2026-W34,tt4154756
+film,146,American Ultra,2015,5,35,99,2015-W51,tt3316948
 film,146,The Portable Door,2023,3,24,82,2023-W18,tt11820950
 film,146,In the Land of Saints and Sinners,2023,3,33,62,2024-W21,tt15782690
 film,146,The Big Fake,2025,2,28,28,2026-W06,tt36741457
@@ -1420,9 +1454,7 @@ film,140,Article 370,2024,4,39,176,2024-W20,tt30970235
 film,140,Joy,2024,3,31,194,2024-W51,tt10243672
 film,140,Spaceballs: The New One,2027,3,50,63,2026-W31,tt32659463
 film,140,The Sixth Sense,1999,9,75,82,2026-W45,tt0167404
-film,139,Secret in Their Eyes,2015,3,14,91,2015-W51,tt1741273
 film,139,The Plague,2025,3,37,37,2026-W08,tt32792934
-film,138,Chi-Raq,2015,2,13,51,2015-W51,tt4594834
 film,138,Carter,2022,2,16,16,2022-W34,tt21237030
 film,138,Chor Nikal Ke Bhaga,2023,4,23,86,2023-W16,tt22297828
 film,138,OMG 2,2023,2,32,32,2023-W36,tt15732324
@@ -1432,9 +1464,6 @@ film,138,Maintenance Required,2025,2,32,32,2025-W43,tt33335602
 film,138,Dead Man's Wire,2025,6,60,82,2026-W24,tt15181326
 film,138,Accused,2026,2,32,32,2026-W11,tt39631179
 film,138,The Paradise,2026,3,43,79,2026-W42,tt31969655
-film,137,No Escape,2015,3,42,80,2015-W51,tt1781922
-film,137,The Peanuts Movie,2015,5,45,79,2015-W53,tt2452042
-film,137,Fantastic Four,2015,4,34,34,2025-W32,tt1502712
 film,137,Ambulance,2022,6,67,100,2024-W07,tt4998632
 film,137,Last Seen Alive,2022,2,19,46,2022-W43,tt10242388
 film,137,Willy Wonka & the Chocolate Factory,1971,4,55,78,2024-W02,tt0067992
@@ -1445,29 +1474,29 @@ film,135,Armor,2024,3,51,51,2024-W50,tt29252358
 film,135,Runaway Jury,2003,2,30,37,2025-W13,tt0313542
 film,135,A Widow's Game,2025,3,22,73,2025-W26,tt33474172
 film,135,Ikka,2026,2,32,35,2026-W30,tt39632269
+film,134,Heist,2015,3,31,61,2015-W49,tt3276924
 film,134,Rocky,1976,5,62,87,2026-W49,tt0075148
 film,134,Raymond & Ray,2022,2,34,34,2022-W45,tt15334032
 film,134,A Beautiful Life,2023,2,18,50,2023-W25,tt15282148
 film,134,Players,2024,3,27,71,2024-W11,tt14833464
 film,134,The Great Flood,2025,2,14,54,2026-W02,tt29927663
+film,133,Straight Outta Compton,2015,4,25,25,2016-W04,tt1398426
 film,133,Mary Poppins,1964,4,55,92,2025-W52,tt0058331
 film,133,Vikram Vedha,2022,3,32,100,2022-W43,tt13131350
 film,133,Queen of the Ring,2024,3,34,40,2025-W13,tt28070202
 film,133,The Marked Woman,2026,2,31,31,2026-W25,tt32129938
 film,133,Clashing Through the Snow,2026,2,17,17,2026-W49,tt39316936
-film,132,Southpaw,2015,6,57,88,2016-W02,tt1798684
 film,132,Sita Ramam,2022,3,48,75,2022-W41,tt20850406
 film,132,Wendell & Wild,2022,4,26,60,2022-W47,tt5181830
 film,132,Close,2022,7,66,66,2023-W12,tt9660502
 film,132,Those Who Wish Me Dead,2021,3,40,40,2026-W39,tt3215824
 film,132,Alien³,1992,3,39,66,2024-W37,tt0103644
 film,132,The Forge,2024,5,46,90,2025-W03,tt26731216
-film,131,By the Sea,2015,3,48,71,2015-W51,tt3707106
 film,131,The Nice Guys,2016,4,37,81,2022-W36,tt3799694
-film,131,Straight Outta Compton,2015,3,25,25,2016-W04,tt1398426
 film,131,Rogue Agent,2022,2,24,24,2022-W34,tt9731386
 film,131,The Tearsmith,2024,4,40,85,2024-W19,tt29114029
 film,131,The Rats: A Witcher Tale,2025,3,31,149,2025-W47,tt28283547
+film,130,Prem Ratan Dhan Payo,2015,2,36,36,2015-W48,tt3595298
 film,130,The Boy,2016,2,17,17,2016-W04,tt3882082
 film,130,Memory,2022,6,64,76,2022-W43,tt11827628
 film,130,Teri Baaton Mein Aisa Uljha Jiya,2024,4,45,89,2024-W11,tt27459160
@@ -1486,14 +1515,14 @@ film,128,The Strangers: Chapter 2,2025,2,30,44,2025-W41,tt28671344
 film,128,"You, Me & Tuscany",2026,2,37,37,2026-W17,tt36352591
 film,128,Maa Behen,2026,2,20,54,2026-W25,tt33538438
 film,128,Your Fault: London,2026,2,19,55,2026-W27,tt36958376
-film,127,Crimson Peak,2015,4,36,96,2016-W01,tt2554274
 film,127,Significant Other,2022,2,30,30,2022-W43,tt15353964
 film,127,Die Hart 2: Die Harter,2024,3,34,82,2024-W26,tt32094375
 film,127,Sketch,2024,4,49,76,2025-W36,tt26238710
+film,126,The Evil Dead,1981,6,45,98,2026-W29,tt0083907
 film,126,Loving Adults,2022,2,27,49,2022-W38,tt14592948
 film,126,Disturbia,2007,3,37,70,2024-W24,tt0486822
 film,126,Zeta,2026,3,28,98,2026-W15,tt32880540
-film,125,The Huntsman Winter's War,2016,2,13,64,2015-W50,tt2381991
+film,125,MI-5,2015,3,11,99,2015-W50,tt3321300
 film,125,Jane Got a Gun,2016,2,28,49,2016-W02,tt2140037
 film,125,Untitled Marvel X-Men Film,2028,2,8,69,2026-W35,tt29347085
 film,124,The Bob's Burgers Movie,2022,2,34,44,2022-W31,tt7466442
@@ -1511,7 +1540,6 @@ film,122,Spider-Man: Beyond the Spider-Verse,2024,4,33,99,2023-W27,tt16360004
 film,122,I Know What You Did Last Summer,1997,3,31,75,2025-W32,tt0119345
 film,122,The Man in My Basement,2025,2,18,62,2025-W41,tt12619462
 film,122,There Will Be Blood,2007,3,53,73,2025-W51,tt0469494
-film,121,Scouts Guide to the Zombie Apocalypse,2015,4,32,99,2016-W02,tt1727776
 film,121,A Christmas Carol,2009,6,72,77,2025-W01,tt1067106
 film,121,Entergalactic,2022,3,29,72,2022-W43,tt10687116
 film,121,Marlowe,2022,3,48,48,2023-W12,tt6722802
@@ -1528,7 +1556,6 @@ film,120,John Candy: I Like Me,2025,4,48,48,2025-W43,tt26683420
 film,120,The First Wives Club,1996,2,41,41,2025-W43,tt0116313
 film,119,Matilda,1996,3,50,79,2023-W04,tt0117008
 film,119,The Magician's Elephant,2023,2,41,42,2023-W14,tt2560092
-film,119,The Evil Dead,1981,5,45,98,2026-W29,tt0083907
 film,119,Red Right Hand,2024,3,42,42,2024-W11,tt19244260
 film,119,Split,2016,5,58,191,2024-W20,tt4972582
 film,119,Colors of Evil: Red,2024,3,23,76,2024-W26,tt27578157
@@ -1536,7 +1563,6 @@ film,119,The Conjuring: The Devil Made Me Do It,2021,3,40,72,2025-W39,tt7069210
 film,119,The Conjuring 2,2016,3,44,70,2025-W39,tt3065204
 film,119,Toy Story 3,2010,3,33,98,2026-W28,tt0435761
 film,119,Spa Weekend,2026,4,25,98,2026-W41,tt33305867
-film,118,The 33,2015,2,26,58,2015-W50,tt2006295
 film,118,Gadar 2,2023,3,59,63,2023-W36,tt15441054
 film,118,Good Grief,2023,2,19,65,2024-W04,tt19887550
 film,118,Oz the Great and Powerful,2013,3,42,189,2024-W51,tt1623205
@@ -1547,6 +1573,7 @@ film,117,On a Wing and a Prayer,2023,3,38,83,2023-W18,tt13929998
 film,117,Bad Boys for Life,2020,3,27,117,2024-W27,tt1502397
 film,117,French Lover,2025,2,34,51,2025-W41,tt32360696
 film,117,Eyes Wide Shut,1999,3,49,88,2026-W09,tt0120663
+film,116,Trumbo,2015,5,71,71,2016-W01,tt3203606
 film,116,Coyote Ugly,2000,2,22,64,2022-W34,tt0200550
 film,116,I Believe in Santa,2022,2,43,43,2023-W01,tt23722792
 film,116,Shehzada,2023,2,43,43,2023-W10,tt13130948
@@ -1572,6 +1599,7 @@ film,113,Magic Mike,2012,4,49,78,2023-W11,tt1915581
 film,113,The Outrun,2024,2,19,70,2024-W47,tt11687002
 film,113,Contraataque,2025,2,26,63,2025-W13,tt23648788
 film,113,Possible Love,2026,2,32,57,2026-W47,tt37803364
+film,112,Jem and the Holograms,2015,2,31,59,2015-W47,tt3614530
 film,112,The Deepest Breath,2023,3,54,83,2023-W33,tt24132732
 film,112,Monster,2023,4,56,87,2024-W06,tt23736044
 film,112,Slingshot,2024,4,62,62,2024-W41,tt12616480
@@ -1596,6 +1624,7 @@ film,110,Ed Gein,2000,2,46,46,2025-W43,tt0230169
 film,110,Redux Redux,2025,2,46,46,2026-W08,tt33295741
 film,110,O' Romeo,2026,3,41,76,2026-W17,tt31969779
 film,110,Elize: Shadows of a Woman,2026,2,38,54,2026-W32,tt37042085
+film,109,The Divergent Series: Allegiant,2016,2,18,18,2015-W48,tt3410834
 film,109,"Alice, Darling",2022,2,38,38,2023-W08,tt11687104
 film,109,Azrael,2024,3,26,84,2024-W46,tt22173666
 film,109,A Very Jonas Christmas Movie,2025,3,54,70,2025-W50,tt35600079
@@ -1610,6 +1639,7 @@ film,108,Murder Mubarak,2024,3,24,93,2024-W15,tt27028399
 film,108,The Dutchman,2025,4,74,74,2026-W08,tt29214162
 film,108,The Get Out,2026,3,53,71,2026-W41,tt32321803
 film,108,Drishyam: The Conclusion,2026,3,49,49,2026-W49,tt27050858
+film,107,Finding Dory,2016,2,10,85,2015-W48,tt2277860
 film,107,Merry Christmas,2024,2,36,59,2024-W13,tt15392282
 film,107,Mothers' Instinct,2024,5,34,93,2024-W39,tt13397574
 film,107,"Oh, Hi!",2025,3,52,92,2025-W48,tt33292655
@@ -1639,7 +1669,7 @@ film,103,Scrooge: A Christmas Carol,2022,3,30,85,2023-W01,tt20917338
 film,103,The Thundermans Return,2024,2,43,56,2024-W13,tt26943420
 film,103,Wild at Heart,1990,3,64,64,2025-W06,tt0100935
 film,103,It Ends,2025,3,56,56,2026-W35,tt35519455
-film,102,Terminator Genisys,2015,4,48,95,2016-W01,tt1340138
+film,102,Paranormal Activity: The Ghost Dimension,2015,2,21,79,2015-W46,tt2473510
 film,102,Transfusion,2023,2,50,50,2023-W06,tt14873054
 film,102,Thelma the Unicorn,2024,3,33,84,2024-W24,tt10442352
 film,102,Mary,2024,2,23,77,2024-W52,tt32084246
@@ -1673,11 +1703,11 @@ film,98,Goodnight Soldier,2022,2,52,52,2024-W37,tt17887656
 film,98,Cruel Intentions,1999,3,52,153,2024-W51,tt0139134
 film,98,Don't Say a Word,2001,3,36,305,2025-W46,tt0260866
 film,98,The Yeti,2026,2,52,52,2026-W17,tt14500286
+film,97,Now You See Me 2,2016,4,73,75,2025-W48,tt3110958
 film,97,Resident Evil,2002,3,63,63,2026-W41,tt0120804
 film,97,The Takeover,2022,2,52,53,2022-W47,tt18082758
 film,97,Demon Slayer: Kimetsu No Yaiba - To the Swordsmith Village,2023,2,40,40,2023-W12,tt26537229
 film,97,Fight or Flight,2024,2,38,67,2025-W21,tt13652286
-film,96,Steve Jobs,2015,4,63,63,2016-W04,tt2080374
 film,96,Tu Jhoothi Main Makkaar,2023,3,60,60,2023-W21,tt8672856
 film,96,Ghoomer,2023,2,53,53,2023-W36,tt20913276
 film,96,EXmas,2023,2,53,53,2023-W49,tt29536228
@@ -1725,7 +1755,7 @@ film,90,Midnight in the Switchgrass,2021,2,50,50,2025-W13,tt11656220
 film,90,Man of War,2026,2,27,85,2026-W29,tt34584846
 film,90,The Vvaan: Force of the Forrest,2026,2,56,56,2026-W41,tt34498564
 film,90,Breeder,2026,2,27,27,2026-W49,tt9213874
-film,89,The Gift,2015,4,56,99,2016-W01,tt4178092
+film,89,Quantum of Solace,2008,3,49,93,2015-W48,tt0830515
 film,89,The Forgiven,2021,2,31,82,2022-W32,tt3696180
 film,89,Karthikeya 2,2022,3,62,62,2022-W37,tt13664684
 film,89,An Action Hero,2022,2,46,46,2023-W07,tt15600222
@@ -1733,6 +1763,7 @@ film,89,The Santa Clause 2,2002,4,77,83,2025-W01,tt0304669
 film,89,Sing Sing,2023,6,63,93,2025-W14,tt28479262
 film,89,Culpa Nuestra,2025,3,46,263,2025-W46,tt33311244
 film,89,Psycho Killer,2026,3,34,90,2026-W17,tt1764551
+film,88,Beasts of No Nation,2015,2,38,76,2015-W46,tt1365050
 film,88,Darlings,2022,2,36,36,2022-W34,tt14152140
 film,88,Grimcutty,2022,3,17,99,2022-W45,tt17196124
 film,88,The Patriot,2000,3,23,23,2026-W28,tt0187393
@@ -1756,7 +1787,6 @@ film,87,Carrie,2013,2,47,68,2026-W43,tt1939659
 film,87,Jimmy,2026,2,41,74,2026-W47,tt31179962
 film,87,Being Heumann,2026,2,35,80,2026-W48,tt15095848
 film,87,Way of the Warrior Kid,2026,1,14,14,2026-W49,tt32213169
-film,86,Trumbo,2015,4,71,71,2016-W01,tt3203606
 film,86,Hit: The First Case,2022,2,42,42,2022-W37,tt13130760
 film,86,The Lord of the Rings: The Return of the King,2003,2,53,53,2022-W38,tt0167260
 film,86,The Big Four,2022,2,58,58,2023-W01,tt15528292
@@ -1819,7 +1849,6 @@ film,78,Legend of the White Dragon,,2,62,62,2022-W49,tt12446086
 film,78,Encanto,2021,3,51,98,2023-W04,tt2953050
 film,78,Arrival,2016,3,63,99,2024-W12,tt2543164
 film,78,Busboys,2026,2,62,62,2026-W26,tt34705112
-film,77,Love the Coopers,2015,3,55,96,2015-W51,tt2279339
 film,77,Don't Make Me Go,2022,2,42,42,2022-W31,tt2597804
 film,77,Inheritance,2020,2,36,89,2022-W43,tt7923220
 film,77,Saving Private Ryan,1998,3,46,46,2024-W25,tt0120815
@@ -1835,7 +1864,6 @@ film,76,Cassandro,2023,4,74,90,2023-W40,tt14954534
 film,76,DogMan,2023,3,57,57,2024-W07,tt17009348
 film,76,Bridget Jones's Diary,2001,2,63,63,2025-W10,tt0243155
 film,76,Relationship Goals,2026,2,63,63,2026-W08,tt35718349
-film,75,American Ultra,2015,3,58,99,2015-W51,tt3316948
 film,75,Django Unchained,2012,3,64,78,2016-W04,tt1853728
 film,75,Ride Along 2,2016,1,26,26,2016-W04,tt2869728
 film,75,Six Days Seven Nights,1998,1,26,26,2022-W34,tt0120828
@@ -1876,9 +1904,8 @@ film,72,Sunny Sanskari Ki Tulsi Kumari,2025,1,29,29,2025-W41,tt30742355
 film,72,F*ck Valentines Day,2026,3,66,99,2026-W09,tt34622232
 film,72,Stop! That! Train!,2026,3,44,98,2026-W26,tt38128726
 film,72,Lucky Strike,2026,2,47,47,2026-W33,tt19035928
-film,71,Spy,2015,4,71,92,2016-W02,tt3079380
+film,71,Kung Fu Panda 3,2016,3,62,80,2016-W04,tt2267968
 film,71,The Wiz,1978,1,30,30,2015-W50,tt0078504
-film,71,The Last Witch Hunter,2015,1,30,30,2016-W04,tt1618442
 film,71,This Is 40,2012,1,30,30,2022-W38,tt1758830
 film,71,One Piece Film: Red,2022,2,44,44,2022-W47,tt16183464
 film,71,Juno,2007,1,30,30,2023-W24,tt0467406
@@ -1889,7 +1916,6 @@ film,71,Blade,1998,2,61,61,2024-W34,tt0120611
 film,71,Hedda,2025,3,38,278,2025-W47,tt27953589
 film,71,Heartstopper Forever,2026,1,30,30,2026-W30,tt36619926
 film,71,Narnia: The Magician's Nephew,2027,1,30,30,2026-W43,tt9077514
-film,70,Now You See Me 2,2016,3,73,75,2025-W48,tt3110958
 film,70,Glorious,2022,2,66,66,2022-W36,tt12724306
 film,70,Meet Cute,2022,2,66,66,2022-W40,tt14900738
 film,70,Chup,2022,2,37,95,2022-W50,tt15654262
@@ -1901,6 +1927,7 @@ film,70,Power Ballad,2026,2,60,60,2026-W27,tt32267691
 film,70,The Outer Threat,2026,1,31,31,2026-W29,tt33372918
 film,70,One Last Shot,2026,2,66,66,2026-W41,tt37971717
 film,70,Confession,2026,2,40,92,2026-W48,tt46082332
+film,69,Cinderella,2015,6,75,95,2016-W04,tt1661199
 film,69,A League of Their Own,1992,3,71,92,2023-W17,tt0104694
 film,69,Freddy,2022,1,32,32,2022-W51,tt15145764
 film,69,Vettaiyan,2024,1,32,32,2024-W43,tt26936666
@@ -1911,6 +1938,7 @@ film,69,Homo Sapiens?,2025,3,78,78,2025-W36,tt34996428
 film,69,Swiped,2025,1,32,32,2025-W40,tt31909270
 film,69,It: Chapter Two,2019,3,44,189,2025-W47,tt7349950
 film,69,The Muppet Show,2026,1,32,32,2026-W07,tt37969426
+film,68,Minions,2015,3,60,60,2022-W29,tt2293640
 film,68,How to Be Single,2016,1,33,33,2015-W49,tt1292566
 film,68,The Artifice Girl,2022,2,59,75,2023-W21,tt20859464
 film,68,Oldboy,2003,2,67,67,2023-W36,tt0364569
@@ -1923,7 +1951,6 @@ film,68,London Calling,2025,2,67,67,2025-W43,tt30425872
 film,68,Couture,2025,2,67,67,2026-W23,tt34688195
 film,68,United 93,2006,2,67,67,2026-W39,tt0475276
 film,68,Bad Day,2026,1,33,33,2026-W46,tt37593192
-film,67,Pride and Prejudice and Zombies,2016,2,46,46,2016-W04,tt1374989
 film,67,A Jazzman's Blues,2022,2,35,100,2022-W42,tt14307536
 film,67,Wifelike,2022,3,55,90,2023-W20,tt15978956
 film,67,Red Eye,2005,3,46,95,2025-W29,tt0421239
@@ -1935,6 +1962,7 @@ film,67,1776,1972,1,34,34,2026-W28,tt0068156
 film,67,Elsinore,2026,3,67,70,2026-W49,tt37363222
 film,67,The Nightingale,2027,1,34,34,2026-W48,tt4540534
 film,67,Holiday Ever After: A Disney World Wish Come True,2026,1,34,34,2026-W49,tt39126701
+film,66,Yip Man 3,2015,2,49,87,2016-W04,tt2888046
 film,66,The Full Monty,1997,3,77,80,2023-W27,tt0119164
 film,66,The Dark Knight Rises,2012,6,73,73,2026-W33,tt1345836
 film,66,My Big Fat Greek Wedding,2002,4,75,94,2023-W40,tt0259446
@@ -1947,7 +1975,6 @@ film,66,The SpongeBob Movie: Search for SquarePants,2025,2,58,78,2026-W02,tt2357
 film,66,Village of the Giants,1965,1,35,35,2026-W29,tt0059878
 film,66,The Storm,2026,1,35,35,2026-W43,tt37070354
 film,66,A Talent for Murder,2026,1,35,35,2026-W48,tt14129116
-film,65,Minions,2015,2,60,60,2022-W29,tt2293640
 film,65,The Witch,2015,5,80,96,2025-W03,tt4263482
 film,65,Bad Newz,2024,2,36,165,2024-W32,tt24517830
 film,65,The Shadow Strays,2024,3,54,92,2024-W46,tt28349451
@@ -1957,7 +1984,6 @@ film,65,Man on Fire,2004,2,66,71,2026-W20,tt0328107
 film,65,Behemoth!,2026,2,66,71,2026-W49,tt36415529
 film,65,All for Christmas,2026,1,36,36,2026-W49,tt39201392
 film,64,Central Intelligence,2016,1,37,37,2015-W49,tt1489889
-film,64,Hotel Transylvania 2,2015,2,56,82,2016-W04,tt2510894
 film,64,Bloody Daddy,2023,1,37,37,2023-W25,tt27501039
 film,64,Haunting of the Queen Mary,2023,2,69,69,2023-W36,tt3463938
 film,64,Dark Harvest,2023,3,41,99,2023-W45,tt9204328
@@ -1970,6 +1996,7 @@ film,64,Popeye: The Slayer Man,2025,2,40,98,2025-W15,tt30956852
 film,64,Batman Forever,1995,1,37,37,2025-W15,tt0112462
 film,64,Copycat,1995,1,37,37,2025-W27,tt0112722
 film,64,Merv,2025,1,37,37,2025-W52,tt31281659
+film,63,Whiplash,2014,8,84,115,2023-W47,tt2582802
 film,63,Solace,2015,1,38,38,2016-W04,tt1291570
 film,63,Rise,2022,1,38,38,2022-W28,tt11242162
 film,63,My Son Hunter,2022,2,40,40,2022-W38,tt15481952
@@ -1985,6 +2012,7 @@ film,63,Bandar,2025,2,65,74,2026-W36,tt32389930
 film,63,Gatto,2027,2,61,61,2026-W47,tt26443610
 film,63,Days of Thunder,1990,1,38,38,2026-W36,tt0099371
 film,63,Surviving Hurricane Otis,2026,1,38,38,2026-W44,tt37961714
+film,62,The Finest Hours,2016,1,39,39,2015-W47,tt2025690
 film,62,"Hail, Caesar!",2016,1,39,39,2016-W04,tt0475290
 film,62,57 Seconds,2023,1,39,39,2023-W42,tt18083578
 film,62,No Way Up,2024,2,39,106,2024-W10,tt16253418
@@ -2000,7 +2028,6 @@ film,62,Mother's Day,2016,2,56,84,2026-W21,tt4824302
 film,62,Naza,2026,4,83,85,2026-W43,tt44766123
 film,62,Baby Do Die Do,2026,2,70,70,2026-W41,tt37544992
 film,62,V/H/S/Mixtape,2026,1,39,39,2026-W42,tt43739386
-film,61,San Andreas,2015,3,64,94,2016-W01,tt2126355
 film,61,Once Upon a Studio,2023,1,40,40,2023-W43,tt28035641
 film,61,Gerald's Game,2017,3,74,84,2023-W45,tt3748172
 film,61,Wonder,2017,2,40,257,2024-W27,tt2543472
@@ -2010,7 +2037,6 @@ film,61,Irreversible,2002,1,40,40,2025-W21,tt0290673
 film,61,How to Train Your Dragon 2,2014,2,70,71,2025-W26,tt1646971
 film,61,Stolen: Heist of the Century,2025,1,40,40,2025-W33,tt37543886
 film,61,They Call Him OG,2025,3,61,61,2025-W44,tt24060892
-film,60,London Has Fallen,2016,1,41,41,2016-W04,tt3300542
 film,60,Firebrand,2023,3,71,269,2024-W27,tt15000156
 film,60,Tiptoes,2002,2,54,54,2024-W47,tt0316768
 film,60,Happy Ending,2023,2,71,71,2023-W38,tt21087084
@@ -2026,6 +2052,8 @@ film,60,The Christophers,2025,3,81,81,2026-W21,tt34966562
 film,60,Kentucky Roses,2026,1,41,41,2026-W19,tt39276947
 film,60,A Toxic Love Story,2026,2,46,96,2026-W32,tt43619305
 film,60,Perfect Liars,2026,1,41,41,2026-W48,tt18351090
+film,59,Furious 7,2015,3,74,74,2023-W23,tt2820852
+film,59,La belle et la bête,2014,2,43,43,2016-W04,tt2316801
 film,59,Bajirao Mastani,2015,2,52,52,2015-W53,tt3735246
 film,59,Anek,2022,1,42,42,2022-W28,tt13919802
 film,59,12 Strong,2018,2,61,82,2022-W31,tt1413492
@@ -2039,7 +2067,6 @@ film,59,"Silent Night, Deadly Night",2025,1,42,42,2025-W52,tt34508974
 film,59,Strung,2026,2,43,100,2026-W28,tt15532464
 film,59,The Girl in the River,2026,1,42,42,2026-W37,tt21452628
 film,59,The Good Lawyer,2026,1,42,42,2026-W47,tt39453578
-film,58,La belle et la bête,2014,1,43,43,2016-W04,tt2316801
 film,58,Us,2019,3,73,87,2023-W43,tt6857112
 film,58,Untold: The Girlfriend Who Didn't Exist,2022,2,72,72,2022-W36,tt21340300
 film,58,No Limit,2022,2,72,72,2022-W40,tt14995258
@@ -2071,7 +2098,6 @@ film,57,Wardriver,2026,1,44,44,2026-W14,tt5095076
 film,57,Humint,2026,1,44,44,2026-W15,tt32606470
 film,57,Bad Apples,2025,1,44,44,2026-W44,tt29714073
 film,57,The Comeback King,2027,1,44,44,2026-W48,tt36593129
-film,56,Cinderella,2015,4,75,95,2016-W04,tt1661199
 film,56,Norm of the North,2016,1,45,45,2016-W04,tt1594972
 film,56,Senior Year,2022,2,73,73,2022-W27,tt5315212
 film,56,The Catholic School,2021,2,73,73,2022-W40,tt10345782
@@ -2086,7 +2112,6 @@ film,56,Hell of a Summer,2023,2,72,74,2025-W18,tt21267296
 film,56,Jurassic Park III,2001,2,73,73,2025-W29,tt0163025
 film,56,Time of Death,2025,1,45,45,2026-W25,tt26689505
 film,56,The Best Little Whorehouse in Texas,1982,1,45,45,2026-W36,tt0083642
-film,55,Hitman: Agent 47,2015,2,60,87,2015-W50,tt2679042
 film,55,Diablo,2015,1,46,46,2016-W02,tt4076760
 film,55,Cirkus,2022,3,66,66,2023-W02,tt11112808
 film,55,The Old Way,2023,1,46,46,2023-W04,tt8593824
@@ -2104,13 +2129,13 @@ film,55,Therapy Done Right,2026,1,46,46,2026-W43,tt37027309
 film,55,Musk,2026,2,58,58,2026-W46,tt27041231
 film,55,Jumanji: Open World,2026,2,54,93,2026-W49,tt26735127
 film,55,The Last Temptation of Becky,2026,1,46,46,2026-W48,tt40210362
+film,54,The Brothers Grimsby,2016,1,47,47,2015-W48,tt3381008
 film,54,The Choice,2016,2,54,54,2023-W24,tt3797868
 film,54,Chip 'n Dale: Rescue Rangers,2022,2,74,74,2022-W27,tt3513500
 film,54,Xanadu,1980,1,47,47,2022-W34,tt0081777
 film,54,Royalteen,2022,2,74,74,2022-W36,tt15022184
 film,54,Moonage Daydream,2022,2,74,74,2022-W40,tt9883832
 film,54,Infiesto,2023,1,47,47,2023-W08,tt15789492
-film,54,Furious 7,2015,2,74,74,2023-W23,tt2820852
 film,54,Zom 100: Bucket List of the Dead,2023,1,47,47,2023-W34,tt20672534
 film,54,The Black Book,2023,1,47,47,2023-W41,tt24083908
 film,54,Khufiya,2023,1,47,47,2023-W42,tt15433600
@@ -2122,6 +2147,7 @@ film,54,The Buckingham Murders,2023,1,47,47,2024-W47,tt15245240
 film,54,Scorned,1993,2,50,98,2025-W18,tt0111093
 film,54,EPiC: Elvis Presley in Concert,2025,2,74,74,2026-W11,tt35003538
 film,54,Gentle Monster,2026,1,47,47,2026-W48,tt37020296
+film,53,Self/less,2015,4,81,88,2015-W50,tt2140379
 film,53,Major,2022,1,48,48,2022-W29,tt9851854
 film,53,Jaadugar,2022,1,48,48,2022-W31,tt13793230
 film,53,Predator 2,1990,1,48,48,2022-W34,tt0100403
@@ -2162,7 +2188,6 @@ film,51,Shaman,2025,1,50,50,2025-W33,tt28554021
 film,51,The Bad Seed,1956,1,50,50,2025-W39,tt0048977
 film,51,The Mastermind,2025,1,50,50,2025-W52,tt33455099
 film,51,My Dearest Assassin,2026,1,50,50,2026-W20,tt39749979
-film,50,Whiplash,2014,7,84,115,2023-W47,tt2582802
 film,50,Gone in the Night,2022,1,51,51,2022-W33,tt15426294
 film,50,Dead for a Dollar,2022,2,68,68,2022-W42,tt14895206
 film,50,About Fate,2022,3,80,93,2023-W02,tt14456350
@@ -2180,6 +2205,7 @@ film,50,Peddi,2026,2,63,89,2026-W25,tt23865918
 film,50,Little Lorraine,2025,2,76,76,2026-W39,tt30420705
 film,50,Above the Below,2026,1,51,51,2026-W44,tt29634374
 film,50,The Gospel of Christmas,2026,2,73,73,2026-W48,tt38420997
+film,49,Life,2015,1,52,52,2015-W45,tt2948840
 film,49,Keep Breathing,2021,1,52,52,2022-W33,tt9900718
 film,49,Warriors of Future,2022,1,52,52,2022-W51,tt7375466
 film,49,Super 8,2011,2,70,83,2023-W16,tt1650062
@@ -2195,6 +2221,7 @@ film,49,Pose,2025,1,52,52,2025-W51,tt29713815
 film,49,Mardaani 3,2026,1,52,52,2026-W14,tt27673536
 film,49,Niu Lai,2026,1,52,52,2026-W35,tt44146991
 film,49,Angel and the Badman,2026,1,52,52,2026-W42,tt39850240
+film,48,The Stanford Prison Experiment,2015,2,70,84,2015-W49,tt0420293
 film,48,The Good Neighbor,2022,2,77,77,2022-W27,tt14349032
 film,48,Hebrews to Negroes: Wake Up Black America,2018,1,53,53,2022-W46,tt9574524
 film,48,Corner Office,2022,1,53,53,2023-W34,tt13849558
@@ -2216,7 +2243,7 @@ film,47,The Great Escaper,2023,3,67,236,2023-W47,tt14124080
 film,47,The Saint,1997,1,54,54,2025-W15,tt0120053
 film,47,The Thing with Feathers,2025,1,54,54,2025-W41,tt27773954
 film,47,Boulevard,2026,1,54,54,2026-W29,tt38235625
-film,46,Casino Royale,2006,2,61,61,2026-W48,tt0381061
+film,46,Back to the Future Part II,1989,1,55,55,2015-W45,tt0096874
 film,46,Exposed,2016,1,55,55,2016-W04,tt4019560
 film,46,Blasted,2022,1,55,55,2022-W28,tt14866710
 film,46,Breaking,2022,2,78,78,2022-W36,tt12311620
@@ -2246,6 +2273,7 @@ film,45,Harriet the Spy,1996,1,56,56,2025-W11,tt0116493
 film,45,O'Dessa,2025,1,56,56,2025-W14,tt26304178
 film,45,Insomnia,2002,2,65,92,2026-W31,tt0278504
 film,45,10 Things I Hate About You,1999,1,56,56,2026-W44,tt0147800
+film,44,Dad's Army,2016,1,57,57,2015-W45,tt4104054
 film,44,New Year's Eve,2011,4,67,97,2025-W03,tt1598822
 film,44,Ram Setu,2022,2,79,79,2022-W45,tt11783766
 film,44,There's Something Wrong with the Children,2023,2,79,79,2023-W06,tt16127696
@@ -2276,8 +2304,8 @@ film,43,Flight 7500,2014,1,58,58,2026-W04,tt1975159
 film,43,The Greatest Story Ever Told,1965,1,58,58,2026-W15,tt0059245
 film,43,Nightborn,2026,1,58,58,2026-W32,tt34383465
 film,43,Spider-Man 2,2004,2,78,78,2026-W33,tt0316654
+film,42,My All American,2015,2,74,86,2015-W48,tt3719896
 film,42,Ice Age: Collision Course,2016,1,59,59,2015-W52,tt3416828
-film,42,Our Brand Is Crisis,2015,1,59,59,2016-W04,tt1018765
 film,42,The Card Counter,2021,2,80,80,2022-W27,tt11196036
 film,42,Pipa,2022,1,59,59,2022-W33,tt15943258
 film,42,Blackout,2022,2,61,61,2022-W43,tt8363392
@@ -2287,8 +2315,7 @@ film,42,Accused,2023,1,59,59,2023-W41,tt12648266
 film,42,Fukrey 3,2023,1,59,59,2023-W42,tt26445483
 film,42,Exhuma,2024,1,59,59,2024-W21,tt27802490
 film,42,Jujutsu Kaisen: Execution,2025,2,63,97,2025-W52,tt38121182
-film,41,Warcraft,2016,3,79,290,2024-W30,tt0803096
-film,41,Triple 9,2016,1,60,60,2016-W04,tt1712261
+film,41,The Green Inferno,2013,1,60,60,2015-W45,tt2403021
 film,41,Doctor Sleep,2019,5,85,115,2025-W46,tt5606664
 film,41,Game Changer,2025,1,60,60,2025-W04,tt14209618
 film,41,Nadaaniyan,2025,1,60,60,2025-W13,tt30422937
@@ -2298,7 +2325,7 @@ film,41,Close Encounters of the Third Kind,1977,2,77,84,2026-W27,tt0075860
 film,41,The Liberation,2026,1,60,60,2026-W46,tt8613988
 film,41,The Beast,2026,1,60,60,2026-W48,tt29256561
 film,41,Hershey,2026,1,60,60,2026-W49,tt17055444
-film,40,Heist,2015,1,61,61,2015-W49,tt3276924
+film,40,Gone Girl,2014,4,81,81,2026-W29,tt2267998
 film,40,Last Seen Alive,2022,2,81,81,2022-W27,tt15004136
 film,40,Thor: The Dark World,2013,2,68,68,2022-W30,tt1981115
 film,40,The Thing,2011,1,61,61,2023-W16,tt0905372
@@ -2319,7 +2346,6 @@ film,40,Ink,2026,1,61,61,2026-W37,tt37967547
 film,40,You+Me - Against the World,2026,2,81,81,2026-W41,tt43617372
 film,40,East of Eden,1955,1,61,61,2026-W42,tt0048028
 film,39,Eddie the Eagle,2016,1,62,62,2015-W53,tt1083452
-film,39,Gone Girl,2014,3,81,81,2026-W29,tt2267998
 film,39,The Infernal Machine,2022,1,62,62,2022-W41,tt15275256
 film,39,House Party,2023,3,84,90,2023-W06,tt8005118
 film,39,Appendage,2023,1,62,62,2023-W42,tt17202164
@@ -2345,6 +2371,7 @@ film,38,Piece by Piece,2024,1,63,63,2024-W43,tt31064841
 film,38,Tu Meri Main Tera Main Tera Tu Meri,2025,1,63,63,2026-W01,tt35146696
 film,38,Romance at Hope Ranch,2026,2,82,82,2026-W11,tt39300788
 film,38,Protector,2025,1,63,63,2026-W18,tt34471850
+film,37,Don Verdean,2015,1,64,64,2015-W45,tt3534282
 film,37,He Never Died,2015,1,64,64,2015-W53,tt2386404
 film,37,1917,2019,2,82,82,2024-W25,tt8579674
 film,37,Awareness,2023,1,64,64,2023-W43,tt18556326
@@ -2399,7 +2426,6 @@ film,34,God's Crooked Lines,2022,2,84,84,2023-W01,tt13229894
 film,34,Fast Five,2011,2,84,84,2023-W23,tt1596343
 film,34,The Color Purple,1985,3,83,83,2024-W02,tt0088939
 film,34,Batman Begins,2005,3,87,87,2026-W33,tt0372784
-film,34,My Big Fat Greek Wedding 2,2016,2,84,84,2023-W40,tt3760922
 film,34,Love and Monsters,2020,2,84,84,2023-W52,tt2222042
 film,34,One More Shot,2024,1,67,67,2024-W04,tt27110516
 film,34,Fury,2014,1,67,67,2024-W08,tt2713180
@@ -2412,7 +2438,6 @@ film,34,The Investigation of Lucy Letby,2026,2,84,84,2026-W08,tt39389929
 film,34,Mr. Nobody Against Putin,2025,1,67,67,2026-W13,tt34965515
 film,34,The Debt Collector,2026,1,67,67,2026-W31,tt39749953
 film,34,Pinocchio: Unstrung,2026,3,80,96,2026-W36,tt30887701
-film,33,Knock Knock,2015,2,81,88,2015-W52,tt3605418
 film,33,The Diary of a Teenage Girl,2015,2,69,100,2016-W02,tt3172532
 film,33,Mr. Malcolm's List,2022,2,70,99,2022-W29,tt12545566
 film,33,The Mummy,2017,4,86,329,2023-W47,tt2345759
@@ -2426,9 +2451,9 @@ film,33,Watchmen: Chapter I,2024,1,68,68,2024-W35,tt32627540
 film,33,Dirty Angels,2024,1,68,68,2024-W52,tt23872640
 film,33,Prisoner of War,2025,1,68,68,2025-W40,tt33057137
 film,33,Je m'appelle Agneta,2026,1,68,68,2026-W19,tt31828554
+film,32,Suffragette,2015,2,70,100,2016-W01,tt3077214
 film,32,Ted 2,2015,4,85,97,2016-W01,tt2637276
 film,32,Whiskey Tango Foxtrot,2016,1,69,69,2015-W52,tt3553442
-film,32,Kung Fu Panda 3,2016,2,80,80,2016-W04,tt2267968
 film,32,Hot Seat,2022,1,69,69,2022-W29,tt15690300
 film,32,The Legend of Maula Jatt,2022,1,69,69,2022-W43,tt4139928
 film,32,Blade of the 47 Ronin,2022,2,85,85,2022-W45,tt12610794
@@ -2443,6 +2468,7 @@ film,32,Midway,1976,2,85,85,2026-W23,tt0074899
 film,32,Bharat Bhhagya Viddhaata,2026,1,69,69,2026-W25,tt33334267
 film,32,Savage House,2026,1,69,69,2026-W27,tt31349852
 film,32,Blade Runner,1982,1,69,69,2026-W49,tt0083658
+film,31,V for Vendetta,2005,4,81,480,2023-W47,tt0434409
 film,31,Collateral,2004,1,70,70,2022-W38,tt0369339
 film,31,Lights Out,2024,2,70,367,2024-W10,tt16368898
 film,31,Stopmotion,2023,1,70,70,2024-W14,tt14852624
@@ -2455,7 +2481,8 @@ film,31,Unforgivable,2025,1,70,70,2025-W31,tt33397771
 film,31,Elden Ring,2028,1,70,70,2026-W18,tt32896542
 film,31,Billie Eilish: Hit Me Hard and Soft - The Tour Live in 3D,2026,1,70,70,2026-W20,tt39018643
 film,31,Pati Patni Aur Woh Do,2026,1,70,70,2026-W29,tt33054858
-film,30,Tomorrowland,2015,2,74,98,2015-W50,tt1964418
+film,30,Pitch Perfect 2,2015,2,72,100,2015-W46,tt2848292
+film,30,I Am Thor,2015,1,71,71,2015-W47,tt2450258
 film,30,Fire Island,2022,2,86,86,2022-W27,tt15218000
 film,30,The Reef: Stalked,2022,1,71,71,2022-W32,tt12735282
 film,30,Forrest Gump,1994,1,71,71,2022-W34,tt0109830
@@ -2520,7 +2547,6 @@ film,27,The Map That Leads to You,2025,2,74,105,2025-W38,tt33549478
 film,27,Coco,2017,2,74,208,2025-W46,tt2380307
 film,27,Hellfire,2026,1,74,74,2026-W09,tt14507394
 film,27,Halloweentown,1998,1,74,74,2026-W45,tt0173886
-film,26,Dope,2015,2,83,93,2015-W50,tt3850214
 film,26,American Hero,2015,1,75,75,2015-W52,tt4733536
 film,26,Goodnight Mommy,2014,2,88,88,2022-W40,tt3086442
 film,26,Something from Tiffany's,2022,2,88,88,2023-W01,tt16233952
@@ -2539,6 +2565,7 @@ film,26,Thug Life,2025,2,88,88,2025-W29,tt23398540
 film,26,Kill Bill: Vol. 1,2003,1,75,75,2025-W51,tt0266697
 film,26,Let Him Go,2020,1,75,75,2026-W15,tt9340860
 film,26,The Passenger,2026,1,75,75,2026-W24,tt32298956
+film,25,It Follows,2014,2,81,96,2015-W46,tt3235888
 film,25,Hellboy,2019,1,76,76,2022-W29,tt2274648
 film,25,Four Christmases,2008,4,92,95,2025-W01,tt0369436
 film,25,Zardoz,1974,1,76,76,2023-W03,tt0070948
@@ -2568,7 +2595,7 @@ film,24,Signal One,2026,2,78,100,2026-W25,tt21109170
 film,24,Bury the Devil,2026,1,77,77,2026-W35,tt29719182
 film,24,River,2026,1,77,77,2026-W43,tt33085567
 film,24,Violent Night 2,2026,1,77,77,2026-W49,tt32432428
-film,23,Skyfall,2012,1,78,78,2015-W49,tt1074638
+film,23,Paper Towns,2015,1,78,78,2015-W45,tt3622592
 film,23,Christmas Eve,2015,1,78,78,2015-W51,tt3703148
 film,23,Extraction,2015,1,78,78,2016-W01,tt4382872
 film,23,Elvis & Nixon,2016,1,78,78,2016-W02,tt2093991
@@ -2581,9 +2608,10 @@ film,23,12 Angry Men,1957,2,82,97,2026-W46,tt0050083
 film,23,Kraken,2026,1,78,78,2026-W19,tt19838566
 film,23,Karuppu,2026,1,78,78,2026-W21,tt33988385
 film,23,Meet the Parents,2000,1,78,78,2026-W49,tt0212338
+film,22,Rock the Kasbah,2015,1,79,79,2015-W45,tt3164256
+film,22,Mr. Holmes,2015,1,79,79,2015-W48,tt3168230
 film,22,Emma.,2020,1,79,79,2022-W32,tt9214832
 film,22,"Argentina, 1985",2022,2,90,90,2022-W45,tt15301048
-film,22,V for Vendetta,2005,3,81,480,2023-W47,tt0434409
 film,22,Scarface,1983,1,79,79,2023-W16,tt0086250
 film,22,Through My Window,2022,1,79,79,2023-W28,tt14463484
 film,22,The Great Escape,1963,1,79,79,2023-W41,tt0057115
@@ -2603,6 +2631,7 @@ film,22,Shipwrecked: Nightmare at Sea,2026,1,79,79,2026-W29,tt43595399
 film,22,Clash of the Thundermans,2026,1,79,79,2026-W37,tt37752275
 film,22,Daniel and the Fiery Furnace,2026,2,90,90,2026-W41,tt37542993
 film,22,Sinister,2012,1,79,79,2026-W45,tt1922777
+film,21,Ronaldo,2015,1,80,80,2015-W47,tt5065822
 film,21,A Perfect Day,2015,1,80,80,2015-W53,tt3577624
 film,21,Misery,1990,1,80,80,2022-W29,tt0100157
 film,21,Fame,1980,1,80,80,2022-W50,tt0080716
@@ -2636,6 +2665,8 @@ film,20,Tornado,2025,2,91,91,2025-W29,tt27721490
 film,20,Diabolic,2025,1,81,81,2026-W09,tt17348060
 film,20,Power: The Downfall of Huw Edwards,2026,1,81,81,2026-W14,tt39314315
 film,20,"Miss You, Love You",2026,1,81,81,2026-W24,tt30343126
+film,19,Momentum,2015,2,83,100,2015-W49,tt3181776
+film,19,Magic Mike XXL,2015,3,90,97,2015-W48,tt2268016
 film,19,Despicable Me,2010,1,82,82,2022-W29,tt1323594
 film,19,The Visitor,2022,1,82,82,2022-W38,tt15558152
 film,19,Soft & Quiet,2022,1,82,82,2023-W21,tt14557188
@@ -2647,6 +2678,7 @@ film,19,Your Monster,2024,1,82,82,2024-W47,tt22741760
 film,19,Johanne Sacreblue,2025,1,82,82,2025-W07,tt35551642
 film,19,An American Werewolf in London,1981,1,82,82,2026-W15,tt0082010
 film,19,Karakkam,2026,1,82,82,2026-W28,tt37561290
+film,18,Snow White and the Huntsman,2012,1,83,83,2015-W48,tt1735898
 film,18,Desierto,2015,1,83,83,2015-W53,tt3147312
 film,18,Point Break,1991,2,85,85,2016-W01,tt0102685
 film,18,Bohemian Rhapsody,2018,2,92,92,2022-W27,tt1727824
@@ -2667,7 +2699,7 @@ film,18,Queen of Chess,2026,2,92,92,2026-W08,tt39162904
 film,18,One Mile: Chapter Two,2026,1,83,83,2026-W09,tt24326462
 film,18,Idle Hands,1999,1,83,83,2026-W25,tt0138510
 film,18,Ray Gunn,2026,1,83,83,2026-W42,tt18270542
-film,17,The Stanford Prison Experiment,2015,1,84,84,2015-W49,tt0420293
+film,17,Freaks of Nature,2015,1,84,84,2015-W45,tt1817771
 film,17,The Magnificent Seven,2016,2,92,93,2023-W14,tt2404435
 film,17,Fatal Attraction,1987,1,84,84,2023-W20,tt0093010
 film,17,The Great Gatsby,2013,1,84,84,2024-W08,tt1343092
@@ -2676,6 +2708,7 @@ film,17,Anaconda,1997,2,90,90,2026-W15,tt0118615
 film,17,Green Book,2018,1,84,84,2026-W19,tt6966692
 film,17,Chum,2026,1,84,84,2026-W24,tt41604789
 film,17,Under the Skin,2013,1,84,84,2026-W44,tt1441395
+film,16,We Are Your Friends,2015,1,85,85,2015-W45,tt3787590
 film,16,Absolutely Anything,2015,1,85,85,2015-W51,tt1727770
 film,16,The Longest Yard,1974,2,93,93,2022-W27,tt0071771
 film,16,Oblivion,2013,1,85,85,2022-W47,tt1483013
@@ -2702,8 +2735,8 @@ film,15,Bad Santa,2003,1,86,86,2025-W01,tt0307987
 film,15,The Wolf and the Lamb,2026,1,86,86,2026-W18,tt33760026
 film,15,Ice Age: Boiling Point,2027,1,86,86,2026-W24,tt34512981
 film,15,Meet the Fockers,2004,1,86,86,2026-W49,tt0290002
+film,14,The Wannabe,2015,1,87,87,2015-W45,tt3059816
 film,14,Step Up,2006,1,87,87,2016-W02,tt0462590
-film,14,Yip Man 3,2015,1,87,87,2016-W04,tt2888046
 film,14,Gaslight,2023,1,87,87,2023-W17,tt27012110
 film,14,Downsizing,2017,2,87,150,2023-W47,tt1389072
 film,14,Navalny,2022,2,87,589,2024-W10,tt17041964
@@ -2721,7 +2754,6 @@ film,14,How to Train Your Dragon: The Hidden World,2019,2,94,94,2025-W26,tt23864
 film,14,Hamilton,2020,1,87,87,2025-W39,tt8503618
 film,14,Scary Movie 2,2001,1,87,87,2026-W24,tt0257106
 film,14,A Few Good Men,1992,1,87,87,2026-W42,tt0104257
-film,13,Self/less,2015,1,88,88,2015-W50,tt2140379
 film,13,"Hello, Goodbye and Everything in Between",2022,2,89,100,2022-W30,tt4181158
 film,13,Riddick,2013,2,94,95,2023-W14,tt1411250
 film,13,Chokehold,2023,1,88,88,2023-W19,tt18353064
@@ -2767,6 +2799,8 @@ film,11,Off the Grid,2025,1,90,90,2025-W27,tt27424511
 film,11,Blades of the Guardians,2026,1,90,90,2026-W25,tt32649961
 film,11,Nimrods,2025,1,90,90,2026-W34,tt34895535
 film,11,Best Pancakes in the County,2026,1,90,90,2026-W48,tt38258118
+film,10,Visions,2015,1,91,91,2015-W45,tt2954474
+film,10,I Smile Back,2015,1,91,91,2015-W47,tt3640682
 film,10,Deep Water,2022,1,91,91,2022-W32,tt2180339
 film,10,Mother!,2017,1,91,91,2022-W34,tt5109784
 film,10,Cool Hand Luke,1967,1,91,91,2023-W15,tt0061512
@@ -2777,7 +2811,6 @@ film,10,Música,2024,2,91,248,2024-W17,tt19853698
 film,10,Shadow Force,2025,1,91,91,2025-W24,tt11092020
 film,10,Tyler Perry's Joe's College Road Trip,2026,1,91,91,2026-W09,tt33603921
 film,10,They Came from Beyond Space,1967,1,91,91,2026-W37,tt0062360
-film,9,Pixels,2015,1,92,92,2015-W49,tt2120120
 film,9,The Transporter Refueled,2015,1,92,92,2015-W50,tt2938956
 film,9,Insurgent,2015,2,95,98,2016-W01,tt2908446
 film,9,A Walk in the Woods,2015,1,92,92,2016-W01,tt1178665
@@ -2791,6 +2824,7 @@ film,9,Ziam,2025,1,92,92,2025-W30,tt35669009
 film,9,Hop,2011,1,92,92,2026-W15,tt1411704
 film,9,Model Citizen,2026,1,92,92,2026-W46,tt13884466
 film,9,K-Pop: The Debut,2027,1,92,92,2026-W49,tt8992304
+film,8,400 Days,2015,1,93,93,2015-W46,tt3774790
 film,8,Murder at Yellowstone City,2022,1,93,93,2022-W28,tt11552344
 film,8,Mona Lisa and the Blood Moon,2021,2,97,97,2022-W40,tt8760670
 film,8,American Beauty,1999,1,93,93,2022-W41,tt0169547
@@ -2811,6 +2845,7 @@ film,8,Wuthering Heights,2011,1,93,93,2026-W09,tt1181614
 film,8,"Crazy, Stupid, Love.",2011,2,97,97,2026-W12,tt1570728
 film,8,Revenge,2026,1,93,93,2026-W18,tt37989803
 film,8,Rosebush Pruning,2026,1,93,93,2026-W35,tt27844906
+film,7,Beauty and the Beast,2017,1,94,94,2015-W47,tt2771200
 film,7,Star Trek Into Darkness,2013,1,94,94,2015-W52,tt1408101
 film,7,One Way,2022,1,94,94,2022-W37,tt13075730
 film,7,What's Love Got to Do with It?,2022,1,94,94,2023-W11,tt13430858
@@ -2823,6 +2858,7 @@ film,7,The Empty Man,2020,1,94,94,2025-W21,tt5867314
 film,7,Almost Cops,2025,1,94,94,2025-W30,tt27675583
 film,7,Adulthood,2025,1,94,94,2025-W40,tt26657977
 film,7,Hubie Halloween,2020,1,94,94,2026-W45,tt10682266
+film,6,Blue Is the Warmest Color,2013,1,95,95,2015-W47,tt2278871
 film,6,El abrazo de la serpiente,2015,1,95,95,2016-W02,tt4285496
 film,6,Hustlers,2019,2,98,98,2022-W27,tt5503686
 film,6,A Bad Moms Christmas,2017,2,98,98,2023-W01,tt6359956
@@ -2854,6 +2890,7 @@ film,5,Trauma,2017,1,96,96,2025-W14,tt6705640
 film,5,Stans,2025,1,96,96,2025-W33,tt31313835
 film,5,Street Kings,2008,1,96,96,2026-W26,tt0421073
 film,5,Spider-Man 3,2007,1,96,96,2026-W33,tt0413300
+film,4,Circle,2015,1,97,97,2015-W45,tt3118452
 film,4,Teenage Mutant Ninja Turtles,2014,1,97,97,2015-W51,tt1291150
 film,4,Money Monster,2016,1,97,97,2016-W04,tt2241351
 film,4,Taxi Driver,1976,1,97,97,2022-W28,tt0075314
@@ -2890,7 +2927,6 @@ film,3,Propeller: One-Way Night Coach,2026,1,98,98,2026-W24,tt41367695
 film,3,Rose of Nevada,2025,1,98,98,2026-W32,tt35674521
 film,3,Josephine,2026,1,98,98,2026-W48,tt32321285
 film,2,Criminal Activities,2015,1,99,99,2015-W49,tt3687310
-film,2,MI-5,2015,1,99,99,2015-W50,tt3321300
 film,2,The Veil,2016,1,99,99,2016-W04,tt3533916
 film,2,The Karate Kid Part III,1989,2,100,100,2022-W40,tt0097647
 film,2,Above Suspicion,2019,1,99,99,2023-W21,tt5688068
@@ -2903,8 +2939,6 @@ film,2,Screamboat,2025,1,99,99,2025-W15,tt30766582
 film,2,Honey Bunch,2025,1,99,99,2026-W03,tt33270103
 film,2,Mudborn,2025,2,100,100,2026-W17,tt38365045
 film,2,The Last Stand of Ellen Cole,2024,1,99,99,2026-W28,tt15682498
-film,1,Momentum,2015,1,100,100,2015-W49,tt3181776
-film,1,Suffragette,2015,1,100,100,2016-W01,tt3077214
 film,1,Prizefighter: The Life of Jem Belcher,2022,1,100,100,2022-W32,tt4471908
 film,1,John Wick: Chapter 5,,1,100,100,2023-W15,tt12844100
 film,1,Detained,2024,1,100,100,2024-W34,tt8178762
