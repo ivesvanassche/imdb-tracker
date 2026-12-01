@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Populair op IMDb</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #e9ecf3;
+  --surface: #f7f8fb;
+  --ink: #1b1f3b;
+  --muted: #5d6385;
+  --line: #d3d7e4;
+  --bulb: #e3a514;
+  --bulb-soft: #fbefcd;
+  --seen: #24865c;
+  --seen-soft: #d8efe3;
+  --down: #c2453d;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121428;
+    --surface: #1b1e38;
+    --ink: #e9eaf4;
+    --muted: #9aa0c3;
+    --line: #2d3156;
+    --bulb: #f1b929;
+    --bulb-soft: #3a3320;
+    --seen: #4cc28d;
+    --seen-soft: #1d3a31;
+    --down: #ef7a72;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.5 "Public Sans", system-ui, sans-serif;
+}
+.wrap { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+
+/* Kop */
+.masthead h1 {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 8vw, 4.6rem);
+  line-height: .95;
+  letter-spacing: -.01em;
+  margin: 0;
+}
+.masthead p { margin: .6rem 0 0; color: var(--muted); }
+
+/* Bediening */
+.controls {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg);
+  display: flex; flex-wrap: wrap; gap: .75rem; align-items: center;
+  padding: 1.25rem 0 1rem;
+  border-bottom: 1px solid var(--line);
+  margin-top: 1.5rem;
+}
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.seg button {
+  font: 600 .95rem/1 "Public Sans", sans-serif; color: var(--muted);
+  background: none; border: 0; border-radius: 999px; padding: .55rem 1rem; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.search {
+  flex: 1 1 12rem; min-width: 0;
+  font: inherit; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: .55rem 1rem;
+}
+.check { display: inline-flex; gap: .45rem; align-items: center; color: var(--muted); font-size: .95rem; cursor: pointer; }
+.check input { width: 1.1rem; height: 1.1rem; accent-color: var(--seen); }
+:focus-visible { outline: 3px solid var(--bulb); outline-offset: 2px; }
+
+/* Lijst */
+.status { color: var(--muted); padding: 2rem 0; }
+ol.list { list-style: none; margin: 0; padding: 0; }
+.row {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr auto;
+  gap: .25rem 1rem;
+  align-items: center;
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.num {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  font-weight: 700;
+  font-size: 3rem; line-height: 1;
+  text-align: right;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.row:nth-child(-n+10) .num { color: var(--bulb); }
+.row.is-seen .num { color: var(--muted); opacity: .55; }
+.title { color: var(--ink); font-weight: 600; font-size: 1.1rem; text-decoration: none; }
+.title:hover { text-decoration: underline; text-underline-offset: 3px; }
+.year { color: var(--muted); margin-left: .35rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .2rem 1rem; color: var(--muted); font-size: .88rem; margin-top: .15rem; }
+.move { font-weight: 600; }
+.move.up { color: var(--seen); }
+.move.down { color: var(--down); }
+.move.new { color: var(--ink); background: var(--bulb-soft); border-radius: 4px; padding: 0 .4rem; }
+
+.act button {
+  font: 600 .9rem/1 "Public Sans", sans-serif;
+  color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: .6rem 1rem; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: .55rem;
+}
+.act button:hover { border-color: var(--muted); }
+.seen-btn[aria-pressed="true"] { background: var(--seen-soft); border-color: var(--seen); color: var(--seen); }
+.bar { width: 4.5rem; height: .4rem; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--seen); }
+
+/* Afleveringen-venster */
+dialog {
+  width: min(40rem, 100vw - 1.5rem); max-height: 88vh;
+  padding: 0; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface); color: var(--ink);
+}
+dialog::backdrop { background: rgb(10 12 30 / .55); }
+.dlg-head {
+  position: sticky; top: 0; z-index: 1;
+  display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center;
+  padding: 1rem 1.25rem; background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.dlg-head img { width: 3.5rem; border-radius: 6px; display: block; }
+.dlg-head h2 {
+  margin: 0; font-family: "Bricolage Grotesque", sans-serif;
+  font-variation-settings: "wdth" 80; font-size: 1.6rem; line-height: 1.1;
+}
+.dlg-head p { margin: .2rem 0 0; color: var(--muted); font-size: .9rem; }
+.close { font: 600 1.4rem/1 sans-serif; background: none; border: 0; color: var(--muted); cursor: pointer; padding: .4rem; }
+.dlg-body { padding: .5rem 1.25rem 1.5rem; }
+details { border-bottom: 1px solid var(--line); }
+summary {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .85rem 0; cursor: pointer; font-weight: 600;
+}
+summary .count { color: var(--muted); font-weight: 400; margin-right: auto; }
+summary button {
+  font: 600 .82rem/1 "Public Sans", sans-serif; color: var(--ink);
+  background: none; border: 1px solid var(--line); border-radius: 999px; padding: .45rem .8rem; cursor: pointer;
+}
+.ep { display: grid; grid-template-columns: auto 3.2rem 1fr auto; gap: .75rem; align-items: center; padding: .45rem 0; cursor: pointer; }
+.ep input { width: 1.15rem; height: 1.15rem; accent-color: var(--seen); }
+.ep .code { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .9rem; }
+.ep .date { color: var(--muted); font-size: .85rem; }
+.ep.future { opacity: .5; cursor: default; }
+
+footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+footer button, footer label.btn {
+  font: 600 .85rem/1 "Public Sans", sans-serif; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .55rem .9rem; cursor: pointer;
+}
+
+@media (max-width: 34rem) {
+  .row { grid-template-columns: 3.4rem 1fr; }
+  .num { font-size: 2.1rem; }
+  .act { grid-column: 2; }
+  .controls { position: static; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar i { transition: width .3s ease; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <h1>Populair op IMDb</h1>
+    <p id="sub">Gegevens laden…</p>
+  </header>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Lijst">
+      <button data-chart="film" aria-pressed="true">Films</button>
+      <button data-chart="tv" aria-pressed="false">Series</button>
+    </div>
+    <div class="seg" role="group" aria-label="Weergave">
+      <button data-mode="week" aria-pressed="true">Deze week</button>
+      <button data-mode="total" aria-pressed="false">Totaalstand</button>
+    </div>
+    <input class="search" type="search" placeholder="Zoek een titel" aria-label="Zoek een titel">
+    <label class="check"><input type="checkbox" id="hideSeen"> Verberg gezien</label>
+  </div>
+
+  <main>
+    <p class="status" id="status">Lijsten laden…</p>
+    <ol class="list" id="list"></ol>
+  </main>
+
+  <footer>
+    <span>Wat je gezien hebt, wordt in deze browser bewaard.</span>
+    <button id="exportBtn">Back-up downloaden</button>
+    <label class="btn">Back-up terugzetten<input type="file" id="importFile" accept="application/json" hidden></label>
+  </footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <div id="dlgImg"></div>
+    <div><h2 id="dlgTitle"></h2><p id="dlgProg"></p></div>
+    <button class="close" id="dlgClose" aria-label="Sluiten">×</button>
+  </div>
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
+
+<script>
+const KEY = "imdb-tracker-v1";
+const state = { chart: "film", mode: "week", q: "", hideSeen: false };
+const data = {};          // per lijst: { week, prevWeek, weekRows, totalRows }
+const epCache = {};       // afleveringen per serie (in geheugen)
+let store = loadStore();
+let openShowId = null;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nf = new Intl.NumberFormat("nl-BE");
+const today = new Date().toISOString().slice(0, 10);
+
+function loadStore() {
+  let s;
+  try { s = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  s = s || {};
+  return { films: s.films || {}, eps: s.eps || {}, shows: s.shows || {} };
+}
+function saveStore() {
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {}
+}
+
+function parseCSV(text) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+    else if (c !== "\r") f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  const head = rows.shift() || [];
+  return rows.filter(r => r.length === head.length)
+             .map(r => Object.fromEntries(head.map((k, i) => [k, r[i]])));
+}
+
+function weekLabel(w) {
+  const m = /^(\d{4})-W(\d{2})$/.exec(w || "");
+  return m ? `week ${+m[2]} van ${m[1]}` : w;
+}
+
+function build(history) {
+  for (const chart of ["film", "tv"]) {
+    const rows = history.filter(h => h.chart === chart);
+    const weeks = [...new Set(rows.map(r => r.week))].sort();
+    const week = weeks.at(-1), prevWeek = weeks.at(-2);
+    const prevRank = {};
+    rows.filter(r => r.week === prevWeek).forEach(r => prevRank[r.id] = +r.rank);
+
+    const weekRows = rows.filter(r => r.week === week)
+      .map(r => ({ ...r, rank: +r.rank, prev: prevRank[r.id] }))
+      .sort((a, b) => a.rank - b.rank);
+
+    const agg = {};
+    for (const r of rows.sort((a, b) => a.week.localeCompare(b.week))) {
+      const a = agg[r.id] ||= { id: r.id, points: 0, weeks: 0, best: 999 };
+      a.title = r.title; a.year = r.year;
+      a.points += +r.points; a.weeks++;
+      a.best = Math.min(a.best, +r.rank);
+      a.lastWeek = r.week;
+    }
+    const totalRows = Object.values(agg).sort((a, b) => b.points - a.points);
+    data[chart] = { week, prevWeek, weekRows, totalRows, nWeeks: weeks.length };
+  }
+}
+
+/* Gezien-status */
+function filmSeen(id) { return !!store.films[id]; }
+function showProgress(id) {
+  const seen = Object.keys(store.eps[id] || {}).length;
+  const total = store.shows[id]?.total;
+  return { seen, total, done: total > 0 && seen >= total };
+}
+
+function render() {
+  const d = data[state.chart];
+  const list = $("#list"), status = $("#status");
+  if (!d || !d.week) { list.innerHTML = ""; status.textContent = "Nog geen gegevens voor deze lijst."; status.hidden = false; return; }
+
+  $("#sub").textContent = state.mode === "week"
+    ? `Top 100 van ${weekLabel(d.week)}`
+    : `Totaalstand over ${d.nWeeks} ${d.nWeeks === 1 ? "week" : "weken"}, plaats 1 levert 100 punten op`;
+
+  let items = state.mode === "week" ? d.weekRows : d.totalRows;
+  const q = state.q.trim().toLowerCase();
+  if (q) items = items.filter(r => r.title.toLowerCase().includes(q));
+  if (state.hideSeen) items = items.filter(r => state.chart === "film" ? !filmSeen(r.id) : !showProgress(r.id).done);
+
+  status.hidden = items.length > 0;
+  status.textContent = q ? `Geen titel gevonden voor “${state.q}”.` : "Alles in deze lijst heb je al gezien.";
+
+  list.innerHTML = items.map((r, i) => {
+    const pos = state.mode === "week" ? r.rank : i + 1;
+    const seen = state.chart === "film" ? filmSeen(r.id) : showProgress(r.id).done;
+    let move = "", meta = "";
+    if (state.mode === "week") {
+      if (!d.prevWeek) move = "";
+      else if (!r.prev) move = `<span class="move new">Nieuw</span>`;
+      else if (r.prev > r.rank) move = `<span class="move up" title="Vorige week ${r.prev}">▲ ${r.prev - r.rank}</span>`;
+      else if (r.prev < r.rank) move = `<span class="move down" title="Vorige week ${r.prev}">▼ ${r.rank - r.prev}</span>`;
+      else move = `<span class="move" title="Zelfde plaats als vorige week">=</span>`;
+      meta = move;
+    } else {
+      meta = `<span>${nf.format(r.points)} punten</span><span>${r.weeks} ${r.weeks === 1 ? "week" : "weken"} in de lijst</span><span>Beste plaats ${r.best}</span>`;
+    }
+    let act;
+    if (state.chart === "film") {
+      act = `<button class="seen-btn" data-film="${esc(r.id)}" aria-pressed="${seen}">${seen ? "✓ Gezien" : "Markeer als gezien"}</button>`;
+    } else {
+      const p = showProgress(r.id);
+      act = p.total
+        ? `<button data-show="${esc(r.id)}" data-title="${esc(r.title)}"><span class="bar"><i style="width:${Math.min(100, p.seen / p.total * 100)}%"></i></span>${p.seen}/${p.total}</button>`
+        : `<button data-show="${esc(r.id)}" data-title="${esc(r.title)}">Afleveringen</button>`;
+    }
+    return `<li class="row${seen ? " is-seen" : ""}">
+      <span class="num">${pos}</span>
+      <div>
+        <a class="title" href="https://www.imdb.com/title/${esc(r.id)}/" target="_blank" rel="noopener">${esc(r.title)}</a><span class="year">${esc(r.year)}</span>
+        <div class="meta">${meta}</div>
+      </div>
+      <div class="act">${act}</div>
+    </li>`;
+  }).join("");
+}
+
+/* Afleveringen via TVmaze */
+async function loadEpisodes(id) {
+  if (epCache[id]) return epCache[id];
+  let tvmaze = store.shows[id]?.tvmaze;
+  let show;
+  if (!tvmaze) {
+    const r = await fetch(`https://api.tvmaze.com/lookup/shows?imdb=${encodeURIComponent(id)}`);
+    if (r.status === 404) throw new Error("notfound");
+    if (!r.ok) throw new Error("net");
+    show = await r.json();
+    tvmaze = show.id;
+  }
+  const [sr, er] = await Promise.all([
+    show ? Promise.resolve(null) : fetch(`https://api.tvmaze.com/shows/${tvmaze}`),
+    fetch(`https://api.tvmaze.com/shows/${tvmaze}/episodes`)
+  ]);
+  if (sr) { if (!sr.ok) throw new Error("net"); show = await sr.json(); }
+  if (!er.ok) throw new Error("net");
+  const episodes = await er.json();
+  const aired = episodes.filter(e => e.airdate && e.airdate <= today);
+  store.shows[id] = { tvmaze, total: aired.length };
+  saveStore();
+  return (epCache[id] = { show, episodes });
+}
+
+async function openShow(id, title) {
+  openShowId = id;
+  $("#dlgTitle").textContent = title;
+  $("#dlgProg").textContent = "";
+  $("#dlgImg").innerHTML = "";
+  $("#dlgBody").innerHTML = `<p class="status">Afleveringen laden…</p>`;
+  $("#dlg").showModal();
+  try {
+    const { show } = await loadEpisodes(id);
+    if (openShowId !== id) return;
+    if (show?.image?.medium) $("#dlgImg").innerHTML = `<img src="${esc(show.image.medium)}" alt="">`;
+    renderEpisodes(id);
+  } catch (e) {
+    $("#dlgBody").innerHTML = `<p class="status">${e.message === "notfound"
+      ? "TVmaze kent deze titel niet, dus afleveringen bijhouden lukt hier niet. Vaak gaat het om een film of documentaire die IMDb als serie telt."
+      : "De afleveringen konden niet geladen worden. Controleer je internetverbinding en open de serie opnieuw."}</p>`;
+  }
+}
+
+function renderEpisodes(id) {
+  const { episodes } = epCache[id];
+  const seen = store.eps[id] || {};
+  const seasons = {};
+  episodes.forEach(e => (seasons[e.season] ||= []).push(e));
+  const p = showProgress(id);
+  $("#dlgProg").textContent = `${p.seen} van ${p.total} uitgezonden afleveringen gezien`;
+
+  let firstOpen = false;
+  $("#dlgBody").innerHTML = Object.entries(seasons).map(([s, eps]) => {
+    const aired = eps.filter(e => e.airdate && e.airdate <= today);
+    const nSeen = aired.filter(e => seen[e.id]).length;
+    const complete = aired.length > 0 && nSeen === aired.length;
+    const open = !firstOpen && !complete ? (firstOpen = true) : false;
+    return `<details${open ? " open" : ""}>
+      <summary>Seizoen ${esc(s)} <span class="count">${nSeen}/${aired.length}</span>
+        ${aired.length ? `<button data-season="${esc(s)}">${complete ? "Seizoen niet gezien" : "Seizoen gezien"}</button>` : ""}
+      </summary>
+      ${eps.map(e => {
+        const future = !e.airdate || e.airdate > today;
+        return `<label class="ep${future ? " future" : ""}">
+          <input type="checkbox" data-ep="${e.id}" ${seen[e.id] ? "checked" : ""} ${future ? "disabled" : ""}>
+          <span class="code">S${String(e.season).padStart(2, "0")}E${String(e.number ?? "–").padStart(2, "0")}</span>
+          <span>${esc(e.name)}</span>
+          <span class="date">${e.airdate ? new Date(e.airdate).toLocaleDateString("nl-BE", { day: "numeric", month: "short", year: "numeric" }) : "datum onbekend"}</span>
+        </label>`;
+      }).join("")}
+    </details>`;
+  }).join("");
+}
+
+function setEp(id, epId, on) {
+  const s = store.eps[id] ||= {};
+  if (on) s[epId] = 1; else delete s[epId];
+  if (!Object.keys(s).length) delete store.eps[id];
+}
+
+/* Gebeurtenissen */
+document.querySelectorAll("[data-chart]").forEach(b => b.onclick = () => {
+  state.chart = b.dataset.chart;
+  document.querySelectorAll("[data-chart]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+});
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+  state.mode = b.dataset.mode;
+  document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+});
+$(".search").oninput = e => { state.q = e.target.value; render(); };
+$("#hideSeen").onchange = e => { state.hideSeen = e.target.checked; render(); };
+
+$("#list").onclick = e => {
+  const f = e.target.closest("[data-film]");
+  if (f) {
+    const id = f.dataset.film;
+    if (store.films[id]) delete store.films[id]; else store.films[id] = 1;
+    saveStore(); render(); return;
+  }
+  const s = e.target.closest("[data-show]");
+  if (s) openShow(s.dataset.show, s.dataset.title);
+};
+
+$("#dlgBody").addEventListener("change", e => {
+  const cb = e.target.closest("[data-ep]");
+  if (!cb) return;
+  setEp(openShowId, cb.dataset.ep, cb.checked);
+  saveStore(); renderEpisodesKeepOpen(); render();
+});
+$("#dlgBody").addEventListener("click", e => {
+  const b = e.target.closest("[data-season]");
+  if (!b) return;
+  e.preventDefault();
+  const id = openShowId, season = b.dataset.season;
+  const aired = epCache[id].episodes.filter(x => String(x.season) === season && x.airdate && x.airdate <= today);
+  const all = aired.every(x => store.eps[id]?.[x.id]);
+  aired.forEach(x => setEp(id, x.id, !all));
+  saveStore(); renderEpisodesKeepOpen(); render();
+});
+function renderEpisodesKeepOpen() {
+  const open = [...document.querySelectorAll("#dlgBody details")].map(d => d.open);
+  const top = $("#dlg").scrollTop;
+  renderEpisodes(openShowId);
+  document.querySelectorAll("#dlgBody details").forEach((d, i) => d.open = open[i] ?? d.open);
+  $("#dlg").scrollTop = top;
+}
+$("#dlgClose").onclick = () => $("#dlg").close();
+$("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
+$("#dlg").addEventListener("close", () => { openShowId = null; });
+
+$("#exportBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify(store, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `imdb-gezien-${today}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+$("#importFile").onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const s = JSON.parse(await file.text());
+    store = { films: s.films || {}, eps: s.eps || {}, shows: s.shows || {} };
+    saveStore(); render();
+    alert("Back-up teruggezet.");
+  } catch { alert("Dit bestand is geen geldige back-up."); }
+  e.target.value = "";
+};
+
+/* Start */
+fetch(`data/history.csv?t=${Date.now()}`)
+  .then(r => { if (!r.ok) throw new Error(); return r.text(); })
+  .then(t => { build(parseCSV(t)); render(); })
+  .catch(() => {
+    $("#sub").textContent = "";
+    $("#status").textContent = "data/history.csv kon niet geladen worden. Controleer of de wekelijkse workflow al minstens één keer gelukt is.";
+  });
+</script>
+</body>
+</html>
