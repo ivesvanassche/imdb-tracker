@@ -96,6 +96,10 @@ body {
   text-decoration: underline; text-underline-offset: 3px;
 }
 .filters .reset[hidden] { display: none; }
+.provs { display: inline-flex; gap: 4px; margin-left: .55rem; vertical-align: -5px; text-decoration: none; }
+.provs img { width: 22px; height: 22px; border-radius: 5px; display: block; }
+.genres { color: var(--muted); }
+.credit { flex-basis: 100%; font-size: .8rem; }
 .filters .count { margin-left: auto; color: var(--muted); font-size: .88rem; }
 
 /* Lijst */
@@ -212,8 +216,17 @@ footer button, footer label.btn {
     </div>
     <input class="search" type="search" placeholder="Zoek een titel" aria-label="Zoek een titel">
     <div class="filters">
-      <label>Jaar
+      <label id="pyWrap" hidden>Punten uit
+        <select id="fPY"><option value="">Alle jaren</option></select>
+      </label>
+      <label>Uitgebracht
         <select id="fYear"><option value="">Alle jaren</option></select>
+      </label>
+      <label>Genre
+        <select id="fGenre"><option value="">Alle genres</option></select>
+      </label>
+      <label>Te zien op
+        <select id="fProv"><option value="">Overal</option></select>
       </label>
       <label>Status
         <select id="fStatus">
@@ -246,6 +259,7 @@ footer button, footer label.btn {
     <span>Wat je gezien hebt, wordt in deze browser bewaard.</span>
     <button id="exportBtn">Back-up downloaden</button>
     <label class="btn">Back-up terugzetten<input type="file" id="importFile" accept="application/json" hidden></label>
+    <span class="credit">Genres en streamingdiensten in België: TMDB en JustWatch. This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
   </footer>
 </div>
 
@@ -260,8 +274,10 @@ footer button, footer label.btn {
 
 <script>
 const KEY = "imdb-tracker-v1";
-const state = { chart: "film", mode: "week", q: "", year: "", status: "", sort: "pos" };
-const data = {};          // per lijst: { week, prevWeek, weekRows, totalRows }
+const state = { chart: "film", mode: "week", q: "", year: "", status: "", sort: "pos", py: "", genre: "", prov: "" };
+let meta = {};           // genres en streamingdiensten per IMDb-nummer (titles.json)
+const totalsCache = {};
+const data = {};          // per lijst: { week, prevWeek, weekRows, rows, weeks }
 const epCache = {};       // afleveringen per serie (in geheugen)
 let store = loadStore();
 let openShowId = null;
@@ -316,18 +332,31 @@ function build(history) {
       .map(r => ({ ...r, rank: +r.rank, prev: prevRank[r.id] }))
       .sort((a, b) => a.rank - b.rank);
 
-    const agg = {};
-    for (const r of rows.sort((a, b) => a.week.localeCompare(b.week))) {
-      const a = agg[r.id] ||= { id: r.id, points: 0, weeks: 0, best: 999 };
-      a.title = r.title; a.year = r.year;
-      a.points += +r.points; a.weeks++;
-      a.best = Math.min(a.best, +r.rank);
-      a.lastWeek = r.week;
-    }
-    const totalRows = Object.values(agg).sort((a, b) => b.points - a.points);
-    data[chart] = { week, prevWeek, weekRows, totalRows, nWeeks: weeks.length };
+    rows.sort((a, b) => a.week.localeCompare(b.week));
+    data[chart] = { week, prevWeek, weekRows, rows, weeks };
   }
 }
+
+/* Totaalstand, eventueel alleen met punten uit één jaar */
+function totalsFor(chart, py) {
+  const key = chart + "|" + py;
+  if (totalsCache[key]) return totalsCache[key];
+  const d = data[chart];
+  const agg = {};
+  for (const r of d.rows) {
+    if (py && r.week.slice(0, 4) !== py) continue;
+    const a = agg[r.id] ||= { id: r.id, points: 0, weeks: 0, best: 999 };
+    a.title = r.title; a.year = r.year;
+    a.points += +r.points; a.weeks++;
+    a.best = Math.min(a.best, +r.rank);
+  }
+  const nWeeks = py ? d.weeks.filter(w => w.startsWith(py)).length : d.weeks.length;
+  return (totalsCache[key] = { rows: Object.values(agg).sort((a, b) => b.points - a.points), nWeeks });
+}
+
+const genresOf = id => meta[id]?.genres || [];
+const meta_link = id => meta[id]?.link || `https://www.justwatch.com/be/zoeken?q=${encodeURIComponent(id)}`;
+const provsOf = id => meta[id]?.providers || [];
 
 /* Gezien-status */
 function filmSeen(id) { return !!store.films[id]; }
@@ -343,35 +372,45 @@ function statusOf(id) {
   return p.done ? "seen" : p.seen > 0 ? "busy" : "unseen";
 }
 
-function fillYears(rows) {
-  const sel = $("#fYear");
-  const years = [...new Set(rows.map(r => String(r.year)).filter(Boolean))].sort((a, b) => b - a);
-  const key = years.join(",");
+function fillSelect(sel, values, stateKey, allLabel) {
+  const key = values.join("|");
   if (sel.dataset.key === key) return;
   sel.dataset.key = key;
-  if (state.year && !years.includes(state.year)) state.year = "";
-  sel.innerHTML = `<option value="">Alle jaren</option>` +
-    years.map(y => `<option value="${y}"${y === state.year ? " selected" : ""}>${y}</option>`).join("");
+  if (state[stateKey] && !values.includes(state[stateKey])) state[stateKey] = "";
+  sel.innerHTML = `<option value="">${allLabel}</option>` +
+    values.map(v => `<option value="${esc(v)}"${v === state[stateKey] ? " selected" : ""}>${esc(v)}</option>`).join("");
 }
+const uniq = arr => [...new Set(arr.filter(Boolean))];
 
 function render() {
   const d = data[state.chart];
   const list = $("#list"), status = $("#status");
   if (!d || !d.week) { list.innerHTML = ""; status.textContent = "Nog geen gegevens voor deze lijst."; status.hidden = false; return; }
 
+  $("#pyWrap").hidden = state.mode === "week";
+  fillSelect($("#fPY"), uniq(d.weeks.map(w => w.slice(0, 4))).sort().reverse(), "py", "Alle jaren");
+  const tot = state.mode === "week" ? null : totalsFor(state.chart, state.py);
+  const wk = n => `${n} ${n === 1 ? "week" : "weken"}`;
+
   $("#sub").textContent = state.mode === "week"
     ? `Top 100 van ${weekLabel(d.week)}`
-    : `Totaalstand over ${d.nWeeks} ${d.nWeeks === 1 ? "week" : "weken"}, plaats 1 levert 100 punten op`;
+    : state.py
+      ? `Totaalstand met punten uit ${state.py} (${wk(tot.nWeeks)}), plaats 1 levert 100 punten op`
+      : `Totaalstand over ${wk(tot.nWeeks)}, plaats 1 levert 100 punten op`;
 
-  const base = (state.mode === "week" ? d.weekRows : d.totalRows)
+  const base = (state.mode === "week" ? d.weekRows : tot.rows)
     .map((r, i) => ({ ...r, pos: state.mode === "week" ? r.rank : i + 1 }));
-  fillYears(base);
+  fillSelect($("#fYear"), uniq(base.map(r => String(r.year))).sort().reverse(), "year", "Alle jaren");
+  fillSelect($("#fGenre"), uniq(base.flatMap(r => genresOf(r.id))).sort((a, b) => a.localeCompare(b, "nl")), "genre", "Alle genres");
+  fillSelect($("#fProv"), uniq(base.flatMap(r => provsOf(r.id).map(p => p.name))).sort((a, b) => a.localeCompare(b, "nl")), "prov", "Overal");
 
   let items = base;
   const q = state.q.trim().toLowerCase();
   if (q) items = items.filter(r => r.title.toLowerCase().includes(q));
   if (state.year) items = items.filter(r => String(r.year) === state.year);
   if (state.status) items = items.filter(r => statusOf(r.id) === state.status);
+  if (state.genre) items = items.filter(r => genresOf(r.id).includes(state.genre));
+  if (state.prov) items = items.filter(r => provsOf(r.id).some(p => p.name === state.prov));
 
   const yr = r => +r.year || 0;
   const sorters = {
@@ -383,7 +422,7 @@ function render() {
   };
   items = [...items].sort(sorters[state.sort] || sorters.pos);
 
-  const filtered = q || state.year || state.status || state.sort !== "pos";
+  const filtered = q || state.year || state.status || state.genre || state.prov || state.sort !== "pos";
   $("#fReset").hidden = !filtered;
   $("#fCount").textContent = items.length === base.length
     ? `${base.length} titels` : `${items.length} van ${base.length} titels`;
@@ -405,6 +444,15 @@ function render() {
     } else {
       meta = `<span>${nf.format(r.points)} punten</span><span>${r.weeks} ${r.weeks === 1 ? "week" : "weken"} in de lijst</span><span>Beste plaats ${r.best}</span>`;
     }
+    const g = genresOf(r.id);
+    if (g.length) meta += `<span class="genres">${esc(g.join(", "))}</span>`;
+    const pv = provsOf(r.id);
+    const provHtml = pv.length
+      ? `<a class="provs" href="${esc(meta_link(r.id))}" target="_blank" rel="noopener" title="Te zien op ${esc(pv.map(p => p.name).join(", "))}">` +
+        pv.map(p => p.logo
+          ? `<img src="https://image.tmdb.org/t/p/w92${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" width="22" height="22">`
+          : "").join("") + `</a>`
+      : "";
     let act;
     if (state.chart === "film") {
       act = `<button class="seen-btn" data-film="${esc(r.id)}" aria-pressed="${seen}">${seen ? "✓ Gezien" : "Markeer als gezien"}</button>`;
@@ -417,7 +465,7 @@ function render() {
     return `<li class="row${seen ? " is-seen" : ""}">
       <span class="num">${pos}</span>
       <div>
-        <a class="title" href="https://www.imdb.com/title/${esc(r.id)}/" target="_blank" rel="noopener">${esc(r.title)}</a><span class="year">${esc(r.year)}</span>
+        <a class="title" href="https://www.imdb.com/title/${esc(r.id)}/" target="_blank" rel="noopener">${esc(r.title)}</a><span class="year">${esc(r.year)}</span>${provHtml}
         <div class="meta">${meta}</div>
       </div>
       <div class="act">${act}</div>
@@ -522,11 +570,14 @@ document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
 });
 $(".search").oninput = e => { state.q = e.target.value; render(); };
 $("#fYear").onchange = e => { state.year = e.target.value; render(); };
+$("#fPY").onchange = e => { state.py = e.target.value; render(); };
+$("#fGenre").onchange = e => { state.genre = e.target.value; render(); };
+$("#fProv").onchange = e => { state.prov = e.target.value; render(); };
 $("#fStatus").onchange = e => { state.status = e.target.value; render(); };
 $("#fSort").onchange = e => { state.sort = e.target.value; render(); };
 $("#fReset").onclick = () => {
-  Object.assign(state, { q: "", year: "", status: "", sort: "pos" });
-  $(".search").value = ""; $("#fYear").value = ""; $("#fStatus").value = ""; $("#fSort").value = "pos";
+  Object.assign(state, { q: "", year: "", status: "", sort: "pos", genre: "", prov: "" });
+  $(".search").value = ""; ["#fYear", "#fStatus", "#fGenre", "#fProv"].forEach(s => $(s).value = ""); $("#fSort").value = "pos";
   render();
 };
 { const busy = $('#fStatus option[value="busy"]'); busy.hidden = busy.disabled = true; }
@@ -590,9 +641,11 @@ $("#importFile").onchange = async e => {
 };
 
 /* Start */
+const metaLaden = fetch(`data/titles.json?t=${Date.now()}`)
+  .then(r => r.ok ? r.json() : {}).catch(() => ({}));
 fetch(`data/history.csv?t=${Date.now()}`)
   .then(r => { if (!r.ok) throw new Error(); return r.text(); })
-  .then(t => { build(parseCSV(t)); render(); })
+  .then(async t => { meta = await metaLaden; build(parseCSV(t)); render(); })
   .catch(() => {
     $("#sub").textContent = "";
     $("#status").textContent = "data/history.csv kon niet geladen worden. Controleer of de wekelijkse workflow al minstens één keer gelukt is.";

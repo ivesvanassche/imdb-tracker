@@ -7,9 +7,11 @@ en telt een totaalscore op (plaats 1 = 100 punten, plaats 100 = 1 punt).
 
 - `imdb_tracker.py`: haalt de lijsten van deze week op.
 - `backfill.py`: haalt oude weken op uit het Internet Archive.
+- `enrich.py`: haalt genres en streamingdiensten in België op via TMDB (secret `TMDB_TOKEN` nodig).
 - `index.html`: de website (GitHub Pages) met lijsten, filters en gezien-status.
 - `data/history.csv`: alle wekelijkse noteringen.
 - `data/totals.csv`: totaalstand per titel.
+- `data/titles.json`: genres en streamingdiensten per titel.
 
 ## Workflows (tab Actions)
 
