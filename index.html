@@ -83,6 +83,20 @@ body {
 .check { display: inline-flex; gap: .45rem; align-items: center; color: var(--muted); font-size: .95rem; cursor: pointer; }
 .check input { width: 1.1rem; height: 1.1rem; accent-color: var(--seen); }
 :focus-visible { outline: 3px solid var(--bulb); outline-offset: 2px; }
+.filters { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.filters label { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); font-size: .9rem; }
+.filters select {
+  font: 500 .92rem/1.2 "Public Sans", sans-serif; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: .45rem .6rem; cursor: pointer;
+}
+.filters .reset {
+  font: 600 .85rem/1 "Public Sans", sans-serif; color: var(--muted);
+  background: none; border: 0; padding: .45rem .2rem; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.filters .reset[hidden] { display: none; }
+.filters .count { margin-left: auto; color: var(--muted); font-size: .88rem; }
 
 /* Lijst */
 .status { color: var(--muted); padding: 2rem 0; }
@@ -197,7 +211,30 @@ footer button, footer label.btn {
       <button data-mode="total" aria-pressed="false">Totaalstand</button>
     </div>
     <input class="search" type="search" placeholder="Zoek een titel" aria-label="Zoek een titel">
-    <label class="check"><input type="checkbox" id="hideSeen"> Verberg gezien</label>
+    <div class="filters">
+      <label>Jaar
+        <select id="fYear"><option value="">Alle jaren</option></select>
+      </label>
+      <label>Status
+        <select id="fStatus">
+          <option value="">Alles</option>
+          <option value="unseen">Nog niet gezien</option>
+          <option value="busy">Bezig</option>
+          <option value="seen">Gezien</option>
+        </select>
+      </label>
+      <label>Sorteer op
+        <select id="fSort">
+          <option value="pos">Plaats</option>
+          <option value="title">Titel (A-Z)</option>
+          <option value="year-desc">Jaar, nieuwste eerst</option>
+          <option value="year-asc">Jaar, oudste eerst</option>
+          <option value="points">Meeste punten</option>
+        </select>
+      </label>
+      <button class="reset" id="fReset" hidden>Filters wissen</button>
+      <span class="count" id="fCount"></span>
+    </div>
   </div>
 
   <main>
@@ -223,7 +260,7 @@ footer button, footer label.btn {
 
 <script>
 const KEY = "imdb-tracker-v1";
-const state = { chart: "film", mode: "week", q: "", hideSeen: false };
+const state = { chart: "film", mode: "week", q: "", year: "", status: "", sort: "pos" };
 const data = {};          // per lijst: { week, prevWeek, weekRows, totalRows }
 const epCache = {};       // afleveringen per serie (in geheugen)
 let store = loadStore();
@@ -300,6 +337,23 @@ function showProgress(id) {
   return { seen, total, done: total > 0 && seen >= total };
 }
 
+function statusOf(id) {
+  if (state.chart === "film") return filmSeen(id) ? "seen" : "unseen";
+  const p = showProgress(id);
+  return p.done ? "seen" : p.seen > 0 ? "busy" : "unseen";
+}
+
+function fillYears(rows) {
+  const sel = $("#fYear");
+  const years = [...new Set(rows.map(r => String(r.year)).filter(Boolean))].sort((a, b) => b - a);
+  const key = years.join(",");
+  if (sel.dataset.key === key) return;
+  sel.dataset.key = key;
+  if (state.year && !years.includes(state.year)) state.year = "";
+  sel.innerHTML = `<option value="">Alle jaren</option>` +
+    years.map(y => `<option value="${y}"${y === state.year ? " selected" : ""}>${y}</option>`).join("");
+}
+
 function render() {
   const d = data[state.chart];
   const list = $("#list"), status = $("#status");
@@ -309,16 +363,36 @@ function render() {
     ? `Top 100 van ${weekLabel(d.week)}`
     : `Totaalstand over ${d.nWeeks} ${d.nWeeks === 1 ? "week" : "weken"}, plaats 1 levert 100 punten op`;
 
-  let items = state.mode === "week" ? d.weekRows : d.totalRows;
+  const base = (state.mode === "week" ? d.weekRows : d.totalRows)
+    .map((r, i) => ({ ...r, pos: state.mode === "week" ? r.rank : i + 1 }));
+  fillYears(base);
+
+  let items = base;
   const q = state.q.trim().toLowerCase();
   if (q) items = items.filter(r => r.title.toLowerCase().includes(q));
-  if (state.hideSeen) items = items.filter(r => state.chart === "film" ? !filmSeen(r.id) : !showProgress(r.id).done);
+  if (state.year) items = items.filter(r => String(r.year) === state.year);
+  if (state.status) items = items.filter(r => statusOf(r.id) === state.status);
+
+  const yr = r => +r.year || 0;
+  const sorters = {
+    pos: (a, b) => a.pos - b.pos,
+    title: (a, b) => a.title.localeCompare(b.title, "nl", { sensitivity: "base" }),
+    "year-desc": (a, b) => yr(b) - yr(a) || a.pos - b.pos,
+    "year-asc": (a, b) => (yr(a) || 9999) - (yr(b) || 9999) || a.pos - b.pos,
+    points: (a, b) => (b.points ?? 101 - b.rank) - (a.points ?? 101 - a.rank) || a.pos - b.pos,
+  };
+  items = [...items].sort(sorters[state.sort] || sorters.pos);
+
+  const filtered = q || state.year || state.status || state.sort !== "pos";
+  $("#fReset").hidden = !filtered;
+  $("#fCount").textContent = items.length === base.length
+    ? `${base.length} titels` : `${items.length} van ${base.length} titels`;
 
   status.hidden = items.length > 0;
-  status.textContent = q ? `Geen titel gevonden voor “${state.q}”.` : "Alles in deze lijst heb je al gezien.";
+  status.textContent = "Geen titels die aan deze filters voldoen.";
 
-  list.innerHTML = items.map((r, i) => {
-    const pos = state.mode === "week" ? r.rank : i + 1;
+  list.innerHTML = items.map(r => {
+    const pos = r.pos;
     const seen = state.chart === "film" ? filmSeen(r.id) : showProgress(r.id).done;
     let move = "", meta = "";
     if (state.mode === "week") {
@@ -435,6 +509,9 @@ function setEp(id, epId, on) {
 /* Gebeurtenissen */
 document.querySelectorAll("[data-chart]").forEach(b => b.onclick = () => {
   state.chart = b.dataset.chart;
+  const busy = $('#fStatus option[value="busy"]');
+  busy.hidden = busy.disabled = state.chart === "film";
+  if (state.chart === "film" && state.status === "busy") { state.status = ""; $("#fStatus").value = ""; }
   document.querySelectorAll("[data-chart]").forEach(x => x.setAttribute("aria-pressed", x === b));
   render();
 });
@@ -444,7 +521,15 @@ document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
   render();
 });
 $(".search").oninput = e => { state.q = e.target.value; render(); };
-$("#hideSeen").onchange = e => { state.hideSeen = e.target.checked; render(); };
+$("#fYear").onchange = e => { state.year = e.target.value; render(); };
+$("#fStatus").onchange = e => { state.status = e.target.value; render(); };
+$("#fSort").onchange = e => { state.sort = e.target.value; render(); };
+$("#fReset").onclick = () => {
+  Object.assign(state, { q: "", year: "", status: "", sort: "pos" });
+  $(".search").value = ""; $("#fYear").value = ""; $("#fStatus").value = ""; $("#fSort").value = "pos";
+  render();
+};
+{ const busy = $('#fStatus option[value="busy"]'); busy.hidden = busy.disabled = true; }
 
 $("#list").onclick = e => {
   const f = e.target.closest("[data-film]");
