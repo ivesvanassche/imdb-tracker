@@ -8,6 +8,8 @@ on:
 permissions:
   contents: write
 
+concurrency: imdb-data
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -17,11 +19,17 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python imdb_tracker.py
+      - run: python -u imdb_tracker.py
+      - name: Genres en streamingdiensten (TMDB)
+        run: python -u enrich.py
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
       - name: Commit resultaten
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add data/
-          git diff --cached --quiet || git commit -m "IMDb top 100 week $(date +%G-W%V)"
+          git diff --cached --quiet && exit 0
+          git commit -m "IMDb top 100 week $(date +%G-W%V)"
+          git pull --rebase
           git push
