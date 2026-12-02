@@ -100,6 +100,13 @@ body {
 .provs img { width: 22px; height: 22px; border-radius: 5px; display: block; }
 .genres { color: var(--muted); }
 .credit { flex-basis: 100%; font-size: .8rem; }
+.more {
+  display: block; margin: 1.5rem auto 0;
+  font: 600 .95rem/1 "Public Sans", sans-serif; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: .75rem 1.4rem; cursor: pointer;
+}
+.more[hidden] { display: none; }
 .filters .count { margin-left: auto; color: var(--muted); font-size: .88rem; }
 
 /* Lijst */
@@ -253,6 +260,7 @@ footer button, footer label.btn {
   <main>
     <p class="status" id="status">Lijsten laden…</p>
     <ol class="list" id="list"></ol>
+    <button class="more" id="more" hidden></button>
   </main>
 
   <footer>
@@ -277,6 +285,8 @@ const KEY = "imdb-tracker-v1";
 const state = { chart: "film", mode: "week", q: "", year: "", status: "", sort: "pos", py: "", genre: "", prov: "" };
 let meta = {};           // genres en streamingdiensten per IMDb-nummer (titles.json)
 const totalsCache = {};
+const PAGE = 100;
+let view = { items: [], d: null, shown: 0, byId: new Map() };
 const data = {};          // per lijst: { week, prevWeek, weekRows, rows, weeks }
 const epCache = {};       // afleveringen per serie (in geheugen)
 let store = loadStore();
@@ -320,20 +330,38 @@ function weekLabel(w) {
   return m ? `week ${+m[2]} van ${m[1]}` : w;
 }
 
-function build(history) {
+/* Data: per lijst de weken, per week de IMDb-nummers op volgorde (index 0 = plaats 1)
+   en per titel [naam, jaar]. Komt uit site.json, of als terugval uit history.csv. */
+function siteFromCSV(history) {
+  const charts = {};
+  for (const h of history) {
+    const c = charts[h.chart] ||= { weeks: {}, titles: {} };
+    (c.weeks[h.week] ||= [])[+h.rank - 1] = h.id;
+    c.titles[h.id] = [h.title, h.year];
+  }
+  for (const c of Object.values(charts)) {
+    const weeks = Object.keys(c.weeks).sort();
+    c.ranks = weeks.map(w => Array.from(c.weeks[w], x => x ?? null));
+    c.weeks = weeks;
+  }
+  return { charts };
+}
+
+function build(site) {
   for (const chart of ["film", "tv"]) {
-    const rows = history.filter(h => h.chart === chart);
-    const weeks = [...new Set(rows.map(r => r.week))].sort();
+    const c = site.charts?.[chart];
+    if (!c || !c.weeks.length) continue;
+    const { weeks, ranks, titles } = c;
     const week = weeks.at(-1), prevWeek = weeks.at(-2);
     const prevRank = {};
-    rows.filter(r => r.week === prevWeek).forEach(r => prevRank[r.id] = +r.rank);
-
-    const weekRows = rows.filter(r => r.week === week)
-      .map(r => ({ ...r, rank: +r.rank, prev: prevRank[r.id] }))
-      .sort((a, b) => a.rank - b.rank);
-
-    rows.sort((a, b) => a.week.localeCompare(b.week));
-    data[chart] = { week, prevWeek, weekRows, rows, weeks };
+    (ranks.at(-2) || []).forEach((id, i) => { if (id) prevRank[id] = i + 1; });
+    const weekRows = [];
+    ranks.at(-1).forEach((id, i) => {
+      if (!id) return;
+      const [title, year] = titles[id] || [id, ""];
+      weekRows.push({ id, rank: i + 1, title, year, prev: prevRank[id] });
+    });
+    data[chart] = { week, prevWeek, weekRows, weeks, ranks, titles };
   }
 }
 
@@ -342,16 +370,24 @@ function totalsFor(chart, py) {
   const key = chart + "|" + py;
   if (totalsCache[key]) return totalsCache[key];
   const d = data[chart];
-  const agg = {};
-  for (const r of d.rows) {
-    if (py && r.week.slice(0, 4) !== py) continue;
-    const a = agg[r.id] ||= { id: r.id, points: 0, weeks: 0, best: 999 };
-    a.title = r.title; a.year = r.year;
-    a.points += +r.points; a.weeks++;
-    a.best = Math.min(a.best, +r.rank);
-  }
-  const nWeeks = py ? d.weeks.filter(w => w.startsWith(py)).length : d.weeks.length;
-  return (totalsCache[key] = { rows: Object.values(agg).sort((a, b) => b.points - a.points), nWeeks });
+  const agg = new Map();
+  let nWeeks = 0;
+  d.weeks.forEach((w, wi) => {
+    if (py && !w.startsWith(py)) return;
+    nWeeks++;
+    d.ranks[wi].forEach((id, i) => {
+      if (!id) return;
+      let a = agg.get(id);
+      if (!a) agg.set(id, a = { id, points: 0, weeks: 0, best: 999 });
+      a.points += Math.max(0, 100 - i);
+      a.weeks++;
+      if (i + 1 < a.best) a.best = i + 1;
+    });
+  });
+  const rows = [...agg.values()];
+  for (const a of rows) [a.title, a.year] = d.titles[a.id] || [a.id, ""];
+  rows.sort((a, b) => b.points - a.points);
+  return (totalsCache[key] = { rows, nWeeks });
 }
 
 const genresOf = id => meta[id]?.genres || [];
@@ -434,47 +470,76 @@ function render() {
   status.hidden = items.length > 0;
   status.textContent = "Geen titels die aan deze filters voldoen.";
 
-  list.innerHTML = items.map(r => {
-    const pos = r.pos;
-    const seen = state.chart === "film" ? filmSeen(r.id) : showProgress(r.id).done;
-    let move = "", meta = "";
-    if (state.mode === "week") {
-      if (!d.prevWeek) move = "";
-      else if (!r.prev) move = `<span class="move new">Nieuw</span>`;
-      else if (r.prev > r.rank) move = `<span class="move up" title="Vorige week ${r.prev}">▲ ${r.prev - r.rank}</span>`;
-      else if (r.prev < r.rank) move = `<span class="move down" title="Vorige week ${r.prev}">▼ ${r.rank - r.prev}</span>`;
-      else move = `<span class="move" title="Zelfde plaats als vorige week">=</span>`;
-      meta = move;
-    } else {
-      meta = `<span>${nf.format(r.points)} punten</span><span>${r.weeks} ${r.weeks === 1 ? "week" : "weken"} in de lijst</span><span>Beste plaats ${r.best}</span>`;
-    }
-    const g = genresOf(r.id);
-    if (g.length) meta += `<span class="genres">${esc(g.join(", "))}</span>`;
-    const pv = provsOf(r.id);
-    const provHtml = pv.length
-      ? `<a class="provs" href="${esc(meta_link(r.id))}" target="_blank" rel="noopener" title="Te zien op ${esc(pv.map(p => p.name).join(", "))}${checked(r.id)}">` +
-        pv.map(p => p.logo
-          ? `<img src="https://image.tmdb.org/t/p/w92${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" width="22" height="22">`
-          : "").join("") + `</a>`
-      : "";
-    let act;
-    if (state.chart === "film") {
-      act = `<button class="seen-btn" data-film="${esc(r.id)}" aria-pressed="${seen}">${seen ? "✓ Gezien" : "Markeer als gezien"}</button>`;
-    } else {
-      const p = showProgress(r.id);
-      act = p.total
-        ? `<button data-show="${esc(r.id)}" data-title="${esc(r.title)}"><span class="bar"><i style="width:${Math.min(100, p.seen / p.total * 100)}%"></i></span>${p.seen}/${p.total}</button>`
-        : `<button data-show="${esc(r.id)}" data-title="${esc(r.title)}">Afleveringen</button>`;
-    }
-    return `<li class="row${seen ? " is-seen" : ""}">
-      <span class="num">${pos}</span>
-      <div>
-        <a class="title" href="https://www.imdb.com/title/${esc(r.id)}/" target="_blank" rel="noopener">${esc(r.title)}</a><span class="year">${esc(r.year)}</span>${provHtml}
-        <div class="meta">${meta}</div>
-      </div>
-      <div class="act">${act}</div>
-    </li>`;
-  }).join("");
+  view = { items, d, shown: 0, byId: new Map(items.map(r => [r.id, r])) };
+  list.innerHTML = "";
+  showMore();
+}
+
+function showMore() {
+  const next = view.items.slice(view.shown, view.shown + PAGE);
+  $("#list").insertAdjacentHTML("beforeend", next.map(r => rowHtml(r, view.d)).join(""));
+  view.shown += next.length;
+  const rest = view.items.length - view.shown;
+  $("#more").hidden = rest <= 0;
+  $("#more").textContent = `Toon meer (nog ${nf.format(rest)})`;
+}
+
+/* Alleen de rij van één titel bijwerken (na aanvinken) */
+function refreshRow(id) {
+  const li = $(`#list li[data-id="${CSS.escape(id)}"]`);
+  const r = view.byId.get(id);
+  if (!li || !r) return;
+  if (state.status && statusOf(id) !== state.status) {
+    li.remove();                       // valt nu buiten de statusfilter
+    view.items = view.items.filter(x => x.id !== id);
+    view.shown--;
+    view.byId.delete(id);
+    $("#fCount").textContent = `${view.items.length} titels na filter`;
+    return;
+  }
+  li.outerHTML = rowHtml(r, view.d);
+}
+
+function rowHtml(r, d) {
+  const pos = r.pos;
+  const seen = state.chart === "film" ? filmSeen(r.id) : showProgress(r.id).done;
+  let move = "", meta = "";
+  if (state.mode === "week") {
+    if (!d.prevWeek) move = "";
+    else if (!r.prev) move = `<span class="move new">Nieuw</span>`;
+    else if (r.prev > r.rank) move = `<span class="move up" title="Vorige week ${r.prev}">▲ ${r.prev - r.rank}</span>`;
+    else if (r.prev < r.rank) move = `<span class="move down" title="Vorige week ${r.prev}">▼ ${r.rank - r.prev}</span>`;
+    else move = `<span class="move" title="Zelfde plaats als vorige week">=</span>`;
+    meta = move;
+  } else {
+    meta = `<span>${nf.format(r.points)} punten</span><span>${r.weeks} ${r.weeks === 1 ? "week" : "weken"} in de lijst</span><span>Beste plaats ${r.best}</span>`;
+  }
+  const g = genresOf(r.id);
+  if (g.length) meta += `<span class="genres">${esc(g.join(", "))}</span>`;
+  const pv = provsOf(r.id);
+  const provHtml = pv.length
+    ? `<a class="provs" href="${esc(meta_link(r.id))}" target="_blank" rel="noopener" title="Te zien op ${esc(pv.map(p => p.name).join(", "))}${checked(r.id)}">` +
+      pv.map(p => p.logo
+        ? `<img src="https://image.tmdb.org/t/p/w92${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" width="22" height="22">`
+        : "").join("") + `</a>`
+    : "";
+  let act;
+  if (state.chart === "film") {
+    act = `<button class="seen-btn" data-film="${esc(r.id)}" aria-pressed="${seen}">${seen ? "✓ Gezien" : "Markeer als gezien"}</button>`;
+  } else {
+    const p = showProgress(r.id);
+    act = p.total
+      ? `<button data-show="${esc(r.id)}" data-title="${esc(r.title)}"><span class="bar"><i style="width:${Math.min(100, p.seen / p.total * 100)}%"></i></span>${p.seen}/${p.total}</button>`
+      : `<button data-show="${esc(r.id)}" data-title="${esc(r.title)}">Afleveringen</button>`;
+  }
+  return `<li class="row${seen ? " is-seen" : ""}" data-id="${esc(r.id)}">
+    <span class="num">${pos}</span>
+    <div>
+      <a class="title" href="https://www.imdb.com/title/${esc(r.id)}/" target="_blank" rel="noopener">${esc(r.title)}</a><span class="year">${esc(r.year)}</span>${provHtml}
+      <div class="meta">${meta}</div>
+    </div>
+    <div class="act">${act}</div>
+  </li>`;
 }
 
 /* Afleveringen via TVmaze */
@@ -514,6 +579,7 @@ async function openShow(id, title) {
     if (openShowId !== id) return;
     if (show?.image?.medium) $("#dlgImg").innerHTML = `<img src="${esc(show.image.medium)}" alt="">`;
     renderEpisodes(id);
+    refreshRow(id);   // voortgang (x/y) in de lijst tonen
   } catch (e) {
     $("#dlgBody").innerHTML = `<p class="status">${e.message === "notfound"
       ? "TVmaze kent deze titel niet, dus afleveringen bijhouden lukt hier niet. Vaak gaat het om een film of documentaire die IMDb als serie telt."
@@ -572,7 +638,13 @@ document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
   document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === b));
   render();
 });
-$(".search").oninput = e => { state.q = e.target.value; render(); };
+$(".search").oninput = e => { state.q = e.target.value; clearTimeout(searchTimer); searchTimer = setTimeout(render, 150); };
+let searchTimer;
+$("#more").onclick = showMore;
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !$("#more").hidden) showMore(); },
+                           { rootMargin: "600px" }).observe($("#more"));
+}
 $("#fYear").onchange = e => { state.year = e.target.value; render(); };
 $("#fPY").onchange = e => { state.py = e.target.value; render(); };
 $("#fGenre").onchange = e => { state.genre = e.target.value; render(); };
@@ -591,7 +663,7 @@ $("#list").onclick = e => {
   if (f) {
     const id = f.dataset.film;
     if (store.films[id]) delete store.films[id]; else store.films[id] = 1;
-    saveStore(); render(); return;
+    saveStore(); refreshRow(id); return;
   }
   const s = e.target.closest("[data-show]");
   if (s) openShow(s.dataset.show, s.dataset.title);
@@ -601,7 +673,7 @@ $("#dlgBody").addEventListener("change", e => {
   const cb = e.target.closest("[data-ep]");
   if (!cb) return;
   setEp(openShowId, cb.dataset.ep, cb.checked);
-  saveStore(); renderEpisodesKeepOpen(); render();
+  saveStore(); renderEpisodesKeepOpen(); refreshRow(openShowId);
 });
 $("#dlgBody").addEventListener("click", e => {
   const b = e.target.closest("[data-season]");
@@ -611,7 +683,7 @@ $("#dlgBody").addEventListener("click", e => {
   const aired = epCache[id].episodes.filter(x => String(x.season) === season && x.airdate && x.airdate <= today);
   const all = aired.every(x => store.eps[id]?.[x.id]);
   aired.forEach(x => setEp(id, x.id, !all));
-  saveStore(); renderEpisodesKeepOpen(); render();
+  saveStore(); renderEpisodesKeepOpen(); refreshRow(openShowId);
 });
 function renderEpisodesKeepOpen() {
   const open = [...document.querySelectorAll("#dlgBody details")].map(d => d.open);
@@ -647,12 +719,15 @@ $("#importFile").onchange = async e => {
 /* Start */
 const metaLaden = fetch(`data/titles.json?t=${Date.now()}`)
   .then(r => r.ok ? r.json() : {}).catch(() => ({}));
-fetch(`data/history.csv?t=${Date.now()}`)
-  .then(r => { if (!r.ok) throw new Error(); return r.text(); })
-  .then(async t => { meta = await metaLaden; build(parseCSV(t)); render(); })
+fetch(`data/site.json?t=${Date.now()}`)
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .catch(() => fetch(`data/history.csv?t=${Date.now()}`)
+    .then(r => { if (!r.ok) throw new Error(); return r.text(); })
+    .then(t => siteFromCSV(parseCSV(t))))
+  .then(async site => { meta = await metaLaden; build(site); render(); })
   .catch(() => {
     $("#sub").textContent = "";
-    $("#status").textContent = "data/history.csv kon niet geladen worden. Controleer of de wekelijkse workflow al minstens één keer gelukt is.";
+    $("#status").textContent = "De gegevens konden niet geladen worden. Controleer of de wekelijkse workflow al minstens één keer gelukt is.";
   });
 </script>
 </body>

@@ -35,6 +35,7 @@ HEADERS = {
 DATA = Path("data")
 HISTORY = DATA / "history.csv"
 TOTALS = DATA / "totals.csv"
+SITE = DATA / "site.json"
 HIST_FIELDS = ["week", "chart", "rank", "points", "id", "title", "year"]
 
 
@@ -179,6 +180,31 @@ def write_totals(history: list[dict]) -> None:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
+    write_site(history)
+
+
+def write_site(history: list[dict]) -> None:
+    """Compacte versie van de historiek voor de website (veel sneller dan de CSV).
+    Per lijst: de weken, per week de IMDb-nummers op volgorde van plaats
+    (positie 0 = plaats 1, leeg = ontbrekende plaats), en per titel [naam, jaar]."""
+    out = {"generated": datetime.date.today().isoformat(), "charts": {}}
+    per_chart: dict = {}
+    for h in history:
+        c = per_chart.setdefault(h["chart"], {"weeks": {}, "titles": {}})
+        c["weeks"].setdefault(h["week"], {})[int(h["rank"])] = h["id"]
+    for h in sorted(history, key=lambda x: x["week"]):   # laatste naam wint
+        per_chart[h["chart"]]["titles"][h["id"]] = [h["title"], h["year"]]
+    for chart, c in per_chart.items():
+        weeks = sorted(c["weeks"])
+        ranks = []
+        for w in weeks:
+            pos = c["weeks"][w]
+            arr = [None] * max(pos)
+            for rank, tid in pos.items():
+                arr[rank - 1] = tid
+            ranks.append(arr)
+        out["charts"][chart] = {"weeks": weeks, "ranks": ranks, "titles": c["titles"]}
+    SITE.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def main() -> int:
