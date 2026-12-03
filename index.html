@@ -203,6 +203,26 @@ footer button, footer label.btn {
 @media (prefers-reduced-motion: no-preference) {
   .bar i { transition: width .3s ease; }
 }
+:root { --s-ok: var(--seen); --s-fout: var(--down); }
+/* Vinkjes delen */
+.masthead { position: relative; }
+.synk-knop {
+  position: absolute; top: 0; right: 0;
+  font-family: inherit; font-size: .88rem; font-weight: 600; line-height: 1; color: var(--ink); cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .55rem .9rem;
+}
+.synk-knop:hover { border-color: var(--muted); }
+.synk-knop.ok { color: var(--s-ok); border-color: var(--s-ok); background: color-mix(in srgb, var(--s-ok) 14%, var(--surface)); }
+.synk-knop.fout { color: var(--s-fout); border-color: var(--s-fout); background: color-mix(in srgb, var(--s-fout) 14%, var(--surface)); }
+.sync { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-size: .92rem; }
+.sync[hidden], .sync [hidden], .sync #syncKoppel[hidden] { display: none !important; }
+.sync #syncStatus { flex: 1 1 16rem; color: var(--muted); }
+.sync #syncStatus.ok { color: var(--s-ok); font-weight: 600; }
+.sync #syncStatus.fout { color: var(--s-fout); font-weight: 600; }
+.sync #syncKoppel { display: inline-flex; gap: .5rem; flex-wrap: wrap; }
+.sync input { font: inherit; font-size: .88rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .65rem; width: 19rem; max-width: 100%; }
+.sync button { font: inherit; font-size: .85rem; font-weight: 600; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: .55rem .9rem; cursor: pointer; }
+@media (max-width: 40rem) { .synk-knop { position: static; margin-top: .9rem; } }
 </style>
 </head>
 <body>
@@ -210,7 +230,16 @@ footer button, footer label.btn {
   <header class="masthead">
     <h1>Populair op IMDb</h1>
     <p id="sub">Gegevens laden…</p>
+    <button class="synk-knop" id="syncKnop" aria-expanded="false" aria-controls="syncPaneel">⇄ Vinkjes delen</button>
   </header>
+  <div class="sync" id="syncPaneel" hidden>
+    <span id="syncStatus">Je vinkjes worden alleen in deze browser bewaard.</span>
+    <span id="syncKoppel">
+      <input type="password" id="tokenIn" placeholder="Plak hier je GitHub-sleutel (github_pat_…)" autocomplete="off" aria-label="GitHub-sleutel">
+      <button id="koppel">Koppelen</button>
+    </span>
+    <button id="ontkoppel" hidden>Ontkoppelen</button>
+  </div>
 
   <div class="controls">
     <div class="seg" role="group" aria-label="Lijst">
@@ -305,6 +334,7 @@ function loadStore() {
 }
 function saveStore() {
   try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {}
+  if (typeof vinkjesSync !== "undefined") vinkjesSync.gewijzigd();
 }
 
 function parseCSV(text) {
@@ -724,11 +754,162 @@ fetch(`data/site.json?t=${Date.now()}`)
   .catch(() => fetch(`data/history.csv?t=${Date.now()}`)
     .then(r => { if (!r.ok) throw new Error(); return r.text(); })
     .then(t => siteFromCSV(parseCSV(t))))
-  .then(async site => { meta = await metaLaden; build(site); render(); })
+  .then(async site => { meta = await metaLaden; build(site); render(); vinkjesSync.start(); })
   .catch(() => {
     $("#sub").textContent = "";
     $("#status").textContent = "De gegevens konden niet geladen worden. Controleer of de wekelijkse workflow al minstens één keer gelukt is.";
   });
+
+/* ===================== Vinkjes delen tussen toestellen =====================
+   Bewaart je vinkjes in je eigen GitHub-repo (bestand mijn/vinkjes.json).
+   Elke pc of gsm met dezelfde GitHub-sleutel ziet dezelfde vinkjes.
+   De sleutel wordt per toestel één keer ingevuld en geldt voor al je sites
+   op ivesvanassche.github.io (ook de VRT-playlists). */
+function maakSync({ standaardRepo, lokaleSleutel, haal, zet, teken, bestand = "mijn/vinkjes.json" }) {
+  const TOKEN_KEY = "gh-sync-token", BASIS_KEY = lokaleSleutel + "-sync-basis";
+  const ls = {
+    get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+  };
+  const [owner, repo] = (() => {
+    const host = location.hostname, pad = location.pathname.split("/").filter(Boolean);
+    return [host.endsWith(".github.io") ? host.split(".")[0] : "ivesvanassche",
+            pad.length && !pad[0].endsWith(".html") ? pad[0] : standaardRepo];
+  })();
+  const url = `https://api.github.com/repos/${owner}/${repo}/contents/${bestand}`;
+  const eigen = ls.get(TOKEN_KEY);
+  let token = eigen === "uit" ? "" : (eigen || ls.get("gedraaid-token") || "");   // ook de sleutel van de VRT-site
+  let basis = (() => { try { return JSON.parse(ls.get(BASIS_KEY)) || null; } catch { return null; } })();
+  let timer = null, bezig = false, opnieuw = false, stil = false;
+
+  // {a:{b:1}} <-> {"a\u0001b":"1"}: zo kunnen wijzigingen per vinkje samengevoegd worden
+  const SEP = "\u0001";
+  const plat = (o, pre = "", uit = {}) => {
+    for (const [k, v] of Object.entries(o || {})) {
+      const p = pre ? pre + SEP + k : k;
+      if (v && typeof v === "object" && !Array.isArray(v)) plat(v, p, uit); else uit[p] = JSON.stringify(v);
+    }
+    return uit;
+  };
+  const ontplat = vlak => {
+    const o = {};
+    for (const [p, v] of Object.entries(vlak)) {
+      const d = p.split(SEP); let c = o;
+      for (const k of d.slice(0, -1)) c = (c[k] && typeof c[k] === "object") ? c[k] : (c[k] = {});
+      c[d[d.length - 1]] = JSON.parse(v);
+    }
+    return o;
+  };
+  const vgl = o => JSON.stringify(Object.keys(o).sort().map(k => [k, o[k]]));
+  const b64enc = str => { const b = new TextEncoder().encode(str); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+  const b64dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), c => c.charCodeAt(0)));
+  const kop = () => ({ Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" });
+
+  const $k = () => document.getElementById("syncKnop"), $p = () => document.getElementById("syncPaneel");
+  function status(tekst, soort = "") {
+    const el = document.getElementById("syncStatus"); el.textContent = tekst; el.className = soort;
+    document.getElementById("syncKoppel").hidden = !!token;
+    document.getElementById("ontkoppel").hidden = !token;
+    const k = $k(); k.className = "synk-knop " + soort;
+    k.textContent = soort === "ok" ? "✓ Vinkjes gedeeld" : soort === "fout" ? "⚠ Vinkjes delen: probleem" : token ? "⇄ Vinkjes delen…" : "⇄ Vinkjes delen";
+    if (soort === "fout") paneel(true);
+  }
+  function paneel(open) {
+    $p().hidden = !open; $k().setAttribute("aria-expanded", String(open));
+    if (open && !token) setTimeout(() => document.getElementById("tokenIn").focus(), 0);
+  }
+
+  async function lees() {
+    const r = await fetch(url + `?t=${Date.now()}`, { headers: kop(), cache: "no-store" });
+    if (r.status === 404) return { obj: {}, sha: null };
+    if (r.status === 401) throw new Error("sleutel");
+    if (r.status === 403) throw new Error("rechten");
+    if (!r.ok) throw new Error("netwerk");
+    const j = await r.json();
+    let obj = {}; try { obj = JSON.parse(b64dec(j.content || "")); } catch {}
+    return { obj, sha: j.sha };
+  }
+
+  function plan() { if (!token) return; clearTimeout(timer); timer = setTimeout(sync, 1500); }
+
+  async function sync() {
+    if (!token) return;
+    if (bezig) { opnieuw = true; return; }
+    bezig = true; opnieuw = false;
+    try {
+      for (let poging = 0; poging < 3; poging++) {
+        const remote = await lees();
+        const lokaal = plat(haal()), oud = basis || {}, r = plat(remote.obj), nieuw = { ...r };
+        // wat op dit toestel veranderde sinds de vorige synchronisatie, toepassen op de versie in de repo
+        for (const p of new Set([...Object.keys(lokaal), ...Object.keys(oud)])) {
+          if (lokaal[p] === oud[p]) continue;
+          if (p in lokaal) nieuw[p] = lokaal[p]; else delete nieuw[p];
+        }
+        if (vgl(nieuw) !== vgl(r)) {
+          const w = await fetch(url, {
+            method: "PUT", headers: { ...kop(), "Content-Type": "application/json" },
+            body: JSON.stringify({ message: "Vinkjes bijgewerkt", content: b64enc(JSON.stringify(ontplat(nieuw), null, 1)),
+                                   ...(remote.sha ? { sha: remote.sha } : {}) }),
+          });
+          if (w.status === 409 || w.status === 422) continue;          // intussen gewijzigd op een ander toestel
+          if (w.status === 401) throw new Error("sleutel");
+          if (w.status === 403 || w.status === 404) throw new Error("rechten");
+          if (!w.ok) throw new Error("netwerk");
+        }
+        basis = nieuw; ls.set(BASIS_KEY, JSON.stringify(basis));
+        // klikken die tijdens het synchroniseren gebeurden, behouden
+        const nu = plat(haal()), eind = { ...nieuw };
+        for (const p of new Set([...Object.keys(nu), ...Object.keys(lokaal)])) {
+          if (nu[p] === lokaal[p]) continue;
+          if (p in nu) eind[p] = nu[p]; else delete eind[p];
+          opnieuw = true;
+        }
+        if (vgl(eind) !== vgl(nu)) { stil = true; try { zet(ontplat(eind)); } finally { stil = false; } teken(); }
+        status(`Je vinkjes worden gedeeld tussen al je toestellen. Laatst gesynchroniseerd om ${new Date().toLocaleTimeString("nl-BE", { hour: "2-digit", minute: "2-digit" })}.`, "ok");
+        return;
+      }
+      throw new Error("netwerk");
+    } catch (e) {
+      status(e.message === "sleutel" ? "De GitHub-sleutel wordt geweigerd. Ontkoppel en koppel opnieuw met een geldige sleutel."
+        : e.message === "rechten" ? `Je GitHub-sleutel heeft geen schrijfrechten op de repo ${repo}. Voeg die repo toe aan je sleutel op GitHub (Contents: Read and write) en ververs daarna deze pagina.`
+        : "Synchroniseren lukte niet (geen verbinding?). Je vinkjes staan veilig in deze browser en worden later doorgestuurd.", "fout");
+    } finally {
+      bezig = false;
+      if (opnieuw) plan();
+    }
+  }
+
+  // knoppen
+  document.getElementById("syncKnop").onclick = () => paneel($p().hidden);
+  document.getElementById("tokenIn").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("koppel").click(); });
+  document.getElementById("koppel").onclick = async () => {
+    const t = document.getElementById("tokenIn").value.trim();
+    if (!t) { document.getElementById("tokenIn").focus(); return; }
+    token = t; ls.set(TOKEN_KEY, t); document.getElementById("tokenIn").value = "";
+    status("Koppelen…"); await sync();
+  };
+  document.getElementById("ontkoppel").onclick = () => {
+    token = ""; ls.set(TOKEN_KEY, "uit");
+    status("Ontkoppeld. Je vinkjes worden alleen nog in deze browser bewaard.");
+  };
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sync(); });
+
+  return {
+    gewijzigd() { if (!stil) plan(); },               // aanroepen na elke wijziging van je vinkjes
+    start() {
+      if (token) { status("Vinkjes ophalen…"); sync(); }
+      else status("Je vinkjes worden alleen in deze browser bewaard. Koppel je GitHub-sleutel om ze op al je toestellen te zien.");
+    },
+  };
+}
+
+var vinkjesSync = maakSync({
+  standaardRepo: "imdb-tracker", lokaleSleutel: KEY,
+  // alleen wat je zelf aanduidt; de afleveringslijsten van TVmaze (shows) blijven lokaal
+  haal: () => ({ films: store.films, eps: store.eps }),
+  zet: v => { store = { films: v.films || {}, eps: v.eps || {}, shows: store.shows }; saveStore(); },
+  teken: () => { render(); if (openShowId && epCache[openShowId]) renderEpisodesKeepOpen(); },
+});
 </script>
 </body>
 </html>
